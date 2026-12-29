@@ -1,0 +1,4 @@
+Draft only. Replace [SUPPORT_EMAIL] with a public business support address
+approved by the account owner. Verify publisher and final app privacy practices.
+Host index.html publicly, separately from the private source repository.
+Use the final public URL with #privacy or #support. Do not submit placeholders.

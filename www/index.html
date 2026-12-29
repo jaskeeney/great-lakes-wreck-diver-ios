@@ -1,0 +1,1022 @@
+<!doctype html>
+<!-- Generated from index.template.html and dist/*.js; run node build-static.mjs after edits. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#071d22"><meta name="description" content="Explore real Great Lakes shipwreck sites in a mobile diving game."><title>Great Lakes Wreck Diver</title><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: capacitor:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071b21;color:#eff9f7;font-family:system-ui,-apple-system,Arial,sans-serif}button,a{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #dfd09d;outline-offset:3px}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#menu{position:absolute;inset:0;overflow:auto;padding: max(22px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#06161ac9 0%,#07191e55 36%,#07191edb 70%,#07191e 100%)}.wrap{max-width:650px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;letter-spacing:.15em;color:#a7cfc8}.logo{display:flex;align-items:center;gap:8px}.logo b{font-size:22px;color:#d8eed8}.tiny{border:1px solid #8aaca67a;padding:8px 12px;border-radius:99px;letter-spacing:0;color:#cce7d9}.hero{margin:clamp(25px,8vh,80px) 0 30px;text-shadow:0 2px 25px #000}.eyebrow{color:#d0cb8a;font-size:12px;letter-spacing:.22em;font-weight:800}.hero h1{font-size:clamp(54px,13vw,100px);letter-spacing:-.075em;line-height:.82;margin:12px 0 18px;font-weight:900}.hero h1 span{display:block;color:#a1d8ca}.hero p{max-width:370px;line-height:1.45;color:#d7e9e3;font-size:15px}.section{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section strong{font-size:17px}.section small{color:#a3c4c0}.missions{display:grid;gap:10px}.mission{display:grid;grid-template-columns:88px 1fr auto;align-items:center;border:1px solid #80ad9b36;background:#0c292de8;border-radius:15px;overflow:hidden;min-height:94px;text-align:left;width:100%;padding:0;transition:.2s}.mission.selected{border:1.5px solid #bece8a;background:#163c39}.mission canvas{position:static;width:88px;height:94px}.details{padding:9px 10px}.details b{display:block;font-size:17px;line-height:1.1}.details small{display:block;color:#a1bdb6;font-size:12px;margin-top:6px}.depth{font-weight:800;color:#bed8b7;padding-right:12px;font-size:17px;text-align:right}.depth small{display:block;font-size:10px;color:#96b4af;letter-spacing:.1em}.bottom{display:flex;gap:9px;margin-top:17px;position:sticky;bottom:0;background:#071b21e8;padding:8px 0}.primary{flex:1;background:#d4e5a4;color:#102a25;border:0;border-radius:12px;padding:15px;font-weight:800;font-size:17px;box-shadow:0 8px 32px #0006}.secondary{border:1px solid #64877d;background:#123237;border-radius:12px;padding:13px;font-weight:700;font-size:14px}.locked{opacity:.67}.locked.selected{opacity:1}.certbox{margin:12px 0 5px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #8fb7a74c;border-radius:14px;padding:13px;background:#102f33dc}.certbox b{display:block;font-size:15px;color:#d4e5a4}.certbox small{display:block;margin-top:4px;color:#a8c7c0;font-size:12px}.certbox button{white-space:nowrap}.course{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid #6a948866;padding:13px;border-radius:12px;background:#14363a;margin:8px 0}.course b{display:block;font-size:15px}.course small{display:block;font-size:12px;line-height:1.4;margin-top:4px}.course:disabled{opacity:.45;cursor:default}.course span{color:#d4e5a4;font-weight:800;font-size:12px;white-space:nowrap}.note{color:#89aaa5;font-size:12px;text-align:center;margin:10px 0 0;line-height:1.4}#hud{position:absolute;inset:0;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) 14px 0;display:none}.hudtop{display:flex;gap:8px;align-items:stretch}.readout{padding:9px 12px;border:1px solid #91c0b94d;border-radius:13px;background:#071f24c9;backdrop-filter:blur(10px)}.readout label{display:block;color:#a4bcb8;font-weight:700;font-size:10px;letter-spacing:.14em}.readout strong{font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}.air{flex:1}.track{height:5px;border-radius:9px;background:#23434a;margin-top:5px;overflow:hidden}.track div{height:100%;background:#a7e2bf;transition:width .1s}#pause{pointer-events:auto;border:1px solid #91c0b94d;border-radius:13px;background:#071f24c9;font-size:22px;width:48px}.objective{margin-top:10px;padding:10px 12px;border-radius:12px;background:#071f24d4;width:fit-content;max-width:100%;font-size:13px;line-height:1.4}.objective b{color:#d4e5a4;display:block;font-size:14px}.guidance{position:absolute;top:137px;left:50%;transform:translateX(-50%);border-radius:99px;background:#0d282bda;border:1px solid #91c0b94d;padding:7px 13px;white-space:nowrap;font-weight:700;font-size:13px;color:#d7e5a8}#controls{position:absolute;inset:0;pointer-events:none;display:none}#joy{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:19px;width:132px;height:132px;border:1px solid #a8d6ca88;border-radius:50%;background:#0c282d88;pointer-events:auto;touch-action:none;box-shadow:inset 0 0 28px #03121766}.stick{position:absolute;left:50%;top:50%;width:57px;height:57px;transform:translate(-50%,-50%);border-radius:50%;background:#a9c6af9c;border:2px solid #d0e7c9}.joylabel{position:absolute;bottom:-19px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:#bdcfc7;letter-spacing:.12em}.actions{position:absolute;right:17px;bottom:max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:auto}.action{border:1px solid #b7ddd280;background:#0d3339ba;border-radius:50%;width:58px;height:58px;display:grid;place-content:center;text-align:center;font-size:11px;font-weight:800;touch-action:none}.action i{font-size:21px;font-style:normal}.photo{width:84px;height:84px;background:#d4e5a4;color:#12271d;border:3px solid #f1f4cb}.photo i{font-size:26px}.action:active{transform:scale(.95)}#toast{position:absolute;bottom:180px;left:50%;transform:translateX(-50%);background:#09232bec;border:1px solid #a1c8b6;padding:10px 16px;border-radius:11px;color:#e4f1d6;font-size:14px;text-align:center;pointer-events:none;display:none;max-width:90%;width:max-content}.overlay{position:absolute;inset:0;background:#020e13b8;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px);z-index:5}.panel{width:min(100%,500px);max-height:92vh;overflow:auto;border:1px solid #98bdb44d;border-radius:20px;background:#102b30;padding:24px;box-shadow:0 18px 65px #0008}.panel h2{font-size:31px;line-height:1.08;margin:10px 0 12px;letter-spacing:-.04em}.panel p{color:#b9d3cd;line-height:1.5}.panel .primary,.panel .secondary{width:100%;display:block;margin:9px 0;text-align:center;text-decoration:none}.panel iframe{width:100%;height:260px;border:0;border-radius:10px;background:#071b21}.panel a{color:#d6e4ad}.panel small{font-size:12px;color:#97b9b0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.stat{border:1px solid #61867c50;border-radius:12px;padding:14px}.stat b{display:block;font-size:26px;color:#d4e5a4}.stat small{font-weight:700;letter-spacing:.1em}.close{float:right;border:0;background:transparent;font-size:25px;color:#b6d2c9}.flash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none;transition:opacity .2s}@media(min-width:600px){.hero{margin-top:45px}.missions{gap:12px}.mission{min-height:86px}.mission canvas{height:86px}.actions{right:30px}#joy{left:30px;width:145px;height:145px}.wrap{padding-bottom:20px}}@media(max-height:540px) and (orientation:landscape){.hero{margin:12px 0}.hero h1{font-size:48px}.hero p{margin:5px 0}.missions{grid-template-columns:repeat(3,1fr)}.mission{display:block;padding:8px}.mission canvas{display:none}.depth{text-align:left;padding:0 10px}.wrap{max-width:850px}.bottom{position:static}.guidance{top:76px}.objective{max-width:270px}.panel{max-height:95vh}}
+.diveComputer{margin-top:8px;max-width:360px;padding:9px 11px;background:#071f24d9;border:1px solid #91c0b94d;border-radius:12px;font-variant-numeric:tabular-nums}.computerTitle{display:flex;justify-content:space-between;color:#b4cfc5;font-size:11px;letter-spacing:.09em;margin-bottom:7px}.computerGrid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:7px;align-items:start}.computerGrid small{font-size:9px;letter-spacing:.07em;color:#a4bcb8;display:block}.computerGrid b{font-size:13px;color:#d9e7af;display:block;line-height:1.3}.guidance{top:auto;bottom:max(181px,calc(env(safe-area-inset-bottom) + 181px));max-width:94%;white-space:normal;text-align:center}.utility{display:flex;gap:7px}.util{width:52px;height:52px;font-size:9px}.util i{font-size:18px}.action:disabled{opacity:.4}.panel .choice{display:flex;align-items:center;gap:10px;width:100%;padding:13px;border-radius:12px;background:#173a3d;border:1px solid #789f9266;text-align:left;margin:8px 0;color:#eaf5d9;line-height:1.3}.choice.selected{border:2px solid #d3e4aa;background:#294844}.choice:disabled{opacity:.45}.choice strong{display:block;font-size:15px}.choice small{display:block;margin-top:4px;font-size:12px}.choice .mixbadge{width:43px;height:43px;flex-shrink:0;border-radius:10px;background:#b4d0b0;color:#19332f;display:grid;place-items:center;font-size:15px;font-weight:800}.planMeta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.planMeta>div{border:1px solid #789f924a;border-radius:10px;padding:10px;font-size:13px;color:#bed7cb}.planMeta b{display:block;font-size:17px;color:#e3edc5}.drill{display:flex;gap:9px;align-items:center;font-size:14px;padding:9px 0;border-bottom:1px solid #6a94883c;color:#c6e0d3}.drill b{color:#d6e5a7}.panel .checkbtn{display:block;width:100%;padding:13px 15px;margin:8px 0;background:#153b3d;border:1px solid #64877d;border-radius:10px;color:#d4eac8;font-weight:700;text-align:left}.checkbtn.done{background:#344c37;border-color:#c4d99c}.callout{padding:12px;border-left:3px solid #c9dc9e;background:#1a3b3a;color:#d0e3c8;border-radius:4px;font-size:13px;line-height:1.4}.questionCount{font-size:12px;color:#a7c2b9;letter-spacing:.09em;font-weight:800}.question{font-size:20px;font-weight:750;margin:13px 0}.resultText{font-size:14px;line-height:1.4;color:#d4e5a4;min-height:24px}.tankstrip{display:flex;align-items:center;gap:8px;margin:8px 0}.tankstrip .track{flex:1;margin:0}.tankstrip small{min-width:47px}.badgeTag{font-size:12px;color:#d6e5a7;background:#324941;border-radius:99px;padding:4px 9px}.hero{margin-top:clamp(16px,5vh,52px)}@media(max-width:480px){.hudtop .readout{padding:8px 9px}.hudtop .readout strong{font-size:18px}.hudtop .readout.air strong{font-size:17px;white-space:nowrap}.objective{margin-top:6px;padding:8px 10px}.diveComputer{margin-top:6px;max-width:340px}.actions{gap:7px}.guidance{bottom:190px}.computerTitle{margin-bottom:4px}.hero h1{font-size:clamp(54px,12vw,85px)}.panel{padding:19px}.panel h2{font-size:26px}}@media(max-height:550px) and (orientation:landscape){.diveComputer{max-width:330px}.guidance{bottom:12px}.utility{display:flex}.actions{gap:5px}.action.photo{height:65px;width:65px}.action{height:45px;width:45px}} .sitebar{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;gap:12px}.sitebar strong{display:block;font-size:18px}.sitebar small{display:block;color:#a7c9bf;font-size:12px;margin-top:3px}.lakeFilters{display:flex;overflow-x:auto;gap:6px;padding:2px 0 10px;scrollbar-width:thin}.lakeFilters button{background:#143235;border:1px solid #608e8170;border-radius:99px;white-space:nowrap;padding:8px 12px;font-size:13px;color:#cfe3ce;font-weight:650}.lakeFilters button.selected{background:#d4e5a4;color:#16312b;border-color:#d4e5a4}.modrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #94c4ab44;margin-top:7px;padding-top:7px}.modrow small{font-size:10px;color:#a4bcb8;letter-spacing:.08em;display:block}.modrow b{color:#d9e7af;font-size:15px;display:block}.modrow b.danger{color:#ff987a}.modrow b.caution{color:#fce09a}#modAlert{display:none;font-size:12px;padding:7px 9px;border-radius:7px;margin-top:6px;background:#583628;color:#ffe1c4;font-weight:750}#modAlert.danger{display:block;background:#622d2a;color:#ffdfd7}#modAlert.caution{display:block;background:#51472b;color:#ffedb4}.modtag{display:block;font-size:12px;font-weight:700;margin-top:5px;color:#cae1ac}.modtag.bad{color:#ffb1a1}.planwarn{background:#542d2b;color:#ffd0bd;border:1px solid #df8d7759;padding:12px;border-radius:10px;margin:10px 0;font-size:14px;font-weight:650;line-height:1.4}.planwarn.good{background:#254039;color:#d8e9bc;border-color:#88b1935c}.logTotals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.logTotals>div{border:1px solid #72958b5c;background:#0e272c;border-radius:10px;padding:9px}.logTotals strong{display:block;color:#d7e7ad;font-size:21px}.logTotals small{font-size:10px;letter-spacing:.06em}.logentry{background:#102f34;border:1px solid #72958b5c;border-radius:12px;padding:13px;margin:9px 0}.logentry button{width:100%;background:none;border:none;text-align:left;color:inherit;padding:0;display:flex;justify-content:space-between;gap:9px;align-items:center}.logentry b{font-size:16px}.logentry small{display:block;margin-top:5px}.logentry .outcome{font-size:11px;color:#d2e1aa}.logentry .outcome.failed{color:#ffb4a5}.profileGraph{width:100%;height:125px;display:block;background:#092529;border-radius:10px;margin:10px 0}.logdetails{border-top:1px solid #7ead9f47;margin-top:10px;padding-top:10px}.logdata{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;color:#b5d1c8}.logdata b{display:block;color:#e0ebc3;font-size:16px}.action.util{width:46px;height:46px}.utility{gap:5px}.action.util.active{background:#d9e7ad;color:#19332f}.guidance{bottom:max(196px,calc(env(safe-area-inset-bottom) + 196px))}@media(max-height:650px){.computerGrid b{font-size:12px}.diveComputer{padding:7px 9px}.guidance{bottom:181px}}@media(max-width:375px){.utility{gap:4px}.action.util{width:40px;height:40px}.diveComputer{max-width:100%}.modrow b{font-size:13px}.readout label{font-size:9px}.hudtop .readout{padding:8px 7px}} #advancedMode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:14px;margin:8px 0 2px;background:#163237;border:1px solid #6d959177;border-radius:12px;color:#d5ece4}#advancedMode b{font-size:16px;display:block}#advancedMode small{font-size:13px;display:block;margin-top:4px;color:#a5c1b9;line-height:1.3}#advancedState{font-weight:800;border:1px solid #7aa59c70;border-radius:40px;padding:7px 12px;font-size:13px;min-width:50px;text-align:center}#advancedMode.advancedOn{border-color:#d9bd88;background:#473d2f}#advancedMode.advancedOn #advancedState{background:#e2c895;color:#31291b}.incidentLive{color:#ffd0ae;background:#623f2e58;border:1px solid #d49a7377;padding:10px;border-radius:9px;font-size:14px;line-height:1.3}.panel .incidentChoice{font-size:16px;padding:15px;line-height:1.4}.incidentLog{border-top:1px solid #79958a55;margin-top:8px;padding-top:8px}.incidentLog small{display:block;line-height:1.5}.incidentWrong{color:#f2aa99}#joy{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;z-index:3;touch-action:none}#joy *{pointer-events:none}.stick{display:grid;place-items:center;color:#112e31;font-size:11px;font-weight:900;letter-spacing:.03em}.joyArrow{position:absolute;font-size:17px;font-weight:800;color:#d4ede1;line-height:1}.joyUp{left:50%;top:8px;transform:translateX(-50%)}.joyDown{left:50%;bottom:8px;transform:translateX(-50%)}.joyLeft{left:8px;top:50%;transform:translateY(-50%)}.joyRight{right:8px;top:50%;transform:translateY(-50%)}#joy.engaged{border-color:#e0e6ad;background:#214b4caa}.joylabel{white-space:nowrap;letter-spacing:.03em}.entryFooter{position:sticky;bottom:0;margin:12px -4px -4px;padding:12px 4px 6px;background:#112d32;border-top:1px solid #729d9377;z-index:2}.entryStatus{font-size:13px;color:#cfe7d8;line-height:1.5;text-align:center;margin:0 0 5px}.needsCheck{outline:2px solid #edcd87;outline-offset:3px}#menu{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}.overlay{padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}.panel{max-height:calc(100dvh - max(20px,env(safe-area-inset-top)) - max(20px,env(safe-area-inset-bottom)))} #simBadge{position:absolute;right:14px;top:calc(max(12px,env(safe-area-inset-top)) + 56px);font-size:9px;color:#ffe5ab;pointer-events:none} .hero h1{font-size:clamp(38px,9.3vw,78px);line-height:.94;letter-spacing:-.055em}</style></head><body>
+<canvas id="world"></canvas>
+<div id="menu"><div class="wrap"><div class="top"><span class="logo"><b>◉</b> FRESHWATER EXPEDITIONS</span><span class="tiny" id="record">0 / 3 surveyed</span></div><div class="hero"><div class="eyebrow">GREAT LAKES WRECK DIVING</div><h1>GREAT LAKES<span>WRECK DIVER</span></h1><p>Descend into cold, freshwater depths. Photograph the wrecks, document maritime history, and return to the surface before your air runs low.</p></div><div class="callout" style="margin:10px 0"><b>Entertainment simulation only.</b> All credentials, gas displays, NDLs, decompression and emergency decisions are fictional game mechanics. Never use this game to plan or conduct real dives.</div><button class="secondary" id="appInfo" style="width:100%;margin:2px 0">About, privacy &amp; saved data</button><div class="certbox"><div><b id="certStatus">Student diver</b><small id="certCount">0 / 6 virtual certifications</small></div><button class="secondary" id="academy">Dive academy</button></div><button class="secondary" id="buddyEdit" style="width:100%;margin:10px 0 2px">Buddy: Pierce · Edit</button><button id="advancedMode" type="button" aria-pressed="false"><span><b>Advanced Mode</b><small>Random equipment incidents and team decisions</small></span><span id="advancedState">OFF</span></button><div class="sitebar"><div><strong>Great Lakes dive sites</strong><small id="siteTotal">Explore the wreck catalog</small></div><button class="secondary" id="diveLog">Dive log</button></div><div id="lakeFilters" class="lakeFilters"></div><div class="missions" id="missions"></div><div class="bottom"><button class="secondary" id="model">Wreck archive</button><button class="primary" id="start">Begin dive</button></div><p class="note">Inspired by real sites documented by 3DShipwrecks.org. Fictional simulation only; not for real diving. · iOS edition 1.0</p></div></div>
+<div id="hud"><div id="simBadge">GAME SIMULATION</div><div class="hudtop"><div class="readout"><label>DEPTH</label><strong id="depth">0 ft</strong></div><div class="readout air"><label>GAS REMAINING</label><strong id="air">100%</strong><div class="track"><div id="airbar" style="width:100%"></div></div></div><div class="readout"><label>PHOTOS</label><strong id="count">0/3</strong></div><button id="pause" aria-label="Pause">Ⅱ</button></div><div class="objective"><b id="siteName"></b><span id="task"></span></div><div class="guidance" id="guidance"></div><div class="diveComputer" id="computer"><div class="computerTitle"><b id="phaseLabel">DIVE COMPUTER</b><span id="runtime"></span></div><div class="computerGrid"><div><small>ACTIVE GAS</small><b id="mixHUD"></b></div><div><small>BUDDY</small><b id="buddyHUD"></b></div><div><small>ASCENT STATUS</small><b id="decoHUD"></b></div></div><div class="modrow"><div><small>MOD · FFW</small><b id="modHUD">—</b></div><div><small>PPO₂</small><b id="ppoHUD">—</b></div><div><small>SIM NDL</small><b id="ndlHUD">—</b></div></div><div id="modAlert" role="status"></div><div id="decoProgress" class="track" style="display:none"><div id="stopbar"></div></div></div></div>
+<div id="controls"><div id="joy"><span class="joyArrow joyUp">▲</span><span class="joyArrow joyDown">▼</span><span class="joyArrow joyLeft">◀</span><span class="joyArrow joyRight">▶</span><div class="stick" id="stick"><span>SWIM</span></div><div class="joylabel">HOLD OR DRAG</div></div><div class="actions"><div class="utility"><button class="action util" id="torch" aria-label="Toggle dive light"><i>✺</i>LIGHT</button><button class="action util" id="signal"><i>✋</i>BUDDY</button><button class="action util" id="switchGas"><i>◉</i>GAS</button></div><button class="action" id="boost"><i>≈</i> DPV</button><button class="action photo" id="photo"><i>◎</i> PHOTO</button></div></div><div class="flash" id="flash"></div><div id="toast"></div>
+<div class="overlay" id="modal"><div class="panel" id="panel"></div></div>
+<script>
+'use strict';
+const sites=[
+{name:'City of Grand Rapids',lake:'Lake Huron · Ontario',depth:15,year:1907,type:'Wooden passenger steamer',kind:0,features:['Engine base','Boiler remains','Hull timbers'],source:'shipwreck-city-of-grand-rapids',model:'242a67e1c31e49478ff6db707004ca43',credit:'Andrew Goodman for 3DShipwrecks.org',description:'A shallow wreck in Tobermory with scattered machinery and surviving lower hull timbers.'},
+{name:'Advance',lake:'Lake Michigan · Wisconsin',depth:80,year:1885,type:'Wooden schooner',kind:1,features:['Anchor windlass','Centerboard trunk','Stern timbers'],source:'shipwreck-advance-2025',model:'dcb85dfeb6534389b430c1e1f2073710',credit:'Andrew Goodman of 3DShipwrecks.org',description:'An 1853 schooner with much of its hull buried in sand; windlass, keel and hull fragments remain.'},
+{name:'Dunderberg',lake:'Lake Huron · Michigan',depth:150,year:1868,type:'Wooden schooner',kind:2,features:['Bowsprit & anchors','Capstan','Displaced rudder'],source:'shipwreck-dunderberg',model:'4fb7fa0aa0eb4bcb82acf230e167e5e7',credit:'3DShipwrecks.org',description:'A remarkably intact 172-foot schooner with surviving deck machinery and displaced rigging.'}
+];
+const courses=[
+{name:'Open Water Scuba Diver',short:'Open Water',depth:40,desc:'Practice movement, navigation and the return to the surface.',min:15,points:[{x:350,y:245},{x:520,y:375},{x:700,y:220}]},
+{name:'Deep Diver',short:'Deep Diver',depth:100,desc:'Complete a deeper navigation circuit and return with a gas reserve.',min:20,points:[{x:500,y:410},{x:700,y:590},{x:950,y:410}]},
+{name:'Computer Nitrox Diver',short:'Nitrox',depth:60,desc:'Locate all three training checkpoints and conserve your gas.',min:25,points:[{x:440,y:310},{x:760,y:450},{x:960,y:290}]},
+{name:'Advanced Nitrox Diver',short:'Advanced Nitrox',depth:100,desc:'Follow a longer simulated technical-diving navigation course.',min:25,points:[{x:520,y:530},{x:950,y:610},{x:1210,y:420}]},
+{name:'Decompression Procedures Diver',short:'Decompression Procedures',depth:150,desc:'Complete the virtual technical-diving survey circuit. No real decompression calculations.',min:25,points:[{x:660,y:680},{x:1040,y:710},{x:1360,y:520}]},
+{name:'Helitrox Diver',short:'Helitrox',depth:150,desc:'Finish the advanced deep-water challenge and surface with gas to spare.',min:30,points:[{x:675,y:720},{x:1140,y:770},{x:1470,y:650}]}
+];
+const requirements=[0,1,5];let earned=[],training=null;try{earned=JSON.parse(localStorage.getItem('deepBlueCerts')||'[]');if(!Array.isArray(earned))earned=[]}catch(e){}
+const active=()=>training===null?sites[selected]:{name:courses[training].name,depth:courses[training].depth,features:['Training station A','Training station B','Training station C'],kind:0};
+const $=id=>document.getElementById(id), canvas=$('world'),ctx=canvas.getContext('2d');
+let W=innerWidth,H=innerHeight,DPR=1,selected=0,mode='menu',p={x:200,y:45,vx:0,vy:0,face:1},camera={x:0,y:0},air=100,photos=[],elapsed=0,boost=false,joystick={x:0,y:0},keys={},last=0,t=0,toastTimer,completed={};try{completed=JSON.parse(localStorage.getItem('deepBlueSurvey')||'{}')}catch(e){}
+const WORLD=1880,FLOOR=870,water=45;const wreckTargets=[{x:650,y:730},{x:1010,y:697},{x:1380,y:748}];
+let targets=wreckTargets;
+const rand=n=>{let s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(2,devicePixelRatio||1);canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}window.addEventListener('resize',resize);resize();
+function poly(c,arr,fill,stroke='',width=1){c.beginPath();arr.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
+function line(c,arr,stroke,w=2){c.beginPath();arr.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle=stroke;c.lineWidth=w;c.lineCap='round';c.stroke()}
+function ellipse(c,x,y,rx,ry,fill){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill()}
+function wreck(c,kind){c.save();c.translate(610,815);const hull=kind===2? '#453b2d':'#534b37',upper=kind===2?-108:-49;
+ellipse(c,390,14,515,47,'#081b1d9b');
+if(kind===2){poly(c,[[-110,-115],[-30,-95],[800,-95],[875,-130],[830,-28],[750,5],[35,5],[-45,-22]],'#362f28','#82765a',3);poly(c,[[-110,-115],[-30,-139],[810,-126],[875,-130],[800,-95],[-30,-95]],'#6e6248','#a2966f',2);
+for(let y=-80;y<4;y+=15)line(c,[[-48+(y+80)*.6,y],[817-(y+80)*.65,y-3]],'#65563e',2);
+for(let x=-25;x<820;x+=29)line(c,[[x,-96],[x+7,-22]],'#2e2924',2);
+for(let x=0;x<800;x+=54){line(c,[[x,-95],[x,-122]],'#9c8c63',4)}line(c,[[-5,-122],[802,-122]],'#847554',4);
+line(c,[[805,-113],[975,-182]],'#70634b',8);line(c,[[150,-99],[385,-272]],'#695d46',8);line(c,[[390,-271],[810,-132]],'#80725c',1.4);line(c,[[390,-271],[150,-99]],'#80725c',1.4);line(c,[[400,-95],[675,-215]],'#706347',7);poly(c,[[300,-101],[300,-140],[385,-140],[385,-101]],'#4a4030','#8e7f5c',2);ellipse(c,396,-120,19,10,'#9a8b62');line(c,[[390,-121],[390,-99]],'#9b8960',6);
+}else{poly(c,[[-105,-46],[-30,-18],[45,-27],[100,-17],[195,-42],[290,-15],[380,-35],[500,-16],[635,-55],[703,-30],[837,-47],[796,7],[25,10],[-49,-7]],hull,'#81765e',2);
+for(let x=-50;x<820;x+=33){let h=35+rand(x+94)*62;line(c,[[x,2],[x+10,-h],[x+26,-h-4]],'#6f6246',5);line(c,[[x+2,1],[x+12,-h]],'#b5a17a55',1)}
+for(let y=-16;y<7;y+=8)line(c,[[-24,y],[790,y]],'#8b7d5d',2);
+if(kind===0){poly(c,[[20,-4],[20,-100],[130,-100],[130,-3]],'#463f34','#958666',2);for(let x=30;x<130;x+=19){line(c,[[x,-94],[x+2,-9]],'#73745f',5)}ellipse(c,405,-55,75,58,'#5c5e51');ellipse(c,405,-55,60,47,'#293b37');ellipse(c,405,-55,16,18,'#827d66');line(c,[[405,-114],[405,-9]],'#7b7762',3);line(c,[[337,-55],[472,-55]],'#7b7762',3);}
+else{poly(c,[[325,-8],[325,-95],[410,-104],[410,-8]],'#544a36','#998866',2);line(c,[[335,-85],[400,-85]],'#b39e6b',3);line(c,[[42,-51],[115,-51]],'#99865b',9);ellipse(c,80,-51,22,24,'#4a4536');}
+}
+for(let i=0;i<140;i++){let x=rand(i+320)*900-75,y=-rand(i+820)*(kind===2?95:31),r=1+rand(i+81)*2;ellipse(c,x,y,r,r,'#afaa8260')}
+for(let i=0;i<24;i++){let x=rand(i+232)*1100-133,y=rand(i+432)*22+5;line(c,[[x,y],[x+rand(i+39)*36,y-9]],'#82735988',2)}
+c.restore()}
+function drawThumbnail(c,kind){c.width=176;c.height=188;const a=c.getContext('2d');let g=a.createLinearGradient(0,0,0,188);g.addColorStop(0,'#426a69');g.addColorStop(1,'#091e24');a.fillStyle=g;a.fillRect(0,0,176,188);a.save();a.translate(-75,-105);a.scale(.205,.27);wreck(a,kind);a.restore();for(let i=0;i<40;i++)ellipse(a,rand(i+100)*176,rand(i+300)*188,1,1,'#c7dfbd50')}
+function renderMenu(){ training=null; $('certCount').textContent=earned.length+' / '+courses.length+' virtual certifications';$('certStatus').textContent=earned.length?courses[earned[earned.length-1]].name:'Student diver';$('start').textContent=earned.includes(requirements[selected])?'Begin dive':'Earn required certification'; $('missions').innerHTML=sites.map((s,i)=>'<button class="mission '+(selected===i?'selected':'')+(!earned.includes(requirements[i])?' locked':'')+'" data-id="'+i+'"><canvas id="thumb'+i+'"></canvas><span class="details"><b>'+s.name+'</b><small>'+s.lake+' · '+s.year+(completed[i]?' · ✓':'')+'</small><small>'+(!earned.includes(requirements[i])?'🔒 '+courses[requirements[i]].short:'✓ Certified for this site')+'</small></span><span class="depth">'+s.depth+' ft<small>DEPTH</small></span></button>').join('');sites.forEach((s,i)=>drawThumbnail($('thumb'+i),s.kind));document.querySelectorAll('.mission').forEach(b=>b.onclick=()=>{selected=+b.dataset.id;renderMenu()});$('record').textContent=Object.keys(completed).length+' / 3 surveyed'}
+// Render the menu only after the full site and certification catalog is loaded.
+function openPanel(html){$('panel').innerHTML=html;$('modal').style.display='flex'}
+function closePanel(){$('modal').style.display='none';$('panel').innerHTML=''}
+function viewModel(){let s=sites[selected];openPanel('<button class="close" id="closeModel" aria-label="Close">×</button><div class="eyebrow">WRECK ARCHIVE</div><h2>'+s.name+'</h2><p>'+s.type+' · Sank '+s.year+' · '+s.depth+' ft<br>'+s.description+'</p><div class="callout">Original third-party 3D models are not bundled with the offline edition. The game uses stylized wreck art.</div><p><small>Original unmodified model © '+s.credit+' (CC BY-ND). Hosted by Sketchfab. <span>View original model and wreck records</span>.</small></p><button class="primary" id="backModel">Back to dive sites</button>');$('closeModel').onclick=$('backModel').onclick=closePanel}
+$('model').onclick=viewModel;
+function academy(){let rows=courses.map((c,i)=>'<button class="course" data-course="'+i+'" '+(i>0&&!earned.includes(i-1)?'disabled':'')+'><div><b>'+c.name+'</b><small>'+c.desc+'</small></div><span>'+(earned.includes(i)?'✓ Earned':i>0&&!earned.includes(i-1)?'🔒 Locked':'Train')+'</span></button>').join('');openPanel('<button class="close" id="closeAcademy" aria-label="Close">×</button><div class="eyebrow">VIRTUAL CERTIFICATIONS</div><h2>Dive academy</h2><p>Pass each training circuit to earn a game-only credential. These are not actual SDI/TDI certifications or official certification prerequisites.</p>'+rows+'<p><small>Game progression is inspired by general diving concepts. Real dives require appropriate training, equipment and site-specific planning.</small></p>');$('closeAcademy').onclick=closePanel;document.querySelectorAll('[data-course]').forEach(b=>b.onclick=()=>{training=+b.dataset.course;start(true)})}
+$('academy').onclick=academy;
+function start(isTraining=false){if(!isTraining&&!earned.includes(requirements[selected])){academy();return}if(!isTraining)training=null;targets=training===null?wreckTargets:courses[training].points;mode='playing';air=100;photos=[false,false,false];elapsed=0;p={x:200,y:water+18,vx:0,vy:0,face:1};camera={x:0,y:0};joystick={x:0,y:0};keys={};boost=false;$('menu').style.display='none';$('hud').style.display='block';$('controls').style.display='block';$('siteName').textContent=active().name;closePanel();showToast(training===null?'Follow the markers to document the wreck.':'Check in at 3 stations; surface with '+courses[training].min+'% gas.');updateHUD()}
+$('start').onclick=()=>start(false);
+function menu(){mode='menu';closePanel();$('menu').style.display='block';$('hud').style.display='none';$('controls').style.display='none';$('toast').style.display='none';renderMenu()}
+function pause(){if(mode!=='playing')return;mode='paused';boost=false;joystick={x:0,y:0};openPanel('<div class="eyebrow">DIVE PAUSED</div><h2>'+active().name+'</h2><p>Use the thumbstick to swim. Hold DPV to move faster, then tap PHOTO near a survey marker. Return to the surface when all photos are taken.</p><button class="primary" id="resume">Resume dive</button><button class="secondary" id="quit">Return to dive sites</button>');$('resume').onclick=()=>{closePanel();mode='playing'};$('quit').onclick=menu}
+$('pause').onclick=pause;
+function showToast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').style.display='block';toastTimer=setTimeout(()=>$('toast').style.display='none',2600)}
+function finish(win){mode='ended';$('controls').style.display='none';let n=photos.filter(Boolean).length,course=training===null?null:courses[training];if(course && air<course.min)win=false;if(win&&course){if(!earned.includes(training))earned.push(training);try{localStorage.setItem('deepBlueCerts',JSON.stringify(earned))}catch(e){}}else if(win){completed[selected]=true;try{localStorage.setItem('deepBlueSurvey',JSON.stringify(completed))}catch(e){}}
+openPanel('<div class="eyebrow">'+(win?(course?'VIRTUAL CERTIFICATION EARNED':'SURVEY COMPLETE'):'DIVE ENDED')+'</div><h2>'+(win?(course?course.name:'Wreck documented.'):air<=0?'Out of air.':'Try the circuit again.')+'</h2><p>'+(win?(course?'Training challenge passed. Your virtual credential is saved.':'Your photographs have been added to your dive log. The wreck remains undisturbed.'):(course?'Complete all three stations and finish with at least '+course.min+'% gas.':'Try again to document all three features and surface with air remaining.'))+'</p><div class="stats"><div class="stat"><b>'+n+'/3</b><small>'+(course?'CHECKPOINTS':'PHOTOGRAPHS')+'</small></div><div class="stat"><b>'+Math.ceil(air)+'%</b><small>GAS LEFT</small></div></div><button class="primary" id="next">'+(win&&course?'Return to dive academy':'Dive again')+'</button><button class="secondary" id="finishMenu">Dive sites</button>');$('next').onclick=()=>{if(win&&course){menu();academy()}else start(training!==null)};$('finishMenu').onclick=menu}
+function takePhoto(){if(mode!=='playing')return;let index=targets.findIndex((q,i)=>!photos[i]&&Math.hypot(p.x-q.x,p.y-q.y)<100);if(index<0){showToast('Swim closer to a survey marker.');return}photos[index]=true;let f=$('flash');f.style.opacity='.75';setTimeout(()=>f.style.opacity='0',100);showToast(active().features[index]+(training===null?' documented!':' completed!'));updateHUD()}
+$('photo').onclick=takePhoto;
+let joyPointer=null,joyKind='',joyAssist=false,joyDragged=false,joyStart=0,swimPulseUntil=0;
+function targetSwim(){let q;if(typeof allTasks==='function'&&allTasks()){let stop=stageNow();q=stop?{x:p.x,y:stop.y}:{x:200,y:water+12}}else q=targets[photos.findIndex(v=>!v)];if(!q)return {x:0,y:0};let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);return d<18?{x:0,y:0}:{x:dx/d,y:dy/d}}
+function swimInputVector(){return joyAssist||elapsed<swimPulseUntil?targetSwim():joystick}
+function drawStick(v){let r=$('joy').getBoundingClientRect(),m=r.width*.32;$('stick').style.transform='translate(calc(-50% + '+v.x*m+'px),calc(-50% + '+v.y*m+'px))'}
+function joymove(x,y,initial=false){let r=$('joy').getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2,d=Math.hypot(dx,dy),m=Math.max(1,r.width*.32);if(initial&&d<m*.24)joyAssist=true;if(d>m*.24){joyDragged=true;joyAssist=false}if(joyAssist){joystick=targetSwim()}else if(d<m*.10){joystick={x:0,y:0}}else{let k=d>m?m/d:1;joystick={x:dx*k/m,y:dy*k/m}}drawStick(joystick)}
+function beginJoy(kind,id,x,y){if(mode!=='playing'||joyPointer!==null)return false;joyPointer=id;joyKind=kind;joyDragged=false;joyAssist=false;joyStart=elapsed;swimPulseUntil=0;$('joy').classList.add('engaged');joymove(x,y,true);return true}
+function releaseJoy(){joyPointer=null;joyKind='';joyAssist=false;joyDragged=false;swimPulseUntil=0;joystick={x:0,y:0};$('stick').style.transform='translate(-50%,-50%)';$('joy').classList.remove('engaged')}
+function endJoy(kind,id,allowPulse){if(joyPointer!==id||joyKind!==kind)return;let tap=allowPulse&&joyAssist&&!joyDragged&&elapsed-joyStart<.25;releaseJoy();if(tap&&mode==='playing')swimPulseUntil=elapsed+.32}
+$('joy').onpointerdown=e=>{e.preventDefault();if(beginJoy('pointer',e.pointerId,e.clientX,e.clientY)){try{$('joy').setPointerCapture(e.pointerId)}catch(err){}}};
+window.addEventListener('pointermove',e=>{if(joyKind==='pointer'&&joyPointer===e.pointerId)joymove(e.clientX,e.clientY)});
+window.addEventListener('pointerup',e=>endJoy('pointer',e.pointerId,true));window.addEventListener('pointercancel',e=>endJoy('pointer',e.pointerId,false));$('joy').onlostpointercapture=e=>endJoy('pointer',e.pointerId,false);
+$('joy').addEventListener('touchstart',e=>{e.preventDefault();let t=e.changedTouches[0];if(t)beginJoy('touch',t.identifier,t.clientX,t.clientY)},{passive:false});
+window.addEventListener('touchmove',e=>{if(joyKind!=='touch')return;let t=Array.from(e.changedTouches).find(x=>x.identifier===joyPointer);if(t){e.preventDefault();joymove(t.clientX,t.clientY)}},{passive:false});
+window.addEventListener('touchend',e=>{for(let t of e.changedTouches)endJoy('touch',t.identifier,true)});window.addEventListener('touchcancel',e=>{for(let t of e.changedTouches)endJoy('touch',t.identifier,false)});
+window.addEventListener('blur',()=>{releaseJoy();boost=false;keys={}});
+$('boost').onpointerdown=e=>{e.preventDefault();boost=true;$('boost').setPointerCapture(e.pointerId)};$('boost').onpointerup=$('boost').onpointercancel=$('boost').onlostpointercapture=()=>boost=false;
+window.addEventListener('keydown',e=>{keys[e.code]=true;if(mode==='playing'&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='Space')takePhoto();if(e.code==='Escape')pause()});window.addEventListener('keyup',e=>keys[e.code]=false);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+function updateHUD(){let site=active(),n=photos.filter(Boolean).length;$('depth').textContent=Math.round(clamp((p.y-water)/(training===null?FLOOR-water:Math.max(...targets.map(q=>q.y))-water),0,1)*site.depth)+' ft';$('air').textContent=Math.ceil(air)+'%';$('airbar').style.width=air+'%';$('airbar').style.background=air<25?'#ec9678':'#a7e2bf';$('count').textContent=n+'/3';$('count').previousElementSibling.textContent=training===null?'PHOTOS':'CHECKPOINTS';$('photo').innerHTML=training===null?'<i>◎</i> PHOTO':'<i>◎</i> CHECK IN';$('task').textContent=n===3?'Survey complete. Ascend to the surface.':(training===null?'Photograph: ':'Check in: ')+site.features[photos.findIndex(v=>!v)];let q=n===3?{x:p.x,y:water}:targets[photos.findIndex(v=>!v)],dx=q.x-p.x,dy=q.y-p.y;let arrow=Math.abs(dx)>Math.abs(dy)?(dx>0?'→':'←'):(dy>0?'↓':'↑');$('guidance').textContent=n===3?'↑  SURFACE':Math.hypot(dx,dy)<100?'◎  PHOTO IN RANGE':arrow+'  SURVEY MARKER'}
+function drawDiver(c){c.save();c.translate(p.x,p.y);c.scale(p.face,1);let angle=clamp(p.vy/230,-.68,.68);c.rotate(angle);let beam=c.createRadialGradient(29,2,3,70,5,150);beam.addColorStop(0,'#ecf0ba45');beam.addColorStop(1,'#e0f1b300');if(typeof lightOn==='undefined'||lightOn)poly(c,[[22,2],[155,-58],[180,5],[155,68]],beam);
+ellipse(c,-7,-7,25,12,'#08191d');for(let x of [-12,0]){c.fillStyle='#bcc6b1';c.fillRect(x-14,-19,24,8);ellipse(c,x-14,-15,4,4,'#8e9b8d');ellipse(c,x+10,-15,4,4,'#8e9b8d')}
+ellipse(c,18,-3,11,12,'#111c1e');ellipse(c,24,-4,7,5,'#9fc7b2');line(c,[[1,4],[22,11],[36,3]],'#081b1f',7);ellipse(c,35,2,4,4,'#dce4b2');let kick=Math.sin(t*9)*5;line(c,[[-17,2],[-38,11+kick],[-50,6+kick]],'#132226',8);poly(c,[[-49,2+kick],[-71,-2+kick],[-69,14+kick],[-49,10+kick]],'#c2cba0');line(c,[[-16,5],[-35,-2-kick],[-48,2-kick]],'#24353a',7);poly(c,[[-50,-1-kick],[-68,-10-kick],[-72,4-kick],[-50,6-kick]],'#9daa83');c.restore();for(let i=0;i<5;i++){let phase=(t*.7+i*.23)%1,br=1.5+phase*2;c.strokeStyle='rgba(201,236,223,'+(.75*(1-phase))+')';c.lineWidth=1;c.beginPath();c.arc(p.x+17*p.face+Math.sin(phase*6+i)*8,p.y-18-phase*110,br,0,Math.PI*2);c.stroke()}}
+function underwater(){let scale=mode==='menu'?Math.max(W/1300,H/870):1;let cx=mode==='menu'?500:camera.x,cy=mode==='menu'?120:camera.y;ctx.setTransform(DPR,0,0,DPR,0,0);let deep=mode==='menu'?.5:clamp((camera.y+H*.5)/FLOOR,0,1);let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,deep>.62?'#12383c':'#397d79');bg.addColorStop(.45,'#194a4c');bg.addColorStop(1,'#091e25');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ctx.save();ctx.scale(scale,scale);ctx.translate(-cx,-cy);
+let visibleW=W/scale,visibleH=H/scale;
+if(cy<water){ctx.fillStyle='#769a90';ctx.fillRect(0,-500,WORLD,water+500);ctx.fillStyle='#3c7876';ctx.fillRect(0,water,WORLD,14);for(let i=0;i<22;i++){let x=i*100;line(ctx,[[x,water+Math.sin(t*2+i)*3],[x+70,water+Math.cos(t*2+i)*3]],'#b6d1bc80',2)}poly(ctx,[[112,21],[302,21],[281,44],[135,44]],'#d8d5b6','#253f3b',2);poly(ctx,[[170,21],[170,0],[240,0],[250,21]],'#aab9a4');ctx.fillStyle='#173d43';ctx.fillRect(182,3,43,12);ctx.font='bold 12px system-ui';ctx.fillStyle='#153b3c';ctx.textAlign='center';ctx.fillText('ADVENTURE ONE',207,35);line(ctx,[[200,45],[200,300]],'#ebd9a64f',2)}
+for(let i=0;i<11;i++){let x=i*210+Math.sin(t*.2+i)*25;poly(ctx,[[x,water],[x+33,water],[x+210,FLOOR],[x+110,FLOOR]],'rgba(180,220,182,'+(selected===2?.018:.035)+')')}
+for(let i=0;i<170;i++){let x=rand(i+500)*WORLD+Math.sin(t*.35+i)*10,y=rand(i+891)*FLOOR;ellipse(ctx,x,y,rand(i+182)*1.8+.3,rand(i+182)*1.8+.3,'#aed9be45')}
+for(let i=0;i<12;i++){let x=(rand(i+75)*WORLD+t*(i%2?12:-9)+WORLD*100)%WORLD,y=160+rand(i+196)*570;ctx.save();ctx.translate(x,y);ctx.scale(i%2?1:-1,1);ellipse(ctx,0,0,13,4,'#9dbdae50');poly(ctx,[[-10,0],[-22,-6],[-22,6]],'#9dbdae50');ctx.restore()}
+poly(ctx,[[-300,FLOOR],...Array.from({length:22},(_,i)=>[i*100,FLOOR+Math.sin(i*.9)*11]),[2200,1200],[-300,1200]],'#4b5445');for(let i=0;i<450;i++){let x=rand(i+53)*WORLD,y=FLOOR+rand(i+211)*65;ellipse(ctx,x,y,rand(i+87)*7+1,rand(i+22)*2+1,'#a6aa7850')}if(training===null||mode==='menu'){wreck(ctx,sites[selected].kind)}else{for(let i=0;i<targets.length;i++){let q=targets[i];line(ctx,[[q.x,q.y],[q.x,FLOOR]],'#b9cda555',2);ellipse(ctx,q.x,q.y,33,11,'#c5cc8f40');ctx.strokeStyle='#e4e2a3';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q.x,q.y,35,14,0,0,Math.PI*2);ctx.stroke();line(ctx,[[q.x-33,q.y],[q.x+33,q.y]],'#87a69b',3)}}
+if(mode!=='menu'){for(let i=0;i<targets.length;i++){if(photos[i]||(typeof missionAbort!=='undefined'&&missionAbort))continue;let q=targets[i],r=21+Math.sin(t*4+i)*3;ctx.strokeStyle='#dbeaa8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(q.x,q.y,r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(q.x,q.y,37,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.font='bold 12px system-ui';ctx.fillStyle='#e7f3d1';ctx.textAlign='center';ctx.fillText('◎',q.x,q.y+5);ctx.fillText(training!==null&&typeof drills!=='undefined'?drills[training][i].title:active().features[i],q.x,q.y-45)}drawDiver(ctx);if(typeof drawTeam==='function')drawTeam(ctx)}
+ctx.restore();if(typeof drawVisibility==='function')drawVisibility(ctx);let vignette=ctx.createRadialGradient(W*.5,H*.48,Math.min(W,H)*.2,W*.5,H*.5,Math.max(W,H)*.76);vignette.addColorStop(0,'#00121600');vignette.addColorStop(1,selected===2?'#000b14ae':'#00141c80');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H)}
+function tick(now){let dt=Math.min(.05,(now-last)/1000||0);last=now;t+=dt;if(mode==='playing'){elapsed+=dt;let ix=joystick.x+(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),iy=joystick.y+(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0);let n=Math.max(1,Math.hypot(ix,iy)),speed=(boost||keys.ShiftLeft)?310:180;let lerp=Math.min(1,dt*6);p.vx+=(ix/n*speed-p.vx)*lerp;p.vy+=(iy/n*speed-p.vy)*lerp;p.x=clamp(p.x+p.vx*dt,30,WORLD-30);p.y=clamp(p.y+p.vy*dt,water+8,FLOOR-27);if(Math.abs(p.vx)>9)p.face=p.vx>0?1:-1;let depth=(p.y-water)/(FLOOR-water);air=Math.max(0,air-dt*(.43+depth*.55+(boost?.18:0)+(training===null?selected:training*.4)*.08));camera.x+=(clamp(p.x-W*.5,-40,Math.max(-40,WORLD-W+40))-camera.x)*Math.min(1,dt*7);camera.y+=(clamp(p.y-H*.47,-50,Math.max(-50,FLOOR-H+75))-camera.y)*Math.min(1,dt*7);updateHUD();if(air<=0)finish(false);else if(photos.every(Boolean)&&p.y<water+24)finish(true)}underwater();requestAnimationFrame(tick)}
+</script><script>
+// Documented Great Lakes wreck sites; playable geometry is an original stylized illustration.
+const additionalSites=[
+ {name:'Noquebay',lake:'Lake Superior · Wisconsin',depth:12,year:1905,type:'Wooden schooner barge',kind:4,features:['Keelson timbers','Donkey boiler','Broken windlass'],source:'shipwreck-noquebay',model:'9819d0b2ad7546668eb52831b92c03dd',credit:'Andrew Goodman and 3DShipwrecks.org',description:'A shallow site whose remaining timbers and machinery are exposed by shifting sands.',req:0},
+ {name:'Aloha',lake:'Lake Ontario · Ontario',depth:55,year:1917,type:'Wooden schooner barge',kind:2,features:['Centerboard trunk','Anchor windlass','Donkey boiler'],source:'shipwreck-aloha',model:'4b599ff92c1e43f4b923a18b0fbbcef6',credit:'3DShipwrecks.org',description:'The surviving hull is largely intact with a collapsed deck and damaged stern; two centerboard trunks remain.',req:0},
+ {name:'Sandusky',lake:'Lake Michigan · Michigan',depth:80,year:1856,type:'Wooden brigantine',kind:2,features:['Bowsprit','Midship capstan','Rudder and tiller'],source:'shipwreck-sandusky',model:'039970ab0a61427ea41d3612f76b9c18',credit:'Andrew Goodman and Ken Merryman of 3DShipwrecks.org',description:'An upright hull with much of its deck collapsed and preserved sailing gear.',req:1},
+ {name:'Col. A. B. Williams',lake:'Lake Huron · Michigan',depth:84,year:1864,type:'Wooden schooner',kind:2,features:['Large windlass','Deck hatches','Bilge pump'],source:'shipwreck-col-a-b-williams',model:'7dd34e413b3d403abb92d147d105ee14',credit:'3DShipwrecks.org',description:'An upright schooner with deck machinery and mostly intact hull.',req:1},
+ {name:'New York',lake:'Lake Huron · Michigan',depth:117,year:1877,type:'Wooden propeller steamer',kind:3,features:['Twin oscillating engines','Boiler','Twin propellers'],source:'shipwreck-new-york',model:null,credit:'Andrew Goodman, Jon Connolly and 3DShipwrecks.org',description:'The lower remains of a steamship with engines, distinctive propellers and surviving machinery.',req:1},
+ {name:'Crystal Wreck',lake:'Lake Erie · Ontario',depth:120,year:null,type:'Unidentified schooner or brig',kind:2,features:['Anchor windlass','Ship wheel','Bowsprit'],source:'shipwreck-crystal-wreck-aka-unknown',model:'248d94cf670d45fab035bda8631bc90d',credit:'Andrew Goodman and Tamara Thomsen of 3DShipwrecks.org',description:'An unidentified wooden sailing vessel with a largely intact hull and deck fittings.',req:1},
+ {name:'Eber Ward',lake:'Lake Michigan · Michigan',depth:145,depthLabel:'110–145 ft',year:1909,type:'Wooden package freighter',kind:3,features:['Bow damage','Steam engine','Propeller'],source:'shipwreck-eber-ward',model:'7977a1ac220f440a88df0ed1da525d33',credit:'Andrew Goodman, Andrew Merryman of 3DShipwrecks.org',description:'Upright wooden freighter with surviving machinery and a visible bow gash. Game target uses the deepest reported depth.',req:5},
+ {name:'Samuel Mather',lake:'Lake Superior · Michigan',depth:170,year:1891,type:'Wooden bulk freighter',kind:3,features:['Standing mast','Trumpet ventilator','Stern cabins'],source:'shipwreck-samuel-mather',model:'5c8412419e3c4d4b91922b0d963cac60',credit:'3DShipwrecks.org',description:'A preserved wooden freighter with recognisable mast, ventilator and stern structures.',req:6},
+ {name:'City of Detroit',lake:'Lake Huron · Michigan',depth:180,year:1873,type:'Wooden propeller steamer',kind:3,features:['Hogging arches','Boiler and engine','Cargo winch'],source:'shipwreck-city-of-detroit',model:'66b5ac73106840e2939a21ac637f245d',credit:'Andrew Goodman, Jon Connolly of 3DShipwrecks.org',description:'Mostly intact hull with distinctive hogging arches and steam machinery.',req:6},
+ {name:'Comet',lake:'Lake Superior · Michigan',depth:230,year:1875,type:'Wooden package freighter',kind:3,features:['Hogging arch','Steam engine','Propeller'],source:'shipwreck-comet-propeller',model:'5d69d369b45a45a59357c2c3981251ca',credit:'Andrew Goodman, Dusty Klifman, Ray Wilson, 3DShipwrecks.org',description:'A deep freighter with a buried bow, collapsed cabins and surviving arches and machinery.',req:7},
+ {name:'Nelson',lake:'Lake Superior · Michigan',depth:230,year:1899,type:'Wooden schooner barge',kind:2,features:['Broken bow','Forecastle deck','Intact hull'],source:'shipwreck-nelson',model:null,credit:'3DShipwrecks.org',description:'An upright hull with the forward section broken away. The archive does not publish the site coordinates.',req:7}
+];
+sites.push(...additionalSites);requirements.push(...additionalSites.map(x=>x.req));
+courses.push(
+ {name:'Trimix Diver',short:'Trimix',depth:190,desc:'Theory, gas identification, deep position control and staged team ascent.',min:20,points:[{x:660,y:680},{x:1100,y:760},{x:1400,y:700}]},
+ {name:'Advanced Trimix Diver',short:'Advanced Trimix',depth:230,desc:'Advanced gas and MOD theory, deep trim, team survey and decompression.',min:20,points:[{x:700,y:690},{x:1180,y:760},{x:1460,y:730}]}
+);
+const expandedSites=[
+  {
+    "name": "Alice G",
+    "kind": 0,
+    "type": "Tug",
+    "depth": 20,
+    "year": 1927,
+    "lake": "Lake Huron · Ontario",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-alice-g",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented tug. Open the archive record for the real wreck details and model.",
+    "req": 0
+  },
+  {
+    "name": "Typo",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 180,
+    "year": 1899,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-typo",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 6
+  },
+  {
+    "name": "F. T. Barney",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 160,
+    "year": null,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Windlass",
+      "Mast remains",
+      "Rudder"
+    ],
+    "source": "shipwreck-f-t-barney",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 6
+  },
+  {
+    "name": "Falcon",
+    "kind": 4,
+    "type": "Bulk freighter",
+    "depth": 25,
+    "year": 1901,
+    "lake": "Lake Michigan · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-falcon",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented bulk freighter. Open the archive record for the real wreck details and model.",
+    "req": 0
+  },
+  {
+    "name": "Arctic",
+    "kind": 3,
+    "type": "Propeller steamer",
+    "depth": 127,
+    "year": 1893,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-arctic",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented propeller steamer. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "Iron Chief",
+    "kind": 3,
+    "type": "Propeller steamer",
+    "depth": 130,
+    "year": 1904,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-iron-chief",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented propeller steamer. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "Ironsides",
+    "kind": 3,
+    "type": "Propeller steamer",
+    "depth": 120,
+    "year": 1873,
+    "lake": "Lake Michigan · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-ironsides",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented propeller steamer. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "North Star",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 150,
+    "year": 1857,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-north-star-schooner-2026",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 5
+  },
+  {
+    "name": "Appomattox",
+    "kind": 4,
+    "type": "Bulk freighter",
+    "depth": 20,
+    "year": 1905,
+    "lake": "Lake Michigan · Wisconsin",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-appomattox",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented bulk freighter. Open the archive record for the real wreck details and model.",
+    "req": 0
+  },
+  {
+    "name": "Metropole",
+    "kind": 3,
+    "type": "Steambarge",
+    "depth": 150,
+    "year": 1903,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-metropole",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented steambarge. Open the archive record for the real wreck details and model.",
+    "req": 5
+  },
+  {
+    "name": "Kyle Spangler",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 180,
+    "year": 1860,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-kyle-spangler-schooner",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 6
+  },
+  {
+    "name": "Sweepstakes",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 20,
+    "year": 1896,
+    "lake": "Lake Huron · Ontario",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-sweepstakes",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 0
+  },
+  {
+    "name": "James Bentley",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 170,
+    "year": 1878,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-james-bentley",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 6
+  },
+  {
+    "name": "Forest City",
+    "kind": 3,
+    "type": "Bulk freighter",
+    "depth": 150,
+    "year": 1904,
+    "lake": "Lake Huron · Ontario",
+    "depthLabel": "60–150 ft",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-forest-city",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Archive depth range 60–150 ft. Game target uses the deepest reported depth; the survey markers are stylized.",
+    "req": 5
+  },
+  {
+    "name": "Anna C. Minch",
+    "kind": 4,
+    "type": "Steamship",
+    "depth": 45,
+    "year": null,
+    "lake": "Lake Michigan · Michigan",
+    "depthLabel": "35–45 ft",
+    "features": [
+      "Anchor windlass",
+      "Scotch boilers",
+      "Steam engine"
+    ],
+    "source": "shipwreck-anna-c-minch",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Archive depth range 35–45 ft. Game target uses the deepest reported depth; the survey markers are stylized.",
+    "req": 0
+  },
+  {
+    "name": "Carrington",
+    "kind": 1,
+    "type": "Schooner",
+    "depth": 57,
+    "year": 1870,
+    "lake": "Lake Michigan · Wisconsin",
+    "depthLabel": "32–57 ft",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-carrington",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Archive depth range 32–57 ft. Game target uses the deepest reported depth; the survey markers are stylized.",
+    "req": 0
+  },
+  {
+    "name": "Albany",
+    "kind": 3,
+    "type": "Package freighter",
+    "depth": 140,
+    "year": 1893,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-albany",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented package freighter. Open the archive record for the real wreck details and model.",
+    "req": 5
+  },
+  {
+    "name": "Annie Falconer",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 80,
+    "year": 1904,
+    "lake": "Lake Ontario · Ontario",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-annie-falconer",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "Katie Eccles",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 100,
+    "year": 1922,
+    "lake": "Lake Ontario · Ontario",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-katie-eccles",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "City of Sheboygan",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 100,
+    "year": 1915,
+    "lake": "Lake Ontario · Ontario",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-city-of-sheboygan",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "Superior",
+    "kind": 4,
+    "type": "Sidewheel steamer",
+    "depth": 20,
+    "year": 1856,
+    "lake": "Lake Superior · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-superior",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented sidewheel steamer. Open the archive record for the real wreck details and model.",
+    "req": 0
+  },
+  {
+    "name": "C. B. Benson",
+    "kind": 1,
+    "type": "Barkentine",
+    "depth": 80,
+    "year": 1893,
+    "lake": "Lake Erie · Ontario",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "c-b-benson",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented barkentine. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "Elva",
+    "kind": 0,
+    "type": "Yacht",
+    "depth": 140,
+    "year": 1954,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-elva",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented yacht. Open the archive record for the real wreck details and model.",
+    "req": 5
+  },
+  {
+    "name": "Northwestern",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 135,
+    "year": 1850,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-northwestern",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 5
+  },
+  {
+    "name": "William Rend",
+    "kind": 4,
+    "type": "Bulk freighter",
+    "depth": 17,
+    "year": 1917,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-william-rend",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented bulk freighter. Open the archive record for the real wreck details and model.",
+    "req": 0
+  },
+  {
+    "name": "Manasoo",
+    "kind": 3,
+    "type": "Steel propeller steamer",
+    "depth": 210,
+    "year": 1928,
+    "lake": "Lake Huron · Ontario",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-manasoo-2022",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented steel propeller steamer. Open the archive record for the real wreck details and model.",
+    "req": 7
+  },
+  {
+    "name": "Niko",
+    "kind": 4,
+    "type": "Steambarge",
+    "depth": 35,
+    "year": 1924,
+    "lake": "Lake Michigan · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-niko",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented steambarge. Open the archive record for the real wreck details and model.",
+    "req": 0
+  },
+  {
+    "name": "Cornwall",
+    "kind": 3,
+    "type": "Sidewheel steamer",
+    "depth": 70,
+    "year": 1928,
+    "lake": "Lake Ontario · Ontario",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-cornwall",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented sidewheel steamer. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "Perseverance",
+    "kind": 1,
+    "type": "Schooner",
+    "depth": 60,
+    "year": 1864,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-perseverance",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 0
+  },
+  {
+    "name": "W. G. Mason",
+    "kind": 0,
+    "type": "Tug",
+    "depth": 12,
+    "year": 1926,
+    "lake": "Lake Huron · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-w-g-mason",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented tug. Open the archive record for the real wreck details and model.",
+    "req": 0
+  },
+  {
+    "name": "Milwaukee Car Ferry",
+    "kind": 3,
+    "type": "Railroad car ferry",
+    "depth": 125,
+    "year": null,
+    "lake": "Lake Michigan · Wisconsin",
+    "features": [
+      "Bow survey",
+      "Railroad cargo area",
+      "Stern propellers"
+    ],
+    "source": "shipwreck-milwaukee-car-ferry-2025",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented railroad car ferry. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "Robert Wallace",
+    "kind": 3,
+    "type": "Freighter",
+    "depth": 240,
+    "year": 1902,
+    "lake": "Lake Superior · Minnesota",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-robert-wallace",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented freighter. Open the archive record for the real wreck details and model.",
+    "req": 7
+  },
+  {
+    "name": "Dolphin",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 110,
+    "year": 1869,
+    "lake": "Lake Michigan · Michigan",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-dolphin",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "Comet (sidewheel)",
+    "kind": 3,
+    "type": "Sidewheel steamer",
+    "depth": 90,
+    "year": 1861,
+    "lake": "Lake Ontario",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-comet-sidewheel-steamer",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented sidewheel steamer. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "Carlingford",
+    "kind": 2,
+    "type": "Schooner",
+    "depth": 100,
+    "year": null,
+    "lake": "Lake Erie",
+    "features": [
+      "Bow survey",
+      "Midship survey",
+      "Stern survey"
+    ],
+    "source": "shipwreck-carlingford",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented schooner. Open the archive record for the real wreck details and model.",
+    "req": 1
+  },
+  {
+    "name": "Kiowa",
+    "kind": 4,
+    "type": "Steel freighter",
+    "depth": 40,
+    "year": null,
+    "lake": "Lake Superior",
+    "features": [
+      "Hull fragments",
+      "Machinery remains",
+      "Stern survey"
+    ],
+    "source": "shipwreck-kiowa",
+    "model": null,
+    "credit": "3DShipwrecks.org",
+    "description": "Explore an original stylized game survey of this documented steel freighter. Open the archive record for the real wreck details and model.",
+    "req": 0
+  }
+];
+sites.push(...expandedSites);requirements.push(...expandedSites.map(x=>x.req));
+courses.push({name:'Dry Suit Diver',short:'Dry Suit',depth:45,desc:'Theory, simulated suit check, stable trim and buddy skills. Required for game dives deeper than 60 ft.',min:15,points:[{x:385,y:245},{x:605,y:380},{x:820,y:280}]});
+
+// Validate existing saved course indices only after every course has been registered.
+earned=[...new Set(earned.filter(i=>Number.isInteger(i)&&i>=0&&i<courses.length))];
+
+</script><script>
+'use strict';
+// Arcade game: illustrative MOD display only; no validated decompression model or real dive recommendations.
+const originalMenu=menu, originalRender=renderMenu, originalPause=pause, originalFinish=finish;
+const gases=[
+ {id:'air',name:'Air',code:'AIR',o:21,h:0,unlock:0,info:'Standard starting cylinder.',load:1,eff:1},
+ {id:'ean32',name:'EAN32',code:'32',o:32,h:0,unlock:2,info:'Lower game workload on recreational missions.',load:.81,eff:.95},
+ {id:'ean36',name:'EAN36',code:'36',o:36,h:0,unlock:2,info:'Alternate recreational training mix.',load:.72,eff:1},
+ {id:'hx',name:'Helitrox 21/35',code:'21/35',o:21,h:35,unlock:5,info:'Helium mix: lower simulated deep-dive workload.',load:.70,eff:.91},
+ {id:'hx2',name:'Helitrox 25/25',code:'25/25',o:25,h:25,unlock:5,info:'Alternate helium mix with a different gameplay bonus.',load:.64,eff:1.04},
+ {id:'tm18',name:'Trimix 18/45',code:'18/45',o:18,h:45,unlock:6,info:'Technical helium mixture.',load:.62,eff:.92},
+ {id:'tm17',name:'Trimix 17/55',code:'17/55',o:17,h:55,unlock:7,info:'Advanced helium mixture.',load:.54,eff:.89},
+ {id:'tm15',name:'Trimix 15/60',code:'15/60',o:15,h:60,unlock:7,info:'Hypoxic game mix. Requires a separate travel cylinder and team switch checkpoint.',load:.50,eff:.87,hypoxic:true},
+ {id:'travel21',name:'Travel cylinder',code:'TRAVEL',o:21,h:35,unlock:7,info:'Independent travel gas for the fictional hypoxic-mix scenario.',load:.70,eff:.91,travel:true},
+ {id:'ean50',name:'EAN50',code:'50',o:50,h:0,unlock:3,info:'Decompression gas option for designated game stops.',load:.5,eff:.75,stage:true},
+ {id:'oxygen',name:'Oxygen',code:'100',o:100,h:0,unlock:3,info:'Decompression gas option for designated game stops.',load:.3,eff:.55,stage:true},
+];
+const gasBy=id=>gases.find(g=>g.id===id);
+const quizzes=[
+ [['What does good buoyancy control help you do?',['Avoid contacting the wreck','Increase swimming speed by itself','Make gas unlimited'],0,'Neutral positioning helps you observe without touching the wreck.'],['What is the purpose of a buddy check?',['Collect a reward without diving','Confirm each other is ready before entering the water','Skip the briefing'],1,'A team check is part of preparing for a dive.'],['What should you do when you see a historic artifact?',['Bring it back','Move it for a better picture','Photograph it without disturbing it'],2,'Leave historic wrecks and artifacts undisturbed.']],
+ [['When a dive becomes deeper, what should you pay attention to?',['Gas supply and your training limits','Only distance from the boat','Only water color'],0,'Depth, available gas and other limits matter.'],['If the simulated team loses contact, what is the game objective?',['Continue alone','Regroup and confirm the buddy is ready','Finish the photo as fast as possible'],1,'The game rewards staying together.'],['What information is most important to track on the game computer?',['The character color','The size of the wreck thumbnail','Depth, gas and ascent status'],2,'Keep an eye on all three game indicators.']],
+ [['What distinguishes enriched air nitrox from ordinary air?',['It has a higher oxygen fraction','It contains no oxygen','It is pure helium'],0,'Nitrox is a nitrogen–oxygen mix with increased oxygen relative to air.'],['Why check a cylinder label and gas analysis?',['To make the tank heavier','To know which mixture is in that cylinder','To change the wreck depth'],1,'A label and analysis identify the gas.'],['Does nitrox eliminate every diving limitation?',['Yes','Only on wooden wrecks','No'],2,'Different breathing gases have different limitations.']],
+ [['What extra factor is relevant to oxygen-rich gas?',['Oxygen exposure and equipment suitability','The color of your fins','Whether the ship was built of steel'],0,'Higher oxygen mixtures require specific knowledge, equipment and training.'],['What is a stage cylinder?',['An empty prop for photographs','A separate cylinder carried for a planned role','A type of camera'],1,'Separate cylinders can serve different roles within a technical dive.'],['What should you verify before a simulated switch?',['Your score only','The wreck name only','The gas identity and computer permission'],2,'This game requires you to identify the selected cylinder and wait for permission.']],
+ [['What does a simulated decompression obligation prevent?',['An immediate return to the surface','Taking wreck photographs','Using a buddy'],0,'The game blocks ascent until the obligation is cleared.'],['How do you complete a game stop?',['Swim rapidly upward','Stay in the highlighted band until the timer clears','Skip it with the DPV'],1,'Hold position in the highlighted band.'],['What happens if your buddy has not arrived at the stop?',['The timer runs faster','Nothing','The team stop waits for the buddy'],2,'The simulated team completes stops together.']],
+ [['What additional gas is present in helitrox?',['Helium','Carbon monoxide','Argon only'],0,'Helitrox includes helium as well as oxygen and nitrogen.'],['Why are different mixes analyzed before the dive?',['For decorative labels','To identify their composition','To avoid planning altogether'],1,'Each gas has a defined composition and intended role.'],['Can an arcade decompression computer be used for actual diving?',['Yes, if a wreck has the same name','Yes, if the game is completed','No, it is not a real dive planner'],2,'The game has fictional timing, workload and stop positions.']]
+];
+const drills=[
+ [{kind:'hover',title:'Buoyancy hover',hint:'Hold steady inside the ring for 5 game seconds.',hold:5},{kind:'buddy',title:'Buddy status check',hint:'Meet your buddy and tap BUDDY.'},{kind:'nav',title:'Navigation return',hint:'Find the marker and tap CHECK IN.'}],
+ [{kind:'gas',title:'Gas reserve report',hint:'Open GAS at the marker and confirm tank status.'},{kind:'hover',title:'Depth control',hint:'Hold a stable position for 7 game seconds.',hold:7},{kind:'buddy',title:'Team navigation',hint:'Regroup with your buddy and signal.'}],
+ [{kind:'gas',title:'Nitrox identification',hint:'Open GAS and confirm the analyzed tank.'},{kind:'hover',title:'Trim & buoyancy',hint:'Hover for 6 game seconds.',hold:6},{kind:'buddy',title:'Buddy gas check',hint:'Get together and confirm the team status.'}],
+ [{kind:'gas',title:'Cylinder identification',hint:'Inspect your available cylinders at the marker.'},{kind:'hover',title:'Stable equipment drill',hint:'Maintain position for 8 game seconds.',hold:8},{kind:'buddy',title:'Team equipment check',hint:'Get your buddy alongside you and signal.'}],
+ [{kind:'hover',title:'Ascent control drill',hint:'Hold in the ring for 8 game seconds.',hold:8},{kind:'gas',title:'Staged gas inventory',hint:'Verify cylinders on the GAS screen.'},{kind:'buddy',title:'Decompression team check',hint:'Signal your buddy before the staged ascent.'}],
+ [{kind:'gas',title:'Helitrox gas verification',hint:'Verify the active gas label and reserves.'},{kind:'hover',title:'Deep trim drill',hint:'Maintain position for 10 game seconds.',hold:10},{kind:'buddy',title:'Technical team regroup',hint:'Get buddy confirmation before beginning ascent.'}]
+];
+courses.forEach((c,i)=>{c.desc=['Theory exam, buoyancy, buddy check and navigation.','Theory exam, gas status, depth control and team navigation.','Theory exam, analyzer, trim and buddy gas check.','Theory exam, cylinder analysis, stable equipment and team drills.','Theory exam, ascent control, gas inventory and mandatory staged stops.','Theory exam, helium mix selection, deep trim and team decompression.'][i]||c.desc});
+let entryNotice='',entryStarting=false;
+let plannedBottom='air',plannedStage='ean50',plannedFinal='oxygen',analyzed=new Set(),analysisPicked=false,buddyChecked=false;
+let fills={},playerSwitchEvents=[];
+let tank={},activeGas='air',buddy={x:155,y:70,vx:0,vy:0,gas:100,signal:false},teamSignal=false,teamRequired=false,teamPause=false,holdProgress=0,drillAt=-1,gasVerified=false,stopQueue=[],stopIndex=0,stopProgress=0,obligation=0,armed=false,ascentStarted=false,cleared=0,exposure=0,gasSwitches=0,lastStatus='',trainingPassed=false,abortReason='',criticalGameOver=false,quizIndex=0,quizRight=0,quizLocked=false;
+const dryCourse=8;
+const safeBuddyName=x=>String(x??'').replace(/[^\p{L}\p{N} '’.-]/gu,'').trim().slice(0,20)||'Pierce';
+let buddyName='Pierce';try{buddyName=safeBuddyName(localStorage.getItem('deepBlueBuddyName'))}catch(e){}
+function siteEligible(i){return earned.includes(requirements[i])&&(sites[i].depth<=60||earned.includes(dryCourse))}
+function requiredCertLabel(i){return courses[requirements[i]].short+(sites[i].depth>60?' + Dry Suit':'')}
+function courseEligible(i){return i===0||(i===dryCourse?earned.includes(0):earned.includes(i-1)&&(courses[i].depth<=60||earned.includes(dryCourse)))}
+const technical=()=>training===null?sites[selected].depth>130:training>=4&&training<dryCourse;
+const oneDecoAllowed=()=>technical()&&((training===null&&requirements[selected]===5)||active().depth<=150);
+function editBuddy(){openPanel('<button class="close" id="closeBuddy" aria-label="Close">×</button><div class="eyebrow">ADVENTURE ONE · DIVE TEAM</div><h2>Your dive buddy</h2><p>Choose the name used in briefings, underwater and future logbook entries.</p><label for="buddyNameInput">Buddy name</label><input id="buddyNameInput" maxlength="20" style="width:100%;box-sizing:border-box;padding:12px;background:#092429;color:white;border:1px solid #64877d;border-radius:9px;font-size:18px"><button class="primary" id="saveBuddy">Save name</button><button class="secondary" id="resetBuddy">Reset to Pierce</button>');$('buddyNameInput').value=buddyName;$('closeBuddy').onclick=closePanel;$('resetBuddy').onclick=()=>{$('buddyNameInput').value='Pierce'};$('saveBuddy').onclick=()=>{buddyName=safeBuddyName($('buddyNameInput').value);try{localStorage.setItem('deepBlueBuddyName',buddyName)}catch(e){};$('buddyEdit').textContent='Buddy: '+buddyName+' · Edit';closePanel()}}
+$('buddyEdit').textContent='Buddy: '+buddyName+' · Edit';$('buddyEdit').onclick=editBuddy;
+const deep=()=>active().depth>60;
+const currentDrill=()=>training===null?null:drills[training][photos.findIndex(v=>!v)];
+const allTasks=()=>missionAbort||(photos.length&&photos.every(Boolean));
+const currentTarget=()=>targets[photos.findIndex(v=>!v)];
+const rangeTo=q=>q?Math.hypot(p.x-q.x,p.y-q.y):Infinity;
+const buddyRange=()=>Math.hypot(p.x-buddy.x,p.y-buddy.y);
+const inRange=()=>rangeTo(currentTarget())<82;
+const depthScale=()=>Math.max(...targets.map(q=>q.y))-water; const gameDepth=()=>Math.round(clamp((p.y-water)/depthScale(),0,1)*active().depth);
+const readyGas=g=>(!g.hypoxic||active().depth>200)&&(g.id==='air'||earned.includes(g.unlock)||(training!==null&&training!==dryCourse&&training>=g.unlock));
+function mixedText(g){return g.o+'% O₂ · '+g.h+'% He · '+(100-g.o-g.h)+'% N₂'}
+function startQuiz(i){if(!courseEligible(i)){academy();return}training=i;quizIndex=0;quizRight=0;quizLocked=false;showQuiz()}
+function showQuiz(){let q=quizzes[training][quizIndex];quizLocked=false;openPanel('<button class="close" id="closeQuiz" aria-label="Close">×</button><div class="eyebrow">DIVE ACADEMY · THEORY</div><h2>'+courses[training].name+'</h2><div class="questionCount">QUESTION '+(quizIndex+1)+' OF '+quizzes[training].length+'</div><div class="question">'+q[0]+'</div>'+q[1].map((a,i)=>'<button class="choice" data-answer="'+i+'">'+a+'</button>').join('')+'<div class="resultText" id="quizResult"></div><button class="primary" id="quizNext" disabled>Continue</button>');$('closeQuiz').onclick=()=>{training=null;academy()};document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(quizLocked)return;quizLocked=true;let i=+b.dataset.answer;document.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(+x.dataset.answer===q[2])x.classList.add('selected')});if(i===q[2])quizRight++;$('quizResult').textContent=(i===q[2]?'Correct. ':'Not quite. ')+q[3];$('quizNext').disabled=false});$('quizNext').onclick=()=>{if(!quizLocked)return;if(++quizIndex<quizzes[training].length)showQuiz();else quizSummary()}}
+function quizSummary(){let passed=quizRight===quizzes[training].length;openPanel('<div class="eyebrow">THEORY RESULT</div><h2>'+quizRight+' / '+quizzes[training].length+' correct</h2><p>'+(passed?'Theory passed. Now complete the practical dive and team objectives.':'Review the questions and try again. All answers must be correct to begin practical training.')+'</p><button class="primary" id="quizResultNext">'+(passed?'Plan training dive':'Retry theory')+'</button><button class="secondary" id="quizBack">Dive academy</button>');$('quizResultNext').onclick=()=>{if(passed){trainingPassed=true;plan(true)}else startQuiz(training)};$('quizBack').onclick=()=>{training=null;academy()}}
+academy=function(){let rows=[0,dryCourse,1,2,3,4,5,6,7].map(i=>({c:courses[i],i})).map(({c,i})=>'<button class="course" data-course="'+i+'" '+(!courseEligible(i)?'disabled':'')+'><div><b>'+c.name+'</b><small>'+c.desc+(!courseEligible(i)?(i===dryCourse?' · Requires Open Water':c.depth>60&&!earned.includes(dryCourse)?' · Requires Dry Suit':' · Requires previous course'):'')+'</small></div><span>'+(earned.includes(i)?'✓ Earned':!courseEligible(i)?'🔒 Locked':'Train')+'</span></button>').join('');openPanel('<button class="close" id="closeAcademy" aria-label="Close">×</button><div class="eyebrow">VIRTUAL CERTIFICATIONS</div><h2>Dive academy</h2><p>Complete theory, equipment setup, practical skills and a team ascent to earn each virtual credential.</p>'+rows+'<p><small>Game credentials are not actual SDI/TDI certifications. Seek professional instruction for real training. All gas ratings, dive times and decompression mechanics here are fictional.</small></p>');$('closeAcademy').onclick=()=>{training=null;closePanel()};document.querySelectorAll('[data-course]').forEach(b=>b.onclick=()=>startQuiz(+b.dataset.course))}
+$('academy').onclick=academy;
+function plan(isTraining=false){if(!isTraining){training=null;if(!siteEligible(selected)){academy();return}}if(isTraining&&!courseEligible(training)){academy();return}if(isTraining&&!trainingPassed){startQuiz(training);return}plannedBottom=active().depth>200?'tm15':active().depth>150?'tm18':training===5||training===null&&technical()?'hx':training===2||training===3?'ean32':'air';plannedStage=technical()?'ean50':null;plannedFinal=technical()&&!oneDecoAllowed()?'oxygen':null;analyzed=new Set();fills={};buddyChecked=false;entryNotice='';entryStarting=false;renderPlan()}
+function gasOptions(stage=false,final=false){return gases.filter(g=>!g.travel&&!!g.stage===stage).map(g=>{let locked=!readyGas(g)||(stage&&final&&g.id===plannedStage),picked=g.id===(stage?(final?plannedFinal:plannedStage):plannedBottom);return '<button class="choice '+(picked?'selected':'')+'" data-mix="'+g.id+'" data-role="'+(stage?(final?'final':'stage'):'bottom')+'" '+(locked?'disabled':'')+'><div class="mixbadge">'+g.code+'</div><div><strong>'+g.name+(locked?' · 🔒':'')+'</strong><small>'+mixedText(g)+'<br>'+g.info+modOption(g)+'</small></div></button>'}).join('')}
+const travelRequired=()=>!!gasBy(plannedBottom).hypoxic;
+const initialGas=()=>travelRequired()?'travel21':plannedBottom;
+const gameGateY=()=>water+depthScale()*.22;
+function equipped(){return [...new Set([plannedBottom,travelRequired()?'travel21':null,plannedStage,plannedFinal].filter(Boolean))]}
+function cylinderFill(id,replacement=false){let g=gasBy(id),o=g.o,h=g.h,psi=2850+Math.floor(Math.random()*151),fault=replacement?1:Math.random();
+ if(fault<.09){o=g.o===100?95:g.o+3;h=Math.min(h,100-o)}
+ else if(fault<.18){psi=1700+Math.floor(Math.random()*450)}
+ return {o,h,psi}}
+function getFill(id){return fills[id]??=(cylinderFill(id))}
+function fillOK(id){let f=getFill(id),g=gasBy(id);return f.o===g.o&&f.h===g.h&&f.psi>=2700}
+function travelBrief(){return travelRequired()?'<div class="callout"><strong>Travel cylinder required</strong><p>Both divers start on the independent travel cylinder. At the marked fictional descent checkpoint, use GAS to switch to back gas. '+buddyName+' will switch with you. This game checkpoint is not an actual minimum operating depth.</p></div>':''}
+
+function decoPlanHTML(){if(!technical())return '';let opt=oneDecoAllowed(),num=plannedFinal?2:1;return '<h3>Decompression cylinders · '+num+' selected</h3>'+(opt?'<div class="callout">One deco cylinder is sufficient for this game site. A second is optional.</div>':'')+gasOptions(true,false)+(opt?'<button class="checkbtn '+(plannedFinal?'done':'')+'" id="extraDeco" aria-pressed="'+!!plannedFinal+'">'+(plannedFinal?'✓ Second deco cylinder added · tap to remove':'+ Add a second deco cylinder (optional)')+'</button>':'')+(plannedFinal?'<h3>Second decompression cylinder</h3>'+gasOptions(true,true):'')}
+function uncheckedCylinders(){return equipped().filter(id=>!analyzed.has(id)||!fillOK(id))}
+function entryStatus(){let missing=uncheckedCylinders();return entryNotice|| (missing.length?'Analyze '+missing.map(id=>gasBy(id).name).join(', ')+'.':!buddyChecked?'Complete the buddy check below.':'Ready to enter water.')}
+function attachEntry(){if(oneDecoAllowed())$('extraDeco').onclick=()=>{if(plannedFinal){analyzed.delete(plannedFinal);plannedFinal=null;}else{plannedFinal=plannedStage==='ean50'?'oxygen':'ean50';analyzed.delete(plannedFinal)}buddyChecked=false;entryNotice='';renderPlan()};$('enterDive').onclick=attemptEnterDive}
+function attemptEnterDive(){if(entryStarting||mode==='playing')return;let missing=uncheckedCylinders();if(missing.length){entryNotice='Analyze '+gasBy(missing[0]).name+' before entering the water.';analyzeCylinder(missing[0]);return}if(!buddyChecked){entryNotice='Tap the buddy check to complete your pre-dive checks.';let status=$('entryStatus');status.textContent=entryNotice;$('buddyCheck').classList.add('needsCheck');try{$('buddyCheck').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}return}
+ if(training===null&&!siteEligible(selected)){entryNotice='Earn the required virtual certification first.';academy();return}if(training!==null&&(!courseEligible(training)||!trainingPassed)){startQuiz(training);return}
+ entryStarting=true;try{launchDive();entryNotice=''}catch(e){console.error('Great Lakes Wreck Diver entry failed',e);mode='menu';$('menu').style.display='block';$('hud').style.display='none';$('controls').style.display='none';entryNotice='The game could not start this dive. Try Enter Water again or reload the game.';renderPlan()}finally{entryStarting=false}}
+function renderPlan(){let a=active(),missing=uncheckedCylinders(),ok=missing.length===0&&buddyChecked;openPanel('<button class="close" id="planClose" aria-label="Close">×</button><div class="eyebrow">PRE-DIVE BRIEFING</div><h2>'+a.name+'</h2><div class="planMeta"><div>Site / training depth<b>'+a.depth+' ft</b></div><div>Mission<b>'+(technical()?'Technical ascent':training===null?'Wreck survey':'Practical exam')+'</b></div></div><div class="callout">Game-only simulator. Mix selection changes arcade workload and tank consumption, not real gas suitability. Stops and NDL are fictional and must never be used as a dive plan.</div>'+planMetrics()+incidentBrief()+'<h3>Back gas</h3>'+gasOptions()+decoPlanHTML()+travelBrief()+'<h3>Analyze & check cylinders</h3><p>Verify the delivered mix and pressure. Incorrect or underfilled game cylinders must be replaced.</p>'+equipped().map(id=>'<button class="checkbtn '+(analyzed.has(id)?'done':'')+'" data-analysis="'+id+'">'+(analyzed.has(id)?'✓ Analyzed: ':'◉ Analyze: ')+gasBy(id).name+(analyzed.has(id)?' — '+mixedText(gasBy(id))+' · '+getFill(id).psi+' PSI':'')+'</button>').join('')+'<h3>Your dive team</h3><p>'+buddyName+' will follow your route, carry an independent gas supply and help document the wreck. Stay within range, check in, and surface together.</p><button class="checkbtn '+(buddyChecked?'done':'')+'" id="buddyCheck">'+(buddyChecked?'✓ Buddy ready':'✋ Perform simulated buddy check')+'</button><div class="entryFooter"><div class="entryStatus" id="entryStatus" role="status">'+(equipped().length-missing.length)+' / '+equipped().length+' cylinders checked · Buddy '+(buddyChecked?'ready':'not checked')+'<br>'+entryStatus()+'</div><button type="button" class="primary" id="enterDive" aria-describedby="entryStatus">Enter water</button></div>');$('planClose').onclick=()=>{if(training!==null){training=null;academy()}else closePanel()};document.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>{let id=b.dataset.mix;if(b.dataset.role==='bottom')plannedBottom=id;else if(b.dataset.role==='stage'){if(id===plannedFinal)plannedFinal=plannedStage;plannedStage=id}else if(id==='none'&&oneDecoAllowed())plannedFinal=null;else if(id!==plannedStage)plannedFinal=id;buddyChecked=false;entryNotice='';renderPlan()});document.querySelectorAll('[data-analysis]').forEach(b=>b.onclick=()=>analyzeCylinder(b.dataset.analysis));$('buddyCheck').onclick=()=>{buddyChecked=true;entryNotice='';renderPlan()};attachEntry()}
+function analyzeCylinder(id){let g=gasBy(id),f=getFill(id);openPanel('<div class="eyebrow">SIMULATED GAS ANALYZER</div><h2>'+g.name+'</h2><div class="planMeta"><div>Analyzer oxygen reading<b>'+f.o+'%</b></div><div>Analyzer helium reading<b>'+f.h+'%</b></div><div>Cylinder pressure<b>'+f.psi+' PSI</b></div><div>Game fill requirement<b>2700 PSI</b></div></div><p>Intended label: '+mixedText(g)+'. Enter the actual analyzer readings, then accept or replace the cylinder. The fill cutoff is a fictional game rule, not a real gas reserve calculation.</p><div class="question">Oxygen fraction</div><input type="number" inputmode="numeric" min="0" max="100" id="oValue" placeholder="O₂ %" style="width:100%;padding:12px;background:#092429;color:white;border:1px solid #64877d;border-radius:9px;font-size:18px"><div class="question">Helium fraction</div><input type="number" inputmode="numeric" min="0" max="100" id="hValue" placeholder="He %" style="width:100%;padding:12px;background:#092429;color:white;border:1px solid #64877d;border-radius:9px;font-size:18px"><p id="analysisMsg"></p><button class="primary" id="verifyGas">Confirm label</button><button class="secondary" id="replaceGas">Replace cylinder</button><button class="secondary" id="backPlan">Back to plan</button>');$('verifyGas').onclick=()=>{if($('oValue').value!==''&&$('hValue').value!==''&&Number($('oValue').value)===f.o&&Number($('hValue').value)===f.h){if(fillOK(id)){analyzed.add(id);entryNotice='';renderPlan()}else $('analysisMsg').textContent=(f.o!==g.o||f.h!==g.h?'Incorrect gas mix. ':'Insufficient cylinder pressure. ')+'Replace this game cylinder before diving.'}else $('analysisMsg').textContent='Enter the readings shown on the virtual analyzer.'};$('replaceGas').onclick=()=>{fills[id]=cylinderFill(id,true);analyzed.delete(id);buddyChecked=false;analyzeCylinder(id)};$('backPlan').onclick=renderPlan}
+start=plan;$('start').onclick=()=>plan(false);
+function launchDive(){mode='playing';startIncidentRun();resetComputer();targets=training===null?wreckTargets:courses[training].points;air=100;photos=[false,false,false];elapsed=0;exposure=0;obligation=0;armed=false;ascentStarted=false;stopQueue=[];stopIndex=0;stopProgress=0;cleared=0;gasSwitches=0;playerSwitchEvents=[];activeGas=initialGas();tank=Object.fromEntries(equipped().map(g=>[g,getFill(g).psi/30]));buddy={x:126,y:water+26,vx:0,vy:0,gas:100,signal:false,activeGas:initialGas(),tanks:Object.fromEntries(equipped().map(g=>[g,(2850+Math.floor(Math.random()*151))/30])),switches:0,switchEvents:[]};buddy.gas=buddy.tanks[buddy.activeGas];teamSignal=false;teamRequired=false;holdProgress=0;drillAt=-1;gasVerified=false;abortReason='';criticalGameOver=false;p={x:200,y:water+18,vx:0,vy:0,face:1};camera={x:0,y:-Math.min(300,H*.39)};releaseJoy();keys={};boost=false;$('menu').style.display='none';$('hud').style.display='block';$('controls').style.display='block';$('siteName').textContent=active().name;$('photo').innerHTML=training===null?'<i>◎</i> PHOTO':'<i>◎</i> CHECK IN';closePanel();showToast(travelRequired()?'Both divers on travel gas. Descend to the marked game checkpoint.':buddyName+' is your buddy. Stay together and complete your mission.');updateHUD()}
+function setDrillComplete(i){photos[i]=true;holdProgress=0;drillAt=-1;gasVerified=false;let name=training===null?active().features[i]:drills[training][i].title;showToast(name+' complete!');if(allTasks()&&!teamSignal)showToast('All stations complete. Signal your buddy before ascent.');if(allTasks()&&armed)buildStops();updateHUD()}
+function doAction(){if(mode!=='playing')return;if(allTasks()){showToast(missionAbort?'Survey cancelled. Return to Adventure One together.':'All markers complete. Regroup and ascend together.');return}let i=photos.findIndex(v=>!v);if(!inRange()){showToast('Swim closer to the active marker.');return}if(buddyRange()>145){showToast('Wait for '+buddyName+' to catch up before completing a task.');return}if(training===null){if(i===1){showToast('This is '+buddyName+'’s assigned survey photo. Tap BUDDY to signal.');return}setDrillComplete(i);let f=$('flash');f.style.opacity='.65';setTimeout(()=>f.style.opacity='0',100);return}let d=drills[training][i];if(d.kind==='nav'){setDrillComplete(i);return}if(d.kind==='hover')showToast('Release the swim control and hold in the ring.');if(d.kind==='gas')openGas();if(d.kind==='buddy')signalBuddy()}
+takePhoto=doAction;$('photo').onclick=doAction;
+function signalBuddy(){if(mode!=='playing')return;if(buddyRange()>145){buddy.signal=true;showToast('Signal sent. '+buddyName+' is swimming toward you.');return}let i=photos.findIndex(v=>!v);teamSignal=true;buddy.signal=true;showToast(buddyName+': OK · '+gasBy(buddy.activeGas).name+' · '+Math.ceil(buddy.gas)+'% gas');if(!missionAbort&&training===null&&i===1&&inRange()){setDrillComplete(i);showToast(buddyName+' photographed '+active().features[i]+'!');}else if(training!==null&&i>=0&&drills[training][i].kind==='buddy'&&inRange())setDrillComplete(i);updateHUD()}
+$('signal').onclick=signalBuddy;
+function stageNow(){return stopQueue[stopIndex]}
+function canSwitch(id){if(gameDepth()>modFeet(gasBy(id)))return false;if(id==='travel21')return travelRequired()&&p.y<=gameGateY()+22;if(id===plannedBottom)return !travelRequired()||p.y>=gameGateY()-8;if(!technical()||!ascentStarted||!stageNow())return false;let s=stageNow();return Math.abs(p.y-s.y)<s.band&&id===s.gas}
+function openGas(){if(mode!=='playing')return;mode='gas';boost=false;releaseJoy();keys={};let options=equipped().map(id=>{let g=gasBy(id),ok=canSwitch(id)&&tank[id]>0;return '<button class="choice '+(id===activeGas?'selected':'')+'" data-switch="'+id+'" '+(ok?'':'disabled')+'><div class="mixbadge">'+g.code+'</div><div style="flex:1"><strong>'+g.name+(id===activeGas?' · Active':'')+'</strong><small>'+mixedText(g)+' · MOD '+modFeet(g)+' ft · '+Math.ceil(tank[id]*30)+' PSI · '+Math.ceil(tank[id])+'% remaining</small><div class="track"><div style="width:'+tank[id]+'%"></div></div><small>'+(ok?'Available in this game phase':'Not available in this game phase')+'</small></div></button>'}).join('');openPanel('<div class="eyebrow">GAS MANAGEMENT</div><h2>Cylinder inventory</h2><p>Active gas and independent tank reserves. Gas-switch permissions are fictional game rules.</p>'+options+buddyGasHTML()+'<button class="primary" id="gasResume">Confirm gas status</button>');document.querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>{let id=b.dataset.switch;if(!canSwitch(id)||tank[id]<=0)return;if(activeGas!==id){activeGas=id;gasSwitches++;playerSwitchEvents.push({gas:gasBy(id).name,depth:gameDepth(),time:Math.round(elapsed)})}mode='playing';closePanel();showToast('Game gas switch: '+gasBy(id).name);if(training!==null&&currentDrill()?.kind==='gas'&&inRange()&&buddyRange()<145)setDrillComplete(photos.findIndex(v=>!v));updateHUD()});$('gasResume').onclick=()=>{closePanel();mode='playing';if(training!==null&&currentDrill()?.kind==='gas'&&inRange()&&buddyRange()<145){setDrillComplete(photos.findIndex(v=>!v))}}}
+$('switchGas').onclick=openGas;
+window.addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='KeyG')openGas();if(e.code==='KeyB')signalBuddy()});
+function buildStops(){if(!armed||ascentStarted)return;ascentStarted=true;let extra=Math.min(14,Math.floor(Math.max(0,exposure)/3)),scale=depthScale(),d=active().depth;
+ const bandFor=(gas,maxDepth,seconds)=>{let bottomY=water+scale*maxDepth/d,band=Math.min(22,Math.max(6,(bottomY-water)/3));return {y:bottomY-band,band,duration:seconds,gas,maxDepth}};
+ if(technical()){let stages=[...new Set([plannedStage,plannedFinal].filter(Boolean))].sort((a,b)=>modFeet(gasBy(b))-modFeet(gasBy(a)));let stageStops=stages.map((id,i)=>bandFor(id,Math.min(modFeet(gasBy(id)),Math.floor(d*.8)),10+extra+i*3));if(stages.length===1){let last=stages[0];stageStops.push(bandFor(last,Math.min(20,Math.max(5,Math.floor(stageStops[0].maxDepth*.55))),13+extra))}let deepLimit=Math.min(modFeet(gasBy(plannedBottom)),Math.floor(d*.85),Math.max(Math.floor(d*.55),(stageStops[0]?.maxDepth||0)+18));stopQueue=deepLimit>(stageStops[0]?.maxDepth||0)+5?[bandFor(plannedBottom,deepLimit,7+extra),...stageStops]:stageStops;}
+ else stopQueue=[bandFor(plannedBottom,Math.min(Math.floor(d*.16),modFeet(gasBy(plannedBottom))),6+Math.min(10,extra))];
+ stopIndex=0;stopProgress=0;teamSignal=false;showToast('Simulated ascent obligation activated. Hold each glowing game band.');}
+function updateHUD(){let n=photos.filter(Boolean).length,dr=currentDrill(),q=currentTarget(),stop=stageNow(),bnear=buddyRange()<145;$('depth').textContent=gameDepth()+' ft';air=tank[activeGas]??0;$('air').textContent=Math.ceil(air*30)+' PSI';$('airbar').style.width=air+'%';$('airbar').style.background=air<25?'#ec9678':'#a7e2bf';$('count').textContent=n+'/3';$('count').previousElementSibling.textContent=training===null?'PHOTOS':'SKILLS';$('mixHUD').textContent=gasBy(activeGas).name+' · '+Math.ceil(air)+'%';$('buddyHUD').textContent=(bnear?buddyName:'Regroup')+' · '+gasBy(buddy.activeGas).name+' · '+Math.ceil(buddy.gas)+'%';$('runtime').textContent=Math.floor(elapsed/60)+':'+String(Math.floor(elapsed%60)).padStart(2,'0');$('phaseLabel').textContent=incidentEnabled?'ADVANCED · GAME COMPUTER':technical()?'TECH · GAME COMPUTER':'DIVE · GAME COMPUTER';$('decoHUD').textContent=stop?'STOP '+(stopIndex+1)+'/'+stopQueue.length:ascentStarted?'STOPS CLEAR':armed?'ASCENT REQUIRED':deep()?'LOAD '+Math.round(obligation)+'%':'CLEAR';$('decoProgress').style.display=stop?'block':'none';if(stop)$('stopbar').style.width=(stopProgress/stop.duration*100)+'%';let guidance='',task='';
+if(ascentStarted&&stop&&allTasks()){let inBand=Math.abs(p.y-stop.y)<stop.band;task='Team ascent · stop '+(stopIndex+1)+' of '+stopQueue.length+' · '+gasBy(stop.gas).name+' · deepest edge '+stop.maxDepth+' ft';guidance=!inBand?(p.y>stop.y?'↑ APPROACH GLOWING STOP BAND':'↓ RETURN TO STOP BAND'):activeGas!==stop.gas?'◉ SWITCH TO '+gasBy(stop.gas).name:!buddyAtStop(stop)||buddy.activeGas!==stop.gas?'✋ WAIT FOR '+buddyName.toUpperCase()+' · '+gasBy(stop.gas).name:'HOLD POSITION · '+Math.ceil(stop.duration-stopProgress)+'s';}
+else if(allTasks()){task=stop?'Complete the remaining ascent stops.':!teamSignal?'Send an underwater buddy signal before surfacing.':missionAbort?'Survey cancelled · return to Adventure One with '+buddyName+'.':'Mission complete · return to Adventure One with '+buddyName+'.';guidance=!teamSignal?'✋ TAP BUDDY TO CONFIRM TEAM':Math.abs(p.x-200)>95?(p.x>200?'←':'→')+' RETURN TO ADVENTURE ONE':'↑ SURFACE AT ADVENTURE ONE'}
+else{let dx=q.x-p.x,dy=q.y-p.y,arrow=Math.abs(dx)>Math.abs(dy)?(dx>0?'→':'←'):(dy>0?'↓':'↑');task=dr?dr.title+' · '+dr.hint:n===1?buddyName+'’s assignment: '+active().features[n]+' · signal buddy to take photo':'Photograph: '+active().features[n]+' · with buddy';guidance=!inRange()?arrow+' '+(dr?'SKILL STATION':'SURVEY MARKER'):!bnear?'✋ WAIT FOR YOUR BUDDY':dr?.kind==='hover'?'HOVER · '+Math.max(0,Math.ceil(dr.hold-holdProgress))+'s':dr?.kind==='gas'?'◉ OPEN GAS INVENTORY':dr?.kind==='buddy'?'✋ SIGNAL BUDDY':training===null&&n===1?'✋ SIGNAL '+buddyName.toUpperCase()+' TO PHOTOGRAPH':'◎ '+(training===null?'PHOTO IN RANGE':'CHECK IN')}
+if(stop&&!allTasks()&&p.y<=stop.y+stop.band+3&&p.y>=stop.y-stop.band){guidance='ASCENT STOP ACTIVE · '+Math.ceil(stop.duration-stopProgress)+'s'}
+if(travelRequired()&&!ascentStarted&&activeGas==='travel21'&&p.y>=gameGateY()-10){task='Game travel-gas checkpoint · switch to back gas';guidance='◉ OPEN GAS · SWITCH TO '+gasBy(plannedBottom).name}else if(travelRequired()&&!ascentStarted&&activeGas===plannedBottom&&buddy.activeGas!==plannedBottom&&p.y>=gameGateY()-10){guidance='✋ WAIT FOR '+buddyName.toUpperCase()+' TO SWITCH'}else if(travelRequired()&&activeGas===plannedBottom&&p.y<=gameGateY()+12){guidance='◉ TRAVEL GAS REQUIRED ABOVE GAME CHECKPOINT'}$('task').textContent=task;$('guidance').textContent=guidance;updateComputer();}
+function drawTeam(c){if(travelRequired()&&!ascentStarted&&activeGas==='travel21'){c.save();c.setLineDash([10,8]);line(c,[[0,gameGateY()],[WORLD,gameGateY()]],'#79cfe8',2);c.setLineDash([]);c.fillStyle='#a4e9f4';c.font='bold 13px system-ui';c.textAlign='center';c.fillText('GAME TRAVEL GAS CHECKPOINT',clamp(p.x,160,WORLD-160),gameGateY()-10);c.restore()}let s=stageNow();if(s){c.save();c.fillStyle='#badf822c';c.fillRect(0,s.y-s.band,WORLD,s.band*2);c.setLineDash([18,12]);line(c,[[0,s.y],[WORLD,s.y]],'#d6f3a6',2.5);c.setLineDash([]);c.fillStyle='#d7ebbb';c.font='bold 12px system-ui';c.textAlign='center';c.fillText('GAME DECO STOP '+(stopIndex+1)+' · '+gasBy(s.gas).name+' · MAX '+s.maxDepth+' ft',clamp(p.x,130,WORLD-130),s.y-s.band-7);c.restore()}
+c.save();c.translate(buddy.x,buddy.y);c.scale(buddy.vx<0?-1:1,1);ellipse(c,-6,-8,25,12,'#172c35');c.fillStyle=buddy.activeGas==='oxygen'?'#91d9b0':buddy.activeGas==='ean50'?'#e5cc72':'#d1ae65';c.fillRect(-21,-20,28,9);if(technical()){c.fillStyle='#899f94';c.fillRect(-15,7,22,6);if(plannedFinal||travelRequired()){c.fillStyle='#b9c7a0';c.fillRect(-12,14,20,5)}}ellipse(c,-21,-15,4,4,'#d4bc83');ellipse(c,7,-15,4,4,'#ab8e55');ellipse(c,17,-3,11,12,'#142326');ellipse(c,23,-4,6,5,'#b4d8cf');line(c,[[0,4],[19,10],[34,3]],'#10252b',7);ellipse(c,34,2,3,3,'#eccf8d');let k=Math.sin(t*8+1)*4;line(c,[[-16,2],[-32,8+k],[-49,4+k]],'#213738',8);poly(c,[[-49,0+k],[-68,-7+k],[-71,12+k],[-49,8+k]],'#d9b874');c.restore();c.font='bold 12px system-ui';c.fillStyle='#eccf8d';c.textAlign='center';c.fillText(buddyName.toUpperCase()+' · '+gasBy(buddy.activeGas).code,buddy.x,buddy.y-33);if(buddyRange()>145){c.strokeStyle='#eccf8d60';c.setLineDash([5,8]);line(c,[[buddy.x,buddy.y],[p.x,p.y]],'#eccf8d60',1);c.setLineDash([])}}
+function buddyDepth(){return Math.round(clamp((buddy.y-water)/depthScale(),0,1)*active().depth)}
+function buddyAtStop(s){return buddyRange()<145&&Math.abs(buddy.y-s.y)<s.band&&buddyDepth()<=modFeet(gasBy(s.gas))}
+function updateBuddyGas(dt){let s=stageNow(),depth=buddyDepth(),id=buddy.activeGas;
+ let candidate=s&&buddyAtStop(s)&&Math.abs(p.y-s.y)<s.band?s.gas:depth>modFeet(gasBy(id))&&depth<=modFeet(gasBy(plannedBottom))?(travelRequired()&&buddy.y<gameGateY()?'travel21':plannedBottom):id;
+ if(travelRequired()&&candidate===id&&buddyRange()<145){if(activeGas===plannedBottom&&id==='travel21'&&buddy.y>=gameGateY()-8)candidate=plannedBottom;else if(activeGas==='travel21'&&id===plannedBottom&&buddy.y<=gameGateY()+22)candidate='travel21'}
+ if(candidate!==id&&(buddy.tanks[candidate]??0)>0){buddy.activeGas=candidate;buddy.switches++;buddy.switchEvents.push({gas:gasBy(candidate).name,depth,time:Math.round(elapsed)});showToast(buddyName+' switched to '+gasBy(candidate).name+' · '+depth+' ft')}
+ let g=gasBy(buddy.activeGas);let rate=(.24+.105*(1+depth/34))*g.eff*(g.stage?.68:1);buddy.tanks[g.id]=Math.max(0,buddy.tanks[g.id]-dt*rate);buddy.gas=buddy.tanks[g.id];}
+function buddyGasHTML(){return '<div class="callout"><strong>'+buddyName+' · independent cylinders</strong>'+equipped().map(id=>'<div style="margin-top:8px">'+gasBy(id).name+(id===buddy.activeGas?' · ACTIVE':'')+' · '+Math.ceil(buddy.tanks[id]*30)+' PSI</div>').join('')+'</div>'}
+function moveBuddy(dt){let off=p.face>0?-75:75,targetX=p.x+off,targetY=p.y+14;let s=stageNow();if(s&&Math.abs(p.y-s.y)<s.band)targetY=s.y;let dx=targetX-buddy.x,dy=targetY-buddy.y,d=Math.hypot(dx,dy),spd=buddy.signal?320:220;let f=Math.min(spd,d*4),vx=d?dx/d*f:0,vy=d?dy/d*f:0;buddy.vx+=(vx-buddy.vx)*Math.min(1,dt*5);buddy.vy+=(vy-buddy.vy)*Math.min(1,dt*5);buddy.x=clamp(buddy.x+buddy.vx*dt,28,WORLD-28);buddy.y=clamp(buddy.y+buddy.vy*dt,water+8,FLOOR-27);if(buddyRange()<100)buddy.signal=false;updateBuddyGas(dt);}
+function tickUpgrade(now){let dt=Math.min(.05,(now-last)/1000||0);last=now;t+=dt;if(mode==='playing'){elapsed+=dt;let swim=swimInputVector();let ix=swim.x+(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),iy=swim.y+(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0),m=Math.max(1,Math.hypot(ix,iy)),speed=(!dpvFault&&(boost||keys.ShiftLeft))?310:180,lerp=Math.min(1,dt*6);p.vx+=(ix/m*speed-p.vx)*lerp;p.vy+=(iy/m*speed-p.vy)*lerp;p.x=clamp(p.x+(p.vx+currentDrift())*dt,30,WORLD-30);p.y=clamp(p.y+p.vy*dt,water+8,FLOOR-27);if(travelRequired()){let gate=gameGateY();if(!ascentStarted&&(activeGas==='travel21'||buddy.activeGas==='travel21')&&p.y>gate+10){p.y=gate+10;p.vy=0}if(activeGas===plannedBottom&&p.y<gate-8){p.y=gate-8;p.vy=0}}
+if(Math.abs(p.vx)>9)p.face=p.vx>0?1:-1;let dep=clamp((p.y-water)/(FLOOR-water),0,1),g=gasBy(activeGas);
+updateExposure(dt);if(dep>.5&&deep()&&!ascentStarted){exposure+=dt*dep*g.load;obligation=Math.min(100,exposure*4);if(technical()||simNDL<=0)armed=true}
+if(armed&&!ascentStarted&&(allTasks()||p.y<water+(FLOOR-water)*.45))buildStops();
+let s=stageNow();if(s){if(p.y<s.y-s.band+3){p.y=s.y-s.band+3;p.vy=Math.max(0,p.vy)}if(Math.abs(p.y-s.y)<s.band&&Math.abs(p.vy)<48&&Math.abs(p.vx)<70&&buddyAtStop(s)&&Math.abs(buddy.vy)<48&&activeGas===s.gas&&buddy.activeGas===s.gas&&buddy.gas>0){stopProgress+=dt;if(stopProgress>=s.duration){stopIndex++;cleared++;stopProgress=0;showToast(stageNow()?'Game stop cleared. Proceed to next band.':'All game deco stops cleared. Signal '+buddyName+' and surface.')}}}
+if(ascentStarted&&!stageNow()&&p.y>water+(FLOOR-water)*.44&&!allTasks()){ascentStarted=false;armed=false;stopQueue=[];stopIndex=0;exposure=0;obligation=0}
+if(training!==null&&!allTasks()&&currentDrill()?.kind==='hover'){if(inRange()&&buddyRange()<145&&Math.hypot(p.vx,p.vy)<26){holdProgress+=dt;if(holdProgress>=currentDrill().hold)setDrillComplete(photos.findIndex(v=>!v))}else holdProgress=Math.max(0,holdProgress-dt*2)}
+let rate=(.24+.105*(1+gameDepth()/34)+(boost&&!dpvFault?.18:0))*g.eff*(g.stage?.68:1)*(modStress>0?1.15:1);tank[activeGas]=Math.max(0,tank[activeGas]-dt*rate);air=tank[activeGas];moveBuddy(dt);camera.x+=(clamp(p.x-W*.5,-40,Math.max(-40,WORLD-W+40))-camera.x)*Math.min(1,dt*7);camera.y+=(clamp(p.y-H*.47,-Math.min(300,H*.39),Math.max(-50,FLOOR-H+75))-camera.y)*Math.min(1,dt*7);updateHUD();
+if(modStress>=100){abortReason='Game oxygen-exposure limit exceeded.';finish(false)}else if(air<=0||buddy.gas<=0){endGasEmergency()}else if(p.y<water+24&&elapsed>4&&allTasks()&&!stageNow()&&teamSignal&&buddy.y<water+45&&buddyRange()<145&&Math.abs(p.x-200)<95){finish(true)}if(mode==='playing')maybeIncident()}else if(mode==='incident'){tickIncident(dt)}
+underwater();requestAnimationFrame(runGameFrame)}
+function endGasEmergency(){let d=air<=0?gameDepth():buddyDepth();criticalGameOver=d>100;abortReason=(criticalGameOver?'GAME OVER · ':'Mission aborted · ')+(air<=0?'Your active cylinder was exhausted':'Your buddy’s active cylinder was exhausted')+' at '+d+' ft.';finish(false)}
+finish=function(win){if(incidentCurrent)saveIncident('Unresolved · dive ended');teamReturned=!!(win&&missionAbort);if(missionAbort)win=false;if(teamReturned)abortReason='Survey cancelled. You and '+buddyName+' returned to Adventure One together.';mode='ended';$('controls').style.display='none';let n=photos.filter(Boolean).length,c=training===null?null:courses[training];let minReserve=c?c.min:5;let back=tank[plannedBottom]??0;if(back<minReserve||(buddy.tanks[plannedBottom]??0)<minReserve){win=false;if(!abortReason)abortReason='The team did not retain the required game gas reserve.'}if(!allTasks()||stageNow()||!teamSignal||Math.abs(p.x-200)>=95)win=false;recordDive(win);if(win&&c){if(!earned.includes(training))earned.push(training);try{localStorage.setItem('deepBlueCerts',JSON.stringify(earned))}catch(e){}}else if(win){completed[selected]=true;try{localStorage.setItem('deepBlueSurvey',JSON.stringify(completed))}catch(e){}}
+openPanel('<div class="eyebrow">'+(win?(c?'VIRTUAL CERTIFICATION EARNED':'TEAM SURVEY COMPLETE') :criticalGameOver?'GAME OVER':teamReturned?'TEAM RETURN COMPLETE':'DIVE ENDED')+'</div><h2>'+(win?(c?c.name:'Wreck documented.'):criticalGameOver?'Out of gas at depth.':teamReturned?'Returned to Adventure One.':'Mission incomplete.')+'</h2><p>'+(win?(c?'Theory and practical skills completed. Virtual credential saved.':'You and '+buddyName+' completed the survey and returned to Adventure One.'):(abortReason||'Finish all tasks, clear game stops and surface with your buddy.'))+'</p><div class="stats"><div class="stat"><b>'+n+'/3</b><small>'+(c?'SKILLS':'PHOTOS')+'</small></div><div class="stat"><b>'+cleared+'</b><small>STOPS CLEARED</small></div><div class="stat"><b>'+Math.ceil(back)+'%</b><small>BACK GAS</small></div><div class="stat"><b>'+Math.ceil(buddy.tanks[plannedBottom])+'%</b><small>BUDDY BACK GAS</small></div></div><p>Gas switches: '+gasSwitches+' · '+buddyName+' switches: '+buddy.switches+' · Team signal: '+(teamSignal?'confirmed':'missing')+' · Saved to dive log.</p>'+incidentResults()+'<button class="primary" id="next">'+(criticalGameOver?'Return to Adventure One':win&&c?'Return to academy':'Plan another dive')+'</button><button class="secondary" id="finishMenu">Dive sites</button>');$('next').onclick=()=>{if(criticalGameOver){menu();return}if(win&&c){menu();academy()}else plan(training!==null)};$('finishMenu').onclick=menu};
+pause=function(){if(mode!=='playing')return;mode='paused';boost=false;releaseJoy();keys={};openPanel('<div class="eyebrow">DIVE PAUSED</div><h2>'+active().name+'</h2><p>Swim with the thumbstick. Complete objectives in order and keep '+buddyName+' close. GAS opens tank status; BUDDY confirms the team. Glowing ascent bands indicate game-only decompression stops.</p><button class="primary" id="resume">Resume dive</button><button class="secondary" id="quit">End dive and return to sites</button>');$('resume').onclick=()=>{closePanel();mode='playing'};$('quit').onclick=()=>{abortReason='Dive ended by player.';finish(false)}};$('pause').onclick=pause;
+menu=function(){trainingPassed=false;originalMenu()};renderMenu=function(){originalRender();$('start').textContent=siteEligible(selected)?'Plan dive':'Earn required certification'};renderMenu();
+function runGameFrame(now){try{tickUpgrade(now)}catch(e){console.error('Great Lakes Wreck Diver game loop failed',e);if(mode!=='menu'){mode='paused';boost=false;releaseJoy();keys={};openPanel('<div class="eyebrow">DIVE INTERRUPTED</div><h2>Game paused</h2><p>A game error interrupted this dive. Your saved certifications and previous log entries are intact.</p><button class="primary" id="recoverDive">Return to dive sites</button>');$('recoverDive').onclick=()=>{menu();requestAnimationFrame(runGameFrame)}}else{showToast('Game load error. Reload the game to retry.')}}}
+
+</script><script>
+'use strict';
+// An approximate educational MOD calculation using the freshwater pressure convention.
+// Game mechanics and simulated NDL are deliberately NOT a decompression model.
+const modFeet=g=>Math.floor(34*((g.stage?1.6:1.4)/(g.o/100)-1));
+const ppoAt=(g,d)=>(g.o/100)*(1+d/34);
+const modState=(g,d)=>d>modFeet(g)?'over':d===modFeet(g)?'at':d>=modFeet(g)-5?'near':'clear';
+const formatTime=sec=>Math.floor(Math.max(0,sec)/60)+':'+String(Math.floor(Math.max(0,sec)%60)).padStart(2,'0');
+const simEstimate=(g,d)=>Math.round(clamp(220/(1+Math.pow(Math.max(d,0)/55,1.65))*((.79)/Math.max(.18,(100-g.o-g.h)/100)),12,420));
+let simNDL=0,ndlBudget=1,modStress=0,modWarnings=0,lastMOD='clear',overSeconds=0,peakDepth=0,profile=[],sampleAt=0,recorded=false,lightOn=true,logFilter='all',lakeFilter='All',lastAlert='';
+let diveLog=[];try{diveLog=JSON.parse(localStorage.getItem('deepBlueLogV1')||'[]');if(!Array.isArray(diveLog))diveLog=[]}catch(e){}
+quizzes.push(
+ [['What does trimix contain?',['Oxygen, nitrogen and helium','Only nitrogen','Only helium'],0,'Trimix contains all three gases.'],['What does a displayed MOD describe?',['Cylinder capacity','A calculated oxygen partial-pressure limit at depth','How long the dive lasts'],1,'MOD describes an oxygen-related depth limit, not certification, narcotic risk or overall gas suitability.'],['Does this game calculate real NDL or decompression?',['Yes','Only for air','No'],2,'The game simulates a fictional obligation.']],
+ [['What is a high-oxygen warning in this game based on?',['Calculated PO₂ and the gas MOD','Only the wreck name','Buddy distance only'],0,'A higher ambient pressure changes the partial pressure of oxygen.'],['Can MOD alone determine whether a real mixed-gas dive is safe?',['Yes','No, there are other limits and planning factors','Yes if your buddy agrees'],1,'MOD is only one of many factors.'],['What must both virtual team members do before ending a mission?',['Collect artifacts','Surface at different locations','Return to Adventure One after required stops'],2,'The game rewards team completion and returning together.']]
+);
+drills.push(
+ [{kind:'gas',title:'Trimix cylinder check',hint:'Review the virtual MOD, gas label and reserves.'},{kind:'hover',title:'Deep trim control',hint:'Hold steady inside the ring for 9 game seconds.',hold:9},{kind:'buddy',title:'Mixed-gas team check',hint:'Reach your buddy and signal before ascent.'}],
+ [{kind:'gas',title:'Advanced gas verification',hint:'Check active cylinder MOD and remaining game gas.'},{kind:'hover',title:'Deep buoyancy assessment',hint:'Maintain position for 11 game seconds.',hold:11},{kind:'buddy',title:'Deep expedition team check',hint:'Confirm your buddy is ready for the simulated staged ascent.'}]
+);
+quizzes.push([['Why use a dry suit in cold water?',['Thermal protection with suitable insulation','Unlimited gas','No buoyancy concerns'],0,'A dry suit helps protect you from cold water; training and appropriate insulation remain essential.'],['What changes when diving in a dry suit?',['The wreck depth','Buoyancy and equipment considerations','The lake name'],1,'Dry suit diving introduces additional equipment and buoyancy considerations.'],['Does earning this game credential qualify you for real dry suit diving?',['Yes','Only in lakes','No, seek formal training'],2,'The virtual academy is not a substitute for real instruction.']]);
+drills.push([{kind:'buddy',title:'Simulated dry suit equipment check',hint:'Meet your buddy at the station and signal for the game suit check.'},{kind:'hover',title:'Dry suit trim and buoyancy',hint:'Maintain a stable hover for 8 game seconds.',hold:8},{kind:'nav',title:'Controlled return checkpoint',hint:'Reach the last station with your buddy and check in.'}]);
+quizzes[7].push(['Why might a hypoxic mix need a separate travel cylinder?',['It may not support breathing at shallow depths','It makes decompression unnecessary','It contains too much oxygen at the surface'],0,'Hypoxic gases can be dangerous at shallow depths. The game uses a fictional team switch checkpoint.']);
+function modOption(g){let bad=!g.stage&&active().depth>=modFeet(g);return '<span class="modtag '+(bad?'bad':'')+'">MOD '+modFeet(g)+' ft FW · '+(g.stage?'1.6':'1.4')+' ATA'+(bad?' · SITE AT/BEYOND MOD':'')+'</span>'}
+function planMetrics(){let g=gasBy(plannedBottom),state=modState(g,active().depth),bad=state==='over'||state==='at';return '<div class="planMeta"><div>Calculated MOD<b>'+modFeet(g)+' ft FW</b></div><div>Simulated NDL at site<b>'+formatTime(simEstimate(g,active().depth))+'</b></div><div>PO₂ at site<b>'+ppoAt(g,active().depth).toFixed(2)+' ATA</b></div><div>Departure<b>Adventure One</b></div></div><div class="planwarn '+(bad?'':'good')+'">'+(bad?'⚠ Site depth is '+(state==='at'?'at':'beyond')+' this gas’s MOD. You can test the warning in the game, but the game will penalize prolonged exposure.':'This site is below the displayed oxygen MOD for the selected gas. MOD alone does not establish real gas suitability.')+'</div><p><small>Illustrative MOD uses 34 ft freshwater per atmosphere and nominal 1.4 ATA working / 1.6 ATA stage PO₂ values, assumes sea-level pressure, and rounds down. Simulation NDL is in game time only. <span>DAN gas education</span> · <span>NOAA pressure convention</span>.</small></p>'}
+function resetComputer(){simNDL=simEstimate(gasBy(plannedBottom),0);ndlBudget=1;modStress=0;modWarnings=0;lastMOD='clear';overSeconds=0;peakDepth=0;profile=[];sampleAt=0;recorded=false;lightOn=true;lastAlert='';$('torch').classList.add('active')}
+function updateExposure(dt){let d=gameDepth(),g=gasBy(activeGas),state=modState(g,d);peakDepth=Math.max(peakDepth,d);if(elapsed>=sampleAt){profile.push([Math.round(elapsed),d]);sampleAt=elapsed+1.5}
+if(state!==lastMOD&&(state==='at'||state==='over')){modWarnings++;showToast(state==='over'?'WARNING · BEYOND GAS MOD':'CAUTION · AT GAS MOD');lastMOD=state}else lastMOD=state;
+if(state==='over'){overSeconds+=dt;modStress=Math.min(100,modStress+dt*(3+Math.max(0,ppoAt(g,d)-(g.stage?1.6:1.4))*14))}else modStress=Math.max(0,modStress-dt*1.2);
+if(d>5&&!ascentStarted){ndlBudget=Math.max(0,ndlBudget-dt/simEstimate(g,d));if(ndlBudget<=0){armed=true;simNDL=0}}simNDL=armed||ascentStarted?0:Math.max(0,Math.round(ndlBudget*simEstimate(g,d)));
+}
+function updateComputer(){let g=gasBy(activeGas),d=gameDepth(),state=modState(g,d);$('modHUD').textContent=modFeet(g)+' ft';$('ppoHUD').textContent=ppoAt(g,d).toFixed(2)+' ATA';$('ndlHUD').textContent=ascentStarted?(stageNow()?'DECO':'CLEAR'):armed||simNDL<=0?'DECO':formatTime(simNDL);
+$('modHUD').className=$('ppoHUD').className=state==='over'?'danger':state==='clear'?'':'caution';$('ndlHUD').className=armed||simNDL<=0?'caution':simNDL<15?'caution':'';
+let alert=$('modAlert');if(state==='over'){alert.className='danger';alert.textContent='⚠ BEYOND MOD · game exposure '+Math.round(modStress)+'%'}else if(state==='at'||state==='near'){alert.className='caution';alert.textContent=state==='at'?'⚠ AT MOD':'⚠ APPROACHING MOD'}else if(modStress>1){alert.className='caution';alert.textContent='Game oxygen exposure penalty '+Math.round(modStress)+'%'}else if(air<20||buddy.gas<20){alert.className='caution';alert.textContent='⚠ LOW TEAM GAS'}else if(simNDL<15&&!ascentStarted&&!armed){alert.className='caution';alert.textContent='⚠ SIM NDL RUNNING LOW'}else{alert.className='';alert.textContent=''}
+}
+function currentDrift(){if(mode!=='playing'||training!==null)return 0;const d=gameDepth();return Math.sin(t*.55+selected*.7)*(active().depth>130?9:5)*Math.min(1,d/50)}
+$('torch').onclick=()=>{if(mode!=='playing')return;lightOn=!lightOn;$('torch').classList.toggle('active',lightOn);showToast(lightOn?'Dive light on':'Dive light off')};
+function drawVisibility(c){if(mode==='menu'||gameDepth()<20)return;let f=clamp(gameDepth()/240,0,1);let x=p.x-camera.x,y=p.y-camera.y;let radius=lightOn?Math.max(145,260-f*110):70;let darkness=c.createRadialGradient(x,y,15,x,y,radius);darkness.addColorStop(0,'rgba(1,10,16,0)');darkness.addColorStop(1,'rgba(0,10,16,'+(lightOn?(.13+f*.40):(.48+f*.30))+')');c.fillStyle=darkness;c.fillRect(0,0,W,H)}
+const wreckOriginal=wreck;wreck=function(c,kind){if(kind===4){wreckOriginal(c,1);c.save();c.translate(610,815);for(let i=0;i<12;i++){let x=rand(i+702)*840;ellipse(c,x,-1,40+rand(i+77)*50,12,'#4b5445')}ellipse(c,245,-35,34,31,'#5b594c');ellipse(c,245,-35,26,23,'#273e38');c.restore()}else if(kind===3){wreckOriginal(c,2);c.save();c.translate(610,815);line(c,[[30,-96],[160,-165],[340,-180],[540,-160],[770,-96]],'#99876b',6);line(c,[[30,-96],[160,-150],[340,-166],[540,-146],[770,-96]],'#3e3d33',4);poly(c,[[330,-103],[330,-155],[405,-165],[440,-150],[440,-103]],'#4b5147','#777563',2);ellipse(c,470,-125,38,31,'#606251');ellipse(c,470,-125,26,22,'#263d39');line(c,[[630,-104],[630,-245]],'#777057',7);poly(c,[[538,-102],[538,-155],[620,-155],[620,-102]],'#615740','#867b5e',2);c.restore()}else wreckOriginal(c,kind)}
+const oldDraw=drawTeam;drawTeam=function(c){oldDraw(c);if(allTasks()&&!stageNow()){c.save();c.strokeStyle='#c5e9ae';c.setLineDash([5,7]);line(c,[[200,water+12],[200,FLOOR-50]],'#b5dda960',2);c.setLineDash([]);c.font='bold 13px system-ui';c.fillStyle='#dceabc';c.textAlign='center';c.fillText('ADVENTURE ONE',200,water+65);c.restore()}}
+function renderCatalog(){training=null;const valid=sites.map((s,i)=>({s,i})).filter(({s})=>lakeFilter==='All'||s.lake.startsWith(lakeFilter)).sort((a,b)=>a.s.depth-b.s.depth);
+$('record').textContent=Object.keys(completed).length+' / '+sites.length+' surveyed';$('certCount').textContent=earned.length+' / '+courses.length+' virtual certifications';$('certStatus').textContent=earned.length?courses[earned[earned.length-1]].name:'Student diver';$('siteTotal').textContent=sites.length+' documented wrecks · '+Object.keys(completed).length+' surveyed';$('start').textContent=siteEligible(selected)?'Plan dive':'Earn required certification';$('lakeFilters').innerHTML=['All','Lake Superior','Lake Michigan','Lake Huron','Lake Erie','Lake Ontario'].map(l=>'<button data-lake="'+l+'" class="'+(l===lakeFilter?'selected':'')+'">'+(l==='All'?'All lakes':l.replace('Lake ',''))+'</button>').join('');
+$('missions').innerHTML=valid.map(({s,i})=>'<button class="mission '+(selected===i?'selected':'')+(!siteEligible(i)?' locked':'')+'" data-id="'+i+'"><canvas id="thumb'+i+'"></canvas><span class="details"><b>'+s.name+'</b><small>'+s.lake+(s.year?' · '+s.year:'')+(completed[i]?' · ✓':'')+'</small><small>'+(!siteEligible(i)?'🔒 '+requiredCertLabel(i):'✓ '+requiredCertLabel(i))+'</small></span><span class="depth">'+(s.depthLabel||s.depth+' ft')+'<small>DEPTH</small></span></button>').join('');valid.forEach(({s,i})=>drawThumbnail($('thumb'+i),s.kind));document.querySelectorAll('[data-lake]').forEach(b=>b.onclick=()=>{lakeFilter=b.dataset.lake;let first=sites.map((s,i)=>({s,i})).filter(({s})=>lakeFilter==='All'||s.lake.startsWith(lakeFilter)).sort((a,b)=>a.s.depth-b.s.depth)[0];if(!sites[selected].lake.startsWith(lakeFilter)&&lakeFilter!=='All')selected=first.i;renderCatalog()});document.querySelectorAll('.mission').forEach(b=>b.onclick=()=>{selected=+b.dataset.id;renderCatalog()});}
+renderMenu=renderCatalog;renderCatalog();
+viewModel=function(){let s=sites[selected];openPanel('<button class="close" id="closeModel" aria-label="Close">×</button><div class="eyebrow">WRECK ARCHIVE</div><h2>'+s.name+'</h2><p>'+s.type+(s.year?' · Sank '+s.year:'')+' · '+(s.depthLabel||s.depth+' ft')+'<br>'+s.description+'</p>'+(s.model?'<div class="callout">Original third-party 3D models are not bundled with the offline edition. The game uses stylized wreck art.</div>':'<div class="callout">The source archive has the original interactive model. Open the record to view it.</div>')+'<p><small>Wreck data and original photographs/models: '+s.credit+'. <span>Original 3DShipwrecks.org record</span>. The in-game wreck is a stylized illustration.</small></p><button class="primary" id="backModel">Back to dive sites</button>');$('closeModel').onclick=$('backModel').onclick=closePanel};$('model').onclick=viewModel;
+function recordDive(win){if(recorded||!elapsed&&!photos.length)return;recorded=true;let item={date:new Date().toISOString(),name:active().name,site:training===null?sites[selected].lake:'Dive academy',training:training!==null,success:!!win,depth:peakDepth,time:Math.round(elapsed),gas:gasBy(plannedBottom).name,mod:modFeet(gasBy(plannedBottom)),tanks:equipped().map(id=>({name:gasBy(id).name,psi:Math.round((tank[id]||0)*30),startPsi:getFill(id).psi})),playerSwitchEvents,travel:travelRequired(),advanced:incidentEnabled,incidents:[...incidentHistory],teamReturned,buddy:Math.round((buddy.tanks[plannedBottom]??0)*30),buddyName,buddyTanks:equipped().map(id=>({name:gasBy(id).name,psi:Math.round((buddy.tanks[id]??0)*30)})),buddySwitches:buddy.switchEvents,photos:photos.filter(Boolean).length,stops:cleared,switches:gasSwitches,modWarnings,overSeconds:Math.round(overSeconds),reason:win?'Completed':abortReason||'Incomplete',profile:[...profile,[Math.round(elapsed),gameDepth()]]};diveLog.unshift(item);if(diveLog.length>150)diveLog.length=150;try{localStorage.setItem('deepBlueLogV1',JSON.stringify(diveLog))}catch(e){}}
+function profileSVG(item){const maxD=Math.max(10,item.depth),maxT=Math.max(1,item.time);let path=(item.profile||[]).map(([t,d])=>(12+296*t/maxT).toFixed(1)+','+(18+90*d/maxD).toFixed(1)).join(' ');return '<svg class="profileGraph" viewBox="0 0 320 125" role="img" aria-label="Simulated dive profile, deepest point '+item.depth+' feet"><path d="M12 18 H308 M12 63 H308 M12 108 H308" fill="none" stroke="#416b6a" stroke-dasharray="4 5"/><polyline points="'+path+'" fill="none" stroke="#d4e5a4" stroke-width="2.5"/><text x="14" y="14" fill="#a9cbc4" font-size="10">SURFACE</text><text x="14" y="121" fill="#a9cbc4" font-size="10">'+maxD+' ft</text><text x="306" y="121" text-anchor="end" fill="#a9cbc4" font-size="10">'+formatTime(item.time)+'</text></svg>'}
+function openLog(){let matches=diveLog.filter(d=>logFilter==='all'||(logFilter==='training'?d.training:!d.training));let totalTime=diveLog.reduce((a,d)=>a+d.time,0),max=Math.max(0,...diveLog.map(d=>d.depth));openPanel('<button class="close" id="closeLog" aria-label="Close">×</button><div class="eyebrow">ADVENTURE ONE · LOGBOOK</div><h2>Dive log</h2><p>Every new simulated dive is automatically recorded on this device, including failed or ended dives.</p><div class="logTotals"><div><strong>'+diveLog.length+'</strong><small>DIVES</small></div><div><strong>'+max+' ft</strong><small>MAX DEPTH</small></div><div><strong>'+formatTime(totalTime)+'</strong><small>GAME TIME</small></div></div><div class="lakeFilters">'+['all','wreck','training'].map(k=>'<button data-logfilter="'+k+'" class="'+(k===logFilter?'selected':'')+'">'+({all:'All dives',wreck:'Wrecks',training:'Training'})[k]+'</button>').join('')+'</div>'+(!matches.length?'<div class="callout">No dives logged in this category yet. Finish or end a dive to create your first entry. Previous certifications and wreck completions remain saved.</div>':matches.map((d,i)=>'<div class="logentry"><button data-logitem="'+i+'"><div><b>'+d.name+'</b><small>'+new Date(d.date).toLocaleDateString()+' · '+d.depth+' ft · '+formatTime(d.time)+'</small></div><span class="outcome '+(d.success?'':'failed')+'">'+(d.success?'COMPLETE':d.teamReturned?'RETURNED':'ENDED')+'</span></button><div class="logdetails" id="logdetail'+i+'" style="display:none">'+profileSVG(d)+'<div class="logdata"><div>Back gas<b>'+d.gas+'</b></div><div>Calculated MOD<b>'+d.mod+' ft</b></div><div>Game deco stops<b>'+d.stops+'</b></div><div>Gas switches<b>'+d.switches+'</b></div><div>MOD warnings<b>'+d.modWarnings+'</b></div><div>Time beyond MOD<b>'+d.overSeconds+'s</b></div><div>Buddy back gas<b>'+d.buddy+' PSI</b></div><div>Objectives<b>'+d.photos+'/3</b></div></div><p>'+d.tanks.map(g=>g.name+': '+(g.startPsi?g.startPsi+' → ':'')+g.psi+' PSI').join(' · ')+'</p>'+(d.playerSwitchEvents?.length?'<p>My switches: '+d.playerSwitchEvents.map(g=>g.gas+' at '+g.depth+' ft').join(' → ')+'</p>':'')+(d.buddyName?'<p><b>'+safeBuddyName(d.buddyName)+'</b> · '+(d.buddyTanks||[]).map(g=>g.name+': '+g.psi+' PSI').join(' · ')+'</p><small>Buddy switches: '+(d.buddySwitches||[]).map(g=>g.gas+' at '+g.depth+' ft').join(' → ')+'</small>':'') +incidentLogHTML(d)+'<small>'+d.reason+'</small></div></div>').join(''))+'<button class="secondary" id="logBack">Back to dive sites</button>');$('closeLog').onclick=$('logBack').onclick=closePanel;document.querySelectorAll('[data-logfilter]').forEach(b=>b.onclick=()=>{logFilter=b.dataset.logfilter;openLog()});document.querySelectorAll('[data-logitem]').forEach(b=>b.onclick=()=>{let el=$('logdetail'+b.dataset.logitem);el.style.display=el.style.display==='none'?'block':'none'})}
+$('diveLog').onclick=openLog;
+
+</script><script>
+'use strict';
+// These are deliberately fictional arcade decisions, not real emergency procedures.
+let advancedMode=false;try{advancedMode=localStorage.getItem('deepBlueAdvancedMode')==='true'}catch(e){}
+let incidentEnabled=false,incidentCurrent=null,incidentHistory=[],incidentNext=Infinity,incidentLimit=0,missionAbort=false,teamReturned=false,dpvFault=false;
+const incidentDeck=[
+ {id:'mask',title:'Primary mask lost',detail:'Your mask has slipped away. Your view is distorted and the wreck survey is interrupted.',choices:[{label:'Use the backup mask (game action)',ok:true,result:'Backup mask equipped. Vision restored.'},{label:'Keep surveying with poor visibility',ok:false,result:'The game survey remains blocked without a usable mask.'},{label:'Ignore the equipment alert',ok:false,result:'The mask problem is still unresolved.'}],loss:3,leak:0},
+ {id:'freeflow',title:'Regulator free-flow',detail:'A simulated free-flow on your doubles is draining back gas. The malfunctioning post is marked by the game.',technical:true,loss:7,leak:3,abort:true,choices:[]},
+ {id:'light',title:'Primary light failure',detail:'Your main light has stopped working and the wreck is difficult to see.',choices:[{label:'Activate your backup light (game action)',ok:true,result:'Backup light activated. Visibility restored.'},{label:'Continue in the dark',ok:false,result:'The game requires a functioning light for survey work.'},{label:'Use the DPV instead',ok:false,result:'The failed light remains unresolved.'}],loss:3,leak:0},
+ {id:'dpv',title:'DPV stops responding',detail:'Your propulsion vehicle stops working. The dive can continue at normal swim speed.',choices:[{label:'Disable the DPV and swim with your buddy',ok:true,result:'DPV disabled for the rest of this dive.'},{label:'Keep holding the boost control',ok:false,result:'The DPV remains unavailable.'},{label:'Leave your buddy behind',ok:false,result:'The game does not allow a separated survey team.'}],loss:3,leak:0},
+ {id:'suit',title:'Dry suit equipment fault',detail:'Your suit system has a simulated fault and cold exposure is increasing. The game survey needs to be terminated.',dry:true,abort:true,choices:[{label:'Call off the survey and return as a team',ok:true,result:'Survey cancelled. Return with your buddy through the remaining game stops.'},{label:'Continue with the planned photographs',ok:false,result:'The game does not allow a survey with this unresolved fault.'},{label:'Ignore the fault until the next wreck',ok:false,result:'The simulated equipment issue remains active.'}],loss:4,leak:0},
+ {id:'buddy',title:'Buddy equipment alert',detail:buddyName+' signals that their equipment needs attention. A team return is required in this game scenario.',abort:true,choices:[{label:'Acknowledge the alert and end the survey together',ok:true,result:'Team return initiated. Clear any remaining game stops.'},{label:'Finish the wreck objectives alone',ok:false,result:'Your buddy needs your attention.'},{label:'Ignore the alert',ok:false,result:'The team cannot continue until the alert is resolved.'}],loss:4,leak:0}
+];
+function syncIncidentSetting(){let b=$('advancedMode');b.setAttribute('aria-pressed',String(advancedMode));b.classList.toggle('advancedOn',advancedMode);$('advancedState').textContent=advancedMode?'ON':'OFF'}
+$('advancedMode').onclick=()=>{advancedMode=!advancedMode;try{localStorage.setItem('deepBlueAdvancedMode',String(advancedMode))}catch(e){}syncIncidentSetting()};syncIncidentSetting();
+function incidentBrief(){return '<div class="callout"><strong>Difficulty: '+(advancedMode&&training===null?'Advanced · equipment incidents':'Standard')+'</strong><p>'+ (training!==null?'Virtual certification exams use standard conditions.':advancedMode?'Random equipment incidents may interrupt a survey. Gas and the fictional dive clock keep running while you choose a response. Some faults require a team return without finishing the survey.':'Equipment incidents are disabled. Enable Advanced Mode on the dive-site screen.')+'</p></div>'}
+function startIncidentRun(){incidentEnabled=advancedMode&&training===null;incidentCurrent=null;incidentHistory=[];incidentNext=incidentEnabled?9+Math.random()*8:Infinity;incidentLimit=incidentEnabled?(Math.random()<.55?2:1):0;missionAbort=false;teamReturned=false;dpvFault=false;$('boost').disabled=false;$('boost').innerHTML='<i>≈</i> DPV'}
+function shuffledChoices(choices){let a=choices.map(x=>({...x}));for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function availableIncidents(){return incidentDeck.filter(e=>!incidentHistory.some(h=>h.id===e.id)&&(!e.technical||(technical()&&activeGas===plannedBottom&&gameDepth()>60))&&(!e.dry||(earned.includes(dryCourse)&&gameDepth()>35)))}
+function maybeIncident(){if(!incidentEnabled||incidentCurrent||missionAbort||incidentHistory.length>=incidentLimit||elapsed<incidentNext||allTasks()||ascentStarted||activeGas!==plannedBottom||gameDepth()<Math.min(25,active().depth*.55))return;let choices=availableIncidents();if(choices.length)openIncident(choices[Math.floor(Math.random()*choices.length)])}
+function openIncident(template){if(mode!=='playing'||incidentCurrent)return;let e={...template};if(e.id==='freeflow'){e.side=Math.random()<.5?'left':'right';e.detail+=' Affected simulated post: '+e.side.toUpperCase()+'.';e.choices=['left','right'].map(side=>({label:'Isolate the '+side+' marked post (game action)',ok:side===e.side,result:side===e.side?'Free-flow contained in the simulation. The survey is terminated.':'Wrong virtual control. The free-flow continues.'}));e.choices.push({label:'Continue the survey without resolving the fault',ok:false,result:'The simulated regulator continues to drain gas.'})}
+ if(e.id==='buddy')e.detail=buddyName+' signals that their equipment needs attention. A team return is required in this game scenario.';
+ if(e.id==='light'){lightOn=false;$('torch').classList.remove('active')}
+ if(!e.abort){let response=e.choices.find(c=>c.ok);e.choices=[...e.choices,{label:response.label+' and end survey',ok:true,returnTeam:true,result:'Equipment challenge addressed. Return to Adventure One as a team.'}]}
+ incidentCurrent={...e,choices:shuffledChoices(e.choices),depth:gameDepth(),time:Math.round(elapsed),gasId:activeGas,startPsi:Math.round(tank[activeGas]*30),decisionSeconds:0,attempts:[],feedback:''};
+ mode='incident';boost=false;releaseJoy();keys={};p.vx=p.vy=0;$('controls').style.display='none';renderIncident();showToast('EQUIPMENT INCIDENT · '+e.title)}
+function renderIncident(){let e=incidentCurrent;if(!e)return;openPanel('<div class="eyebrow" style="color:#ffba9d">ADVANCED MODE · EQUIPMENT INCIDENT</div><h2>'+e.title+'</h2><p>'+e.detail+'</p><div class="planMeta"><div>Depth<b>'+e.depth+' ft</b></div><div>Active gas<b>'+gasBy(e.gasId).name+'</b></div><div>Current pressure<b id="incidentPsi">'+Math.round(tank[e.gasId]*30)+' PSI</b></div><div>Decision time<b id="incidentTime">'+Math.floor(e.decisionSeconds)+'s</b></div></div><div class="incidentLive">Game clock and gas consumption are running'+(e.leak?' · FREE-FLOW ACTIVE':'')+'.</div>'+(e.feedback?'<div class="planwarn" role="status">'+e.feedback+'</div>':'')+'<h3>Choose a game response</h3>'+e.choices.map((c,i)=>'<button class="choice incidentChoice" data-incident="'+i+'">'+c.label+'</button>').join('')+'<p><small>Fictional decision challenge. Actual equipment failures require trained, situation-specific procedures.</small></p>');document.querySelectorAll('[data-incident]').forEach(b=>b.onclick=()=>chooseIncident(+b.dataset.incident))}
+function saveIncident(status){let e=incidentCurrent;if(!e)return;incidentHistory.push({id:e.id,title:e.title,depth:e.depth,time:e.time,decisionSeconds:Math.round(e.decisionSeconds),gasLoss:Math.max(0,e.startPsi-Math.round((tank[e.gasId]??0)*30)),attempts:[...e.attempts],status});incidentCurrent=null}
+function chooseIncident(i){let e=incidentCurrent,c=e?.choices[i];if(mode!=='incident'||!e||!c)return;e.attempts.push({choice:c.label,correct:c.ok});if(!c.ok){tank[e.gasId]=Math.max(0,tank[e.gasId]-e.loss);air=tank[activeGas];if(air<=0){endGasEmergency();return}e.feedback=c.result+' Game gas penalty: '+(e.loss*30)+' PSI. Choose again.';renderIncident();return}
+ if(e.id==='light'){lightOn=true;$('torch').classList.add('active')}
+ if(e.id==='dpv'){dpvFault=true;boost=false;$('boost').disabled=true;$('boost').innerHTML='<i>×</i> DPV OUT'}
+ const needsReturn=!!(e.abort||c.returnTeam);saveIncident(needsReturn?'Team return required':'Resolved');incidentNext=elapsed+14+Math.random()*16;closePanel();mode='playing';$('controls').style.display='block';
+ if(needsReturn){missionAbort=true;abortReason='Survey called off: '+e.title+'. Return to Adventure One with '+buddyName+'.';teamSignal=false;if(armed&&!ascentStarted)buildStops()}showToast(c.result);updateHUD()}
+function tickIncident(dt){let e=incidentCurrent;if(!e)return;elapsed+=dt;e.decisionSeconds+=dt;let g=gasBy(activeGas),rate=(.24+.105*(1+gameDepth()/34))*g.eff*(g.stage?.68:1);tank[activeGas]=Math.max(0,tank[activeGas]-dt*(rate+e.leak));air=tank[activeGas];updateExposure(dt);updateBuddyGas(dt);if(air<=0||buddy.gas<=0){endGasEmergency();return}if(modStress>=100){abortReason='Game oxygen-exposure limit exceeded during an incident.';finish(false);return}$('incidentPsi').textContent=Math.round(air*30)+' PSI';$('incidentTime').textContent=Math.floor(e.decisionSeconds)+'s';updateHUD()}
+function incidentResults(){return incidentEnabled?'<p>Advanced Mode · '+incidentHistory.length+' equipment incident'+(incidentHistory.length===1?'':'s')+' · '+incidentHistory.filter(e=>e.status==='Resolved'||e.status==='Team return required').length+' addressed.</p>':''}
+function incidentLogHTML(d){if(!d.advanced)return '';let rows=(d.incidents||[]);return '<div class="callout"><strong>Advanced mode'+(d.teamReturned?' · Team return completed':'')+'</strong>'+(rows.length?rows.map(e=>'<div class="incidentLog"><b>'+e.title+'</b><small>'+e.depth+' ft · '+e.decisionSeconds+'s · '+e.gasLoss+' PSI used · '+e.status+'</small>'+e.attempts.map(a=>'<small class="'+(a.correct?'':'incidentWrong')+'">'+(a.correct?'✓ ':'✕ ')+a.choice+'</small>').join('')+'</div>').join(''):'<p>No equipment incidents encountered.</p>')+'</div>'}
+
+// All game modules are ready before the first animation frame.
+requestAnimationFrame(runGameFrame);
+
+</script>
+<script>
+(function(){
+ const keysToClear=['deepBlueCerts','deepBlueSurvey','deepBlueBuddyName','deepBlueLogV1','deepBlueAdvancedMode'];
+ const info=()=>{openPanel('<button class="close" id="closeInfo" aria-label="Close">×</button><div class="eyebrow">GREAT LAKES WRECK DIVER · iOS 1.0</div><h2>About & privacy</h2><p>This is an entertainment game, not a real dive computer, planner, training course, certification or emergency guide. No real-world qualification is issued. Not affiliated with, approved by or endorsed by a training agency.</p><p>The game saves virtual certifications, surveys, buddy name, preferences and simulated dive logs locally on this device. It does not require an account, location, camera, ads or analytics. The photo button is simulated. Third-party models are not downloaded.</p><p>Wreck illustrations are stylized, not surveyed navigational models. Historical reference: 3DShipwrecks.org and the credited records. Sites and depths are approximate game settings.</p><p>Deleting saved data cannot be undone. The original web game has separate storage.</p><button class="secondary" id="resetData">Erase all game progress</button><button class="primary" id="backInfo">Back to dive sites</button>');$('closeInfo').onclick=$('backInfo').onclick=closePanel;$('resetData').onclick=()=>{openPanel('<h2>Erase game progress?</h2><p>This removes all local game credentials, surveys, dive logs, buddy name and settings. This cannot be undone.</p><button class="secondary" id="cancelReset">Keep progress</button><button class="primary" id="confirmReset">Erase and restart</button>');$('cancelReset').onclick=info;$('confirmReset').onclick=()=>{keysToClear.forEach(k=>localStorage.removeItem(k));location.reload()}}};
+ $('appInfo').onclick=info;
+ viewModel=function(){const s=sites[selected];openPanel('<button class="close" id="closeModel" aria-label="Close">×</button><div class="eyebrow">OFFLINE WRECK ARCHIVE</div><h2>'+s.name+'</h2><canvas id="archiveThumb" style="position:static;width:100%;height:190px;border-radius:12px"></canvas><p>'+s.type+(s.year?' · Sank '+s.year:'')+' · '+(s.depthLabel||s.depth+' ft')+'<br>'+s.description+'</p><div class="callout">Stylized in-game illustration, not a navigational model. Original third-party 3D model is not included.</div><p><small>Historical reference: 3DShipwrecks.org · '+s.credit+'. Record: '+s.source+'</small></p><button class="primary" id="backModel">Back to dive sites</button>');drawThumbnail($('archiveThumb'),s.kind);$('closeModel').onclick=$('backModel').onclick=closePanel};
+ $('model').onclick=viewModel;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')pause()});
+})();
+</script></body></html>

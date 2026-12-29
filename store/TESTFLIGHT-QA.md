@@ -1,0 +1,36 @@
+# TestFlight quality gate — before public release
+Run on your iPhone, with airplane mode on for offline tests.
+Record device model, iOS version, build number, pass/fail, and notes.
+
+- [ ] Fresh installation starts, no blank page or crash; app icon and launch screen look right.
+- [ ] 50 wreck entries across all five lakes; filters, site selection and scroll work.
+- [ ] Nine virtual courses; first course available and higher levels gated.
+- [ ] Dry suit gate applies to game locations deeper than 60 ft.
+- [ ] Training quiz and practical begin, can finish and award a credential.
+- [ ] North Star: one deco cylinder by default, second optional; complete analyzer and buddy checks and tap Enter Water.
+- [ ] Repeat entry on several other Helitrox game sites; no extra bottle forced.
+- [ ] Hold/drag SWIM; both axes, release, photo, light, DPV, buddy and pause buttons respond.
+- [ ] Game-only MOD, NDL, gas pressure and stop indicators update in a deep game mission.
+- [ ] Simulated buddy gas switching, decompression objectives and return to Adventure One.
+- [ ] Wrong-mix/low-fill cylinder prompts and replacement; advanced mode incidents; failure on deep out-of-gas.
+- [ ] Pause when backgrounded, resume without sudden elapsed-time jump.
+- [ ] Edit buddy name and switch advanced mode; both survive force-close.
+- [ ] Failed/finished game dives appear in log; details expand; relaunch preserves log and virtual credential.
+- [ ] Archive works offline, no third-party requests or models.
+- [ ] About/Privacy shows disclaimer; reset confirmation erases only game data.
+- [ ] UI fits device notch and home indicator; no clipped controls or stuck scroll.
+- [ ] App launches and is playable offline after a cold restart.
+- [ ] Test final release build, not just the original web version.
+
+## Real App Store screenshots to capture
+Use an actual TestFlight build with no debug overlays. iPhone screenshots must be an Apple-accepted resolution; consult the live screenshot spec linked in STORE-LAUNCH.md. Capture on the required size model/simulator (Apple currently requires a Dynamic Island medium display image); iPhone-only is the proposed configuration. Use unedited actual UI and no personal information. Do not claim assets are ready until real captures are made.
+
+Suggested upload sequence:
+1. Wreck catalog with title and site cards — Explore the Great Lakes.
+2. Dive Academy — Earn virtual credentials.
+3. Pre-dive briefing with gas/cylinder selection — Prepare the mission.
+4. Underwater mission with world, HUD and swim controls — Survey with your buddy.
+5. Advanced mode decision panel — Equipment challenges.
+6. Dive log with a completed fictional game dive — Review your progress.
+
+Windows preview: double-click www/index.html in a desktop browser. This is useful for reviewing source UI, not a substitute for TestFlight or official screenshots.

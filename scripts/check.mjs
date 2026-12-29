@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../www/index.html',import.meta.url),'utf8');
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert(scripts.length>=5,'Game scripts missing');
+for (const [i,s] of scripts.entries()) new vm.Script(s[1],{filename:'game-script-'+i+'.js'});
+assert(html.includes('frame-src \'none\'') && html.includes('Erase all game progress'));
+assert(!/<iframe\b/.test(html),'Remote embed');
+assert(!/<script\s+src=/.test(html),'Remote scripts');
+console.log('Game script syntax and offline bundle checks passed:',scripts.length,'scripts');
