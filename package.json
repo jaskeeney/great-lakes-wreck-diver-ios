@@ -1,0 +1,10 @@
+{
+  "name":"great-lakes-wreck-diver",
+  "version":"1.0.0",
+  "private":true,
+  "description":"Offline Great Lakes wreck diving entertainment game",
+  "scripts":{"check":"node scripts/check.mjs && node scripts/smoke.mjs","ios:prepare":"bash scripts/prepare-ios.sh"},
+  "dependencies":{"@capacitor/core":"8.0.0","@capacitor/ios":"8.0.0"},
+  "devDependencies":{"@capacitor/cli":"8.0.0"},
+  "engines":{"node":">=22"}
+}

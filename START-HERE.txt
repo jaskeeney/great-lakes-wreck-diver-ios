@@ -1,0 +1,44 @@
+GREAT LAKES WRECK DIVER — iPHONE RELEASE CANDIDATE
+Prepared for Jason Keeney • proposed publisher Keeney Diving LLC
+Version 1.0 • source recovered from original web game Build 9
+This is a source package, not an installable or signed iPhone app.
+
+WHAT TO DO FIRST (WINDOWS)
+1. Enroll at https://developer.apple.com/programs/enroll/
+   Organization: Keeney Diving LLC, if Apple verifies your company. The fee is
+   US $99/year. You'll need an Apple Account with two-factor authentication,
+   legal entity verification, D-U-N-S number and any required authority.
+   Do not send passwords, 2FA codes or private signing keys in chat.
+2. Create a private GitHub repository at https://github.com/new, name it
+   great-lakes-wreck-diver-ios. Extract this ZIP. Upload the CONTENTS of the
+   Great-Lakes-Wreck-Diver-iOS folder so codemagic.yaml and package.json are at repo root.
+   Use GitHub Desktop on Windows if uploading a directory is inconvenient:
+   https://desktop.github.com/ (new local repository, copy files, commit,
+   publish repository as PRIVATE). No existing live site is modified.
+3. Follow STORE-LAUNCH.md in this folder. It explains Apple app record,
+   signing, Codemagic, TestFlight, store metadata, support page and release.
+
+WHAT IS INCLUDED
+www/index.html          Complete Build 9 game, offline edition
+package.json + lockfile Pinned Capacitor 8 dependencies
+ios/                    Generated native Xcode project (unsigned)
+capacitor.config.json   Proposed bundle ID com.keeneydiving.deepblue
+codemagic.yaml           Cloud Mac workflow for launching to App Store Connect
+scripts/                Build setup and mock DOM smoke checks
+assets/                 Original 1024px RGB icon and launch artwork
+store/                  Copy-ready App Store listing, QA and screenshot plan
+public-support/         Draft standalone support/privacy HTML to publish after
+                        replacing the contact placeholder and verifying policy
+                        statements.
+
+What still requires your account/device:
+Apple membership, bundle ID availability, GitHub and Codemagic account,
+signing and API credentials, public privacy/support URLs, rights review,
+actual signed cloud build, real-device testing and screenshots, age-rating
+questionnaire, pricing, Apple review and release.
+
+IMPORTANT: this is a first native release candidate, not a certified dive
+planner. All dives, training, gas and emergency mechanics are fictional.
+Game credentials are unbranded; original external 3D models are not included
+until distribution rights are confirmed. Historical references are retained.
+No existing browser progress automatically transfers to the iPhone app.

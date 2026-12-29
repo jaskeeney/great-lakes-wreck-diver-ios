@@ -1,0 +1,8 @@
+node_modules/
+build/
+*.ipa
+*.p8
+*.p12
+*.mobileprovision
+.env*
+.DS_Store

@@ -1,0 +1,7 @@
+{
+  "appId":"com.keeneydiving.deepblue",
+  "appName":"Great Lakes Wreck Diver",
+  "webDir":"www",
+  "ios":{"contentInset":"never","scrollEnabled":true,"backgroundColor":"#071B21"},
+  "server":{"hostname":"localhost","iosScheme":"capacitor"}
+}
