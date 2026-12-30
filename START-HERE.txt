@@ -1,4 +1,4 @@
-GREAT LAKES WRECK DIVER — VERSION 1.7
+GREAT LAKES WRECK DIVER — VERSION 1.7.2
 Update for Jason's EXISTING GitHub / Codemagic / App Store Connect app.
 This is unsigned source, not an IPA. Your current TestFlight build is unchanged.
 
@@ -13,22 +13,35 @@ WINDOWS: PUBLISH THIS UPDATE
    repository, copy the extracted contents into the clone, commit and push.
 3. Confirm www/index.html, package.json, codemagic.yaml and ios/App/App.xcodeproj
    are at their existing paths. Commit directly to main with message "Version
-   1.7 - Professional careers and discounts".
+   1.7.2 - iOS scene lifecycle fix".
 4. In Codemagic > Applications > great-lakes-wreck-diver-ios, click Start new
    build. Branch main; workflow Great Lakes Wreck Diver iOS - TestFlight.
    Existing signing certificate, profile and App Store Connect integration
-   remain valid. No new App ID or API key required. Build version is 1.7 and uses
+   remain valid. No new App ID or API key required. Build version is 1.7.2 and uses
    Codemagic's BUILD_NUMBER. Wait for Publishing to report successful upload.
 5. App Store Connect > Great Lakes Wreck Diver > TestFlight > iOS.
-   Wait for Version 1.7 to process. Review any compliance messages honestly,
+   Wait for Version 1.7.2 to process. Review any compliance messages honestly,
    including SDK changes. Add the new build to your existing Beta Testers group.
    Install/update from TestFlight on your iPhone. Test before external release.
-6. For friends, add Version 1.7 to the external group, complete any review
+6. For friends, add Version 1.7.2 to the external group, complete any review
    prompts and notify testers. Apple may require another beta review. Your old
    build and existing public invitation link can remain in place.
 7. For eventual public App Store release, complete privacy, rights, age rating,
    app metadata and review. The included reward ads are TEST ads, not monetized
    production ads. Do not publicly release sample IDs: see store/ADMOB-SETUP.md.
+
+V1.7.2 STARTUP COMPATIBILITY FIX
+- Migrates the native iOS app to UIKit's scene lifecycle using the existing
+  Capacitor bridge storyboard. Fixes the missing scene adoption indicated
+  by the iOS 27 crash report.
+- Keeps the same app identifier, web origin and game save keys.
+- The build preparation script now reads the marketing version from
+  package.json instead of hardcoding 1.7.
+- Install the new TestFlight build as an update; do not delete the old app
+  first, as that can erase locally saved progress.
+- Test launch on the iPhone 13 (iOS 27.3.1) and iPhone 14 Pro (iOS 26.7.3),
+  then background/resume, verify saved progress, and test optional ads.
+  No iOS SDK/device build has been performed in this workspace.
 
 FEATURES RETAINED FROM 1.5
 - 35 virtual credentials; existing certification IDs and save keys retained.
@@ -49,7 +62,7 @@ FEATURES RETAINED FROM 1.5
   as before; it can differ from the supplied chart. Not a real dive planner.
 - Cleaner SMB control, separate LINE control, animation and confirmation.
 - Analyzer returns to the next mixed tank or buddy check; air remains optional.
-- Shop $75,000 and charter $150,000 in simulated money. Existing ownership kept.
+- Shop $150,000 and charter $75,000 in simulated money. Existing ownership kept.
 - Successful skills, DPV battery and route details in game records.
 - 50 existing wrecks; no paid 100-wreck pack or vacation destinations yet.
 - Reward ads are still TEST ads; no real transactions.
@@ -89,5 +102,5 @@ NEW BUSINESS FEATURES
 - Charter $75,000, shop $150,000. Existing ownership remains.
 - Charter trips with variable passenger tips; shop gear service, retail and classes.
 - Expenses, gross and net profit tracked in separate business panels.
-- Charter personal rental 25% discount; shop gas/service 50%, gear 20%.
+- Charter personal rental 25% discount; shop gas/service 50%, gear 40%, tuition 50%.
 - Active simulated jobs; no passive income or real cash.

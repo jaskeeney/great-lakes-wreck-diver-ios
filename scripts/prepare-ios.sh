@@ -7,3 +7,5 @@ if [[ ! -d ios/App ]]; then
 fi
 npx cap sync ios
 python3 scripts/configure-ios.py
+
+python3 scripts/check-ios.py

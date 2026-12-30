@@ -18,11 +18,22 @@ p['SKAdNetworkItems']=[{'SKAdNetworkIdentifier':'cstr6suwn9.skadnetwork'}]
 p['UISupportedInterfaceOrientations']=['UIInterfaceOrientationPortrait']
 p['UISupportedInterfaceOrientations~ipad']=['UIInterfaceOrientationPortrait']
 p['UIRequiresFullScreen']=True
+# Keep scene adoption even if a later Capacitor sync restores older defaults.
+p.pop('UIMainStoryboardFile',None)
+p['UIApplicationSceneManifest']={
+    'UIApplicationSupportsMultipleScenes':False,
+    'UISceneConfigurations':{'UIWindowSceneSessionRoleApplication':[{
+        'UISceneConfigurationName':'Default Configuration',
+        'UISceneDelegateClassName':'$(PRODUCT_MODULE_NAME).SceneDelegate',
+        'UISceneStoryboardFile':'Main'}]}
+}
 with plist.open('wb') as f: plistlib.dump(p,f)
 project=root/'ios/App/App.xcodeproj/project.pbxproj'
 s=project.read_text()
 s=re.sub(r'TARGETED_DEVICE_FAMILY\s*=\s*[^;]+;', 'TARGETED_DEVICE_FAMILY = 1;',s)
-s=re.sub(r'MARKETING_VERSION\s*=\s*[^;]+;', 'MARKETING_VERSION = 1.7;',s)
+version=json.loads((root/'package.json').read_text())['version']
+if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version): raise ValueError('Invalid marketing version')
+s=re.sub(r'MARKETING_VERSION\s*=\s*[^;]+;', f'MARKETING_VERSION = {version};',s)
 build=os.environ.get('BUILD_NUMBER','1')
 if not re.fullmatch(r'[1-9][0-9]*',build): raise ValueError('Invalid build number')
 s=re.sub(r'CURRENT_PROJECT_VERSION\s*=\s*[^;]+;', f'CURRENT_PROJECT_VERSION = {build};',s)
