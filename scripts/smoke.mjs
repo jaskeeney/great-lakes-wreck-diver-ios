@@ -13,7 +13,7 @@ vm.createContext(sandbox);
 for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[1],sandbox);
 const run=s=>vm.runInContext(s,sandbox);
 assert.equal(run('sites.length'),50);
-assert.equal(run('courses.length'),23);
+assert.equal(run('courses.length'),35);
 assert.equal(run('siteEligible(0)'),false);
 assert.equal(run('career.balance'),1000);
 assert.equal(run('courseCost(0)'),999);
@@ -37,10 +37,10 @@ run('plan(false);while(training===null&&forecast().waves>=5)exp.day++;equipped()
 assert.equal(run('mode'),'paused');
 run('menu(); viewModel();');
 assert(elements.get('panel').innerHTML.includes('OFFLINE WRECK ARCHIVE'));
-console.log('Mock DOM smoke checks passed: 50 wrecks, 23 courses, North Star entry, one-deco setup, course charge/retry, dock reward, charter charges, failed and successful payouts, no double payout, pause, offline archive.');
+console.log('Mock DOM smoke checks passed: 50 wrecks, 35 courses, North Star entry, one-deco setup, course charge/retry, dock reward, charter charges, failed and successful payouts, no double payout, pause, offline archive.');
 // Academy regression tests: depth boundary, stable IDs, tuition, training progression and failures.
 run('menu();earned=[];academyProgress={logged:0,deepLogged:0,done:{},theory:{}};career.paid=[];career.balance=500');
-assert.deepEqual(Array.from(run('COURSE_RULES.map(r=>r.dives)')),[4,2,0,4,4,4,4,4,2,5,0,0,2,2,2,10,4,4,3,4,4,8,6]);
+assert.deepEqual(Array.from(run('COURSE_RULES.map(r=>r.dives)')),[4,2,0,4,4,4,4,4,2,5,0,0,2,2,2,10,4,4,3,4,4,8,6,2,2,3,2,2,3,2,0,0,0,0,0]);
 assert(run('sites.every((s,i)=>s.depth<60||s.depth>100||requirements[i]===adventureCourse)'));
 run('earned=[0,8]');assert(run('sites.every((s,i)=>s.depth<60||s.depth>100||!siteEligible(i))'));
 run('earned.push(adventureCourse)');assert(run('sites.every((s,i)=>s.depth<60||s.depth>100||siteEligible(i))'));
@@ -65,7 +65,7 @@ assert.equal(JSON.parse(storage.get('greatLakesAcademyV2')).logged,4);
 run('menu();careerTx(0,"test funding");career.balance=199;startQuiz(2)');elements.get('payCourse').onclick();
 run('quizRight=quizzes[2].length;quizSummary()');elements.get('quizResultNext').onclick();
 assert(elements.get('panel').innerHTML.includes('no required open-water dives'));
-elements.get('labAir').onclick();assert.equal(run('earned.includes(2)'),false);elements.get('labCorrect').onclick();
+elements.get('labAir').onclick();assert.equal(run('earned.includes(2)'),false);elements.get('labCorrect').onclick();elements.get('labCorrect').onclick();elements.get('labCorrect').onclick();
 assert.equal(run('earned.includes(2)'),true);assert.equal(run('academyProgress.logged'),4);
 assert.equal(run('career.balance'),200);
 // Controlled training fault: resolve backup-mask game action; abort earns no dive credit.
@@ -97,3 +97,21 @@ run('openMap()');assert(elements.get('panel').innerHTML.includes('Lake Superior'
 run('openService()');assert(elements.get('panel').innerHTML.includes('Equipment service'));
 run('menu();earned=[0,8,9];academyProgress.logged=0;career.paid.push(10);academyProgress.theory[10]=true;resumeCourse(10)');elements.get('careRight').onclick();assert.equal(run('earned.includes(10)'),true);
 console.log('v1.3 tests passed: optional air check, underfill replacement, SMB deployment and log, professional gates and payout, map, service panel, emergency care lab.');
+// v1.4 training gates, gas catalog, analyzer navigation, route collisions and DPV
+run('menu();earned=[0,1,2,3,4,5,6,7,8,9];career.balance=10000');
+assert.deepEqual(Array.from(run('gasRanges.map(x=>gasBy(x[0]).o+"/"+gasBy(x[0]).h)')),['21/0','32/0','24/25','21/35','18/45','16/50','15/55','12/65']);
+assert.equal(run('gasBy("tm17").hypoxic'),true);assert.equal(run('gasBy("tm12").hypoxic'),true);
+assert.equal(run('courseEligible(18)'),false);run('earned.push(24)');assert.equal(run('courseEligible(18)'),true);assert.equal(run('courseDone(18)'),2);
+run('earned.push(21,23);academyProgress.caveLogged=24');assert.equal(run('courseEligible(25)'),false);run('academyProgress.caveLogged=25');assert.equal(run('courseEligible(25)'),true);
+run('earned=[0];selected=sites.findIndex(s=>s.depth<50);plan(false);while(forecast().waves>=5)exp.day++;');enter();assert.equal(run('dpvCanUse()'),false);
+run('finish(false);menu();earned=[0,23];plan(false);dpvRental=true;');enter();assert.equal(run('dpvCanUse()'),true);
+run('keys={ArrowRight:true,ShiftLeft:true};last=0;tickUpgrade(50)');assert(run('extraDive.dpvBattery<100'));assert(run('extraDive.dpvUsed>0'));
+run('extraDive.dpvBattery=0');assert.equal(run('dpvCanUse()'),false);run('finish(false)');
+run('menu();earned=[0,18,24];plan(false);penetrationMode="limited";');enter();assert.equal(run('overheadRun()'),true);
+run('p.x=620;p.y=685;restrictInterior(600,685)');assert.equal(run('p.x'),600);
+run('extraDive.line=true;p.x=620;p.y=685;restrictInterior(600,685)');assert.equal(run('p.x'),620);
+run('p.x=700;p.y=580;restrictInterior(700,600)');assert.equal(run('p.y'),600);
+run('finish(false);menu();earned=[0,8,9,10,11];career.paid.push(12);academyProgress.theory[12]=true;resumeCourse(12)');enter();
+run('p.x=targets[0].x;p.y=targets[0].y;buddy.x=p.x;buddy.y=p.y;doAction()');assert.equal(run('mode'),'skill');
+run('(()=>{let i=(training+courseDone(training))%3;return (3-i)%3})()');let proper=run('(3-(training+courseDone(training))%3)%3');elements.get('skillChoice'+((proper+1)%3)).onclick();assert.equal(run('photos[0]'),false);elements.get('skillChoice'+proper).onclick();assert.equal(run('photos[0]'),true);assert(run('extraDive.skillDone.includes("Distressed buddy recognition")'));run('finish(false)');
+console.log('v1.4 tests passed: 35 stable credentials, wreck exterior credit, cave log gate, gas mix catalog, DPV lock and battery depletion, interior wall/line gates and rescue skill retry.');

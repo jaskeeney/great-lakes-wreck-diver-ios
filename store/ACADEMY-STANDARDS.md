@@ -39,3 +39,14 @@ https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/SDI/complete_s
 https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/SDI/complete_sections/Part%203-SDI%20Specialty%20Standards.pdf
 TDI Part 2:
 https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/TDI/complete_sections/Part%202-TDI%20Diver%20Standards.pdf
+
+## Version 1.4 (simulator progression additions)
+Game benchmark counts: recreational DPV 2, technical DPV 2, cave DPV 3,
+wreck non-penetration 2, limited penetration 3 total (credits exterior dives),
+advanced wreck 6. Cave DPV requires Full Cave and 25 successful non-training
+fictional cave exploration logs; technical DPV requires 25 logged dives.
+Added specialty credentials use selected practical scenario counts as game
+design values; professional, blending, medical, inspection, and overhead
+content is deliberately simplified. None of these credentials, simulated
+depth bands, or decision challenges replace actual SDI/TDI standards,
+instruction, or validated dive planning. Official standards may change.

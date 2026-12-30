@@ -1,4 +1,4 @@
-GREAT LAKES WRECK DIVER — VERSION 1.3
+GREAT LAKES WRECK DIVER — VERSION 1.4
 Update for Jason's EXISTING GitHub / Codemagic / App Store Connect app.
 This is unsigned source, not an IPA. Your current TestFlight build is unchanged.
 
@@ -13,40 +13,52 @@ WINDOWS: PUBLISH THIS UPDATE
    repository, copy the extracted contents into the clone, commit and push.
 3. Confirm www/index.html, package.json, codemagic.yaml and ios/App/App.xcodeproj
    are at their existing paths. Commit directly to main with message "Version
-   1.3 - Professional career and expedition systems".
+   1.4 - Practical skills, DPV and wreck routes".
 4. In Codemagic > Applications > great-lakes-wreck-diver-ios, click Start new
    build. Branch main; workflow Great Lakes Wreck Diver iOS - TestFlight.
    Existing signing certificate, profile and App Store Connect integration
-   remain valid. No new App ID or API key required. Build version is 1.3 and uses
+   remain valid. No new App ID or API key required. Build version is 1.4 and uses
    Codemagic's BUILD_NUMBER. Wait for Publishing to report successful upload.
 5. App Store Connect > Great Lakes Wreck Diver > TestFlight > iOS.
-   Wait for Version 1.3 to process. Review any compliance messages honestly,
+   Wait for Version 1.4 to process. Review any compliance messages honestly,
    including SDK changes. Add the new build to your existing Beta Testers group.
    Install/update from TestFlight on your iPhone. Test before external release.
-6. For friends, add Version 1.3 to the external group, complete any review
+6. For friends, add Version 1.4 to the external group, complete any review
    prompts and notify testers. Apple may require another beta review. Your old
    build and existing public invitation link can remain in place.
 7. For eventual public App Store release, complete privacy, rights, age rating,
    app metadata and review. The included reward ads are TEST ads, not monetized
    production ads. Do not publicly release sample IDs: see store/ADMOB-SETUP.md.
 
-NEW IN 1.3
-- 23 game credentials, professional jobs and simulated businesses.
-- USD-style fictional wallet; new players start with $1,000. Existing wallets unchanged.
-- Open Water $999, Dry Suit $500, Nitrox $199, Rescue $475, O2 $75, Divemaster $850;
-  other tuition estimates. Prices are game design values, not shop quotes.
-- Air pressure automatically checked with buddy; manual pressure inspection optional.
-  Mixed gases still need required composition and pressure verification.
-- SMB marker game challenge during training ascent, optional in wreck dives.
-- Simplified line-marker drill for overhead course progression, not real penetration.
-- Weather, visibility, current, residual load, simulated oxygen exposure, game ascent
-  indicator, mission selection, service and achievements. Schematic lake map.
-- Existing 50 wrecks and local data retained. Root index.html updates web version
-  if GitHub Pages is configured to serve main/root. iOS uses www/index.html.
-- No real in-app expansion purchase yet, no online multiplayer, no monetized ads.
-  See store/PAID-EXPANSION-PLAN.md for the proposed 100-wreck expansion.
+NEW IN 1.4
+- 35 virtual credentials; existing certification IDs and save keys retained.
+- Rescue remains required before Divemaster, with expanded two-part scenario training.
+- DPV certification, rental/ownership, battery and simulated reduced gas use.
+  Cave and technical DPV have separate requirements. Cave DPV requires 25
+  successful fictional cave exploration dives, not wreck dives or training.
+- Wreck exterior course (2 dives), limited penetration (3 total, credits
+  exterior course), advanced wreck (6 dives). Interior route selection is
+  separate from exterior survey and has line, light, silt and exit constraints.
+- Fictional cave exploration route available with Full Cave at shallow sites.
+  This is a generic game route, not an actual cave or real wreck interior.
+- Added buoyancy, Intro to Tech, sidemount, fill/blender/inspection and recognition
+  credentials. Selected course skill scenarios and nitrox surface lab expanded.
+- Gas selection now uses the supplied depth-band chart as a game reference,
+  including 24/25, 16/50, 15/55 and 12/65; stage/deco 50% and 100%.
+  Hypoxic mixes have a fictional travel-gas checkpoint. Gas MOD is calculated
+  as before; it can differ from the supplied chart. Not a real dive planner.
+- Cleaner SMB control, separate LINE control, animation and confirmation.
+- Analyzer returns to the next mixed tank or buddy check; air remains optional.
+- Shop $75,000 and charter $150,000 in simulated money. Existing ownership kept.
+- Successful skills, DPV battery and route details in game records.
+- 50 existing wrecks; no paid 100-wreck pack or vacation destinations yet.
+- Reward ads are still TEST ads; no real transactions.
+- Existing 1.3 data is designed to migrate; test on a spare TestFlight profile
+  before distributing the update widely. Game curriculum is not an exact
+  official SDI/TDI course, nor a real training or emergency procedure.
 
 TESTING
-Local JavaScript syntax and mock DOM regression tests passed. No iPhone/Mac
+Local JavaScript syntax and mock DOM regression tests passed. Mobile browser
+visual verification was unavailable in this environment. No iPhone/Mac
 compilation, production ads or StoreKit tests were performed here. Verify on
 TestFlight. No build has been uploaded by ChatGPT.
