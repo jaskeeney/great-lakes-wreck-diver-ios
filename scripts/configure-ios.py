@@ -22,7 +22,7 @@ with plist.open('wb') as f: plistlib.dump(p,f)
 project=root/'ios/App/App.xcodeproj/project.pbxproj'
 s=project.read_text()
 s=re.sub(r'TARGETED_DEVICE_FAMILY\s*=\s*[^;]+;', 'TARGETED_DEVICE_FAMILY = 1;',s)
-s=re.sub(r'MARKETING_VERSION\s*=\s*[^;]+;', 'MARKETING_VERSION = 1.4;',s)
+s=re.sub(r'MARKETING_VERSION\s*=\s*[^;]+;', 'MARKETING_VERSION = 1.7;',s)
 build=os.environ.get('BUILD_NUMBER','1')
 if not re.fullmatch(r'[1-9][0-9]*',build): raise ValueError('Invalid build number')
 s=re.sub(r'CURRENT_PROJECT_VERSION\s*=\s*[^;]+;', f'CURRENT_PROJECT_VERSION = {build};',s)

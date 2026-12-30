@@ -1,4 +1,4 @@
-GREAT LAKES WRECK DIVER — VERSION 1.4
+GREAT LAKES WRECK DIVER — VERSION 1.7
 Update for Jason's EXISTING GitHub / Codemagic / App Store Connect app.
 This is unsigned source, not an IPA. Your current TestFlight build is unchanged.
 
@@ -13,24 +13,24 @@ WINDOWS: PUBLISH THIS UPDATE
    repository, copy the extracted contents into the clone, commit and push.
 3. Confirm www/index.html, package.json, codemagic.yaml and ios/App/App.xcodeproj
    are at their existing paths. Commit directly to main with message "Version
-   1.4 - Practical skills, DPV and wreck routes".
+   1.7 - Professional careers and discounts".
 4. In Codemagic > Applications > great-lakes-wreck-diver-ios, click Start new
    build. Branch main; workflow Great Lakes Wreck Diver iOS - TestFlight.
    Existing signing certificate, profile and App Store Connect integration
-   remain valid. No new App ID or API key required. Build version is 1.4 and uses
+   remain valid. No new App ID or API key required. Build version is 1.7 and uses
    Codemagic's BUILD_NUMBER. Wait for Publishing to report successful upload.
 5. App Store Connect > Great Lakes Wreck Diver > TestFlight > iOS.
-   Wait for Version 1.4 to process. Review any compliance messages honestly,
+   Wait for Version 1.7 to process. Review any compliance messages honestly,
    including SDK changes. Add the new build to your existing Beta Testers group.
    Install/update from TestFlight on your iPhone. Test before external release.
-6. For friends, add Version 1.4 to the external group, complete any review
+6. For friends, add Version 1.7 to the external group, complete any review
    prompts and notify testers. Apple may require another beta review. Your old
    build and existing public invitation link can remain in place.
 7. For eventual public App Store release, complete privacy, rights, age rating,
    app metadata and review. The included reward ads are TEST ads, not monetized
    production ads. Do not publicly release sample IDs: see store/ADMOB-SETUP.md.
 
-NEW IN 1.4
+FEATURES RETAINED FROM 1.5
 - 35 virtual credentials; existing certification IDs and save keys retained.
 - Rescue remains required before Divemaster, with expanded two-part scenario training.
 - DPV certification, rental/ownership, battery and simulated reduced gas use.
@@ -57,8 +57,37 @@ NEW IN 1.4
   before distributing the update widely. Game curriculum is not an exact
   official SDI/TDI course, nor a real training or emergency procedure.
 
+NEW EQUIPMENT RULES
+- Recreational dives still allow rental BC/BCD, cylinders and other gear.
+  Owned BC or BPW is shown in the briefing. The existing ordinary cylinder
+  and regulator sets are recreational gear, not technical doubles/regs.
+- Technical game dives and technical practical courses require owned BPW,
+  doubles, technical regulator set, computer, mask/backup mask/fins,
+  SMB/reel and lights; owned drysuit for depths over 60 ft.
+- Advanced/cave route missions and selected hypoxic-mix travel plans use
+  the technical checklist. Intro to Tech orientation retains rental access.
+- Independent stage/deco cylinders are reusable owned equipment. One for a
+  one-deco gas plan, two for two deco gases, one more for a separate travel
+  gas if required. The game does not make extra bottles mandatory for a
+  previously eligible one-deco Helitrox plan.
+- Checklists prevent entry before any mission expense is deducted. Technical
+  rentals are zero; charter and gas fills still cost game money.
+- Recreational BC $500; BPW $650; doubles $1,100; technical regs $1,200;
+  computer $650; mask/fins bundle $250; stage/deco cylinder $300 each.
+  These are game economy prices, not real-world quotes or equipment standards.
+- New Great Lakes and diver app icon.
+- Existing saves and owned equipment retained; new requirements apply to
+  future dives. Private developer build can unlock the expanded gear locker.
+
 TESTING
 Local JavaScript syntax and mock DOM regression tests passed. Mobile browser
 visual verification was unavailable in this environment. No iPhone/Mac
 compilation, production ads or StoreKit tests were performed here. Verify on
 TestFlight. No build has been uploaded by ChatGPT.
+
+NEW BUSINESS FEATURES
+- Charter $75,000, shop $150,000. Existing ownership remains.
+- Charter trips with variable passenger tips; shop gear service, retail and classes.
+- Expenses, gross and net profit tracked in separate business panels.
+- Charter personal rental 25% discount; shop gas/service 50%, gear 20%.
+- Active simulated jobs; no passive income or real cash.
