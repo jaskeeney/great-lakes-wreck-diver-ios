@@ -22,6 +22,17 @@ Record device model, iOS version, build number, pass/fail, and notes.
 - [ ] App launches and is playable offline after a cold restart.
 - [ ] Test final release build, not just the original web version.
 
+## Career and ad checks
+- [ ] New wallet starts at 500 credits; Open Water tuition charged exactly once.
+- [ ] Theory/practical retries are free; graduation reward credited once.
+- [ ] Insufficient tuition/charter funds blocks the transaction and shows the wallet; dock shifts work offline.
+- [ ] Wreck plan shows boat fee, gas fills and rental costs; charge only upon entry; a completed survey pays once; failures earn no survey payout.
+- [ ] Gear ownership applies the advertised rental discount and survives relaunch.
+- [ ] Declined, skipped, failed or offline ad does not award credits; completed Google test ad awards 250 once.
+- [ ] Review advertising privacy options and consent behavior; no ads underwater.
+- [ ] Clear progress resets wallet, gear and tuition as well as old game data; no prior credits are lost on normal upgrade.
+- [ ] Review final app privacy labels, consent and ad IDs before public release.
+
 ## Real App Store screenshots to capture
 Use an actual TestFlight build with no debug overlays. iPhone screenshots must be an Apple-accepted resolution; consult the live screenshot spec linked in STORE-LAUNCH.md. Capture on the required size model/simulator (Apple currently requires a Dynamic Island medium display image); iPhone-only is the proposed configuration. Use unedited actual UI and no personal information. Do not claim assets are ready until real captures are made.
 
@@ -34,3 +45,11 @@ Suggested upload sequence:
 6. Dive log with a completed fictional game dive — Review your progress.
 
 Windows preview: double-click www/index.html in a desktop browser. This is useful for reviewing source UI, not a substitute for TestFlight or official screenshots.
+
+## 1.2 Academy and upgrade regression
+- Upgrade in place from the current 1.0 or 1.1 TestFlight install, verify old credentials, logs, wallet (if applicable), names and settings.
+- Check 60–100 ft wrecks require Advanced Adventure; exactly 60 ft does not require Dry Suit; >60 ft does.
+- On a fresh profile, pay Open Water tuition once, pass theory, complete four separate training dives. Confirm no award before the fourth; failed/cancelled dive leaves progress unchanged; retries free. Restore app after each dive and verify count.
+- Test training incident responses, failed training attempt and safe team return; check incident log and no duplicate reward.
+- Verify Computer Nitrox surface lab, dry suit 2 dives, Advanced Adventure 5 dives. Review logged-dive gates, technical progression and course costs.
+- Test rewarded test ad opt-in; completed test ad awards 250 credits, skipped/failed ad does not. Dock work and wreck payouts available without ads.

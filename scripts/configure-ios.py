@@ -12,6 +12,9 @@ shutil.copy(root/'assets/AppIcon.png',icons/'AppIcon.png')
 plist=app/'Info.plist'
 with plist.open('rb') as f: p=plistlib.load(f)
 p['CFBundleDisplayName']='Great Lakes Wreck Diver'
+p['GADApplicationIdentifier']='ca-app-pub-3940256099942544~1458002511'
+p['GADDelayAppMeasurementInit']=True
+p['SKAdNetworkItems']=[{'SKAdNetworkIdentifier':'cstr6suwn9.skadnetwork'}]
 p['UISupportedInterfaceOrientations']=['UIInterfaceOrientationPortrait']
 p['UISupportedInterfaceOrientations~ipad']=['UIInterfaceOrientationPortrait']
 p['UIRequiresFullScreen']=True
@@ -19,7 +22,7 @@ with plist.open('wb') as f: plistlib.dump(p,f)
 project=root/'ios/App/App.xcodeproj/project.pbxproj'
 s=project.read_text()
 s=re.sub(r'TARGETED_DEVICE_FAMILY\s*=\s*[^;]+;', 'TARGETED_DEVICE_FAMILY = 1;',s)
-s=re.sub(r'MARKETING_VERSION\s*=\s*[^;]+;', 'MARKETING_VERSION = 1.0;',s)
+s=re.sub(r'MARKETING_VERSION\s*=\s*[^;]+;', 'MARKETING_VERSION = 1.2;',s)
 build=os.environ.get('BUILD_NUMBER','1')
 if not re.fullmatch(r'[1-9][0-9]*',build): raise ValueError('Invalid build number')
 s=re.sub(r'CURRENT_PROJECT_VERSION\s*=\s*[^;]+;', f'CURRENT_PROJECT_VERSION = {build};',s)
