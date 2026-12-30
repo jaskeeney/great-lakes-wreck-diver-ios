@@ -3,7 +3,7 @@
 ## 1. Apple enrollment and app record
 - Enroll through https://developer.apple.com/programs/enroll/ ($99/year in the US).
 - Organization enrollment is recommended if Apple confirms Keeney Diving LLC's legal entity status and D-U-N-S information. Individual enrollment shows the individual's legal name as seller. Do not create duplicate organizations.
-- At https://developer.apple.com/account/resources/identifiers/list register an explicit App ID with Bundle ID **com.keeneydiving.deepblue** (proposed; check availability). No extra capabilities are needed.
+- At https://developer.apple.com/account/resources/identifiers/list register an explicit App ID with Bundle ID **com.keeneydiving.deepblue** (proposed; check availability). No extra Apple capabilities are currently planned.
 - In https://appstoreconnect.apple.com/ choose Apps > + > New App. Platform iOS; primary language English (U.S.); name Great Lakes Wreck Diver; choose that Bundle ID; SKU DEEPBLUE-IOS-001. Confirm name availability. If you change the bundle ID before first upload, update both capacitor.config.json and codemagic.yaml.
 - Decide price and territories. Suggested first release: free, United States initially, manual release. Do not choose paid or worldwide distribution without approving agreements and requirements.
 
@@ -20,6 +20,7 @@ Install GitHub Desktop on Windows or use GitHub's web upload. Upload all project
 7. Codemagic personal accounts currently have 250 free macOS M2 minutes/month (as of Dec 29, 2026). Additional minutes are charged when billing is enabled. Verify charges before enabling paid builds.
 
 ## 4. TestFlight
+- Version 1.2 includes an optional rewarded ad test integration. Follow store/ADMOB-SETUP.md before public release. Do not publish the sample IDs or claim ad revenue.
 - After the successful upload, wait for Apple processing; answer export compliance questions based on the actual build. This app does not implement custom encryption, but account holder must answer Apple's exact questions.
 - Use the TestFlight tab, create an internal testing group, add your Apple Account as an eligible tester, select the build and install TestFlight on your iPhone. External testing may need beta review.
 - Run every case in store/TESTFLIGHT-QA.md. Don't release if Enter Water or controls fail, if saves disappear, or if the offline archive fails. Capture actual on-device screenshots listed there. If screenshot dimensions are not accepted, use an accepted device/simulator in a cloud macOS session; do not stretch a screenshot or substitute artwork.

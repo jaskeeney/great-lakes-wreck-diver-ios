@@ -1,44 +1,52 @@
-GREAT LAKES WRECK DIVER — iPHONE RELEASE CANDIDATE
-Prepared for Jason Keeney • proposed publisher Keeney Diving LLC
-Version 1.0 • source recovered from original web game Build 9
-This is a source package, not an installable or signed iPhone app.
+GREAT LAKES WRECK DIVER — VERSION 1.2
+Update for Jason's EXISTING GitHub / Codemagic / App Store Connect app.
+This is unsigned source, not an IPA. Your current TestFlight build is unchanged.
 
-WHAT TO DO FIRST (WINDOWS)
-1. Enroll at https://developer.apple.com/programs/enroll/
-   Organization: Keeney Diving LLC, if Apple verifies your company. The fee is
-   US $99/year. You'll need an Apple Account with two-factor authentication,
-   legal entity verification, D-U-N-S number and any required authority.
-   Do not send passwords, 2FA codes or private signing keys in chat.
-2. Create a private GitHub repository at https://github.com/new, name it
-   great-lakes-wreck-diver-ios. Extract this ZIP. Upload the CONTENTS of the
-   Great-Lakes-Wreck-Diver-iOS folder so codemagic.yaml and package.json are at repo root.
-   Use GitHub Desktop on Windows if uploading a directory is inconvenient:
-   https://desktop.github.com/ (new local repository, copy files, commit,
-   publish repository as PRIVATE). No existing live site is modified.
-3. Follow STORE-LAUNCH.md in this folder. It explains Apple app record,
-   signing, Codemagic, TestFlight, store metadata, support page and release.
+WINDOWS: PUBLISH THIS UPDATE
+1. Download and extract the ZIP. Open https://github.com/jaskeeney/great-lakes-wreck-diver-ios
+   Sign in to your own GitHub account. Stay on branch main.
+2. Click Add file > Upload files. Drag the CONTENTS of the extracted folder
+   (not the ZIP or the enclosing folder) into the uploader. Include www, scripts,
+   ios, assets and the root package/config files. Replace the matching existing
+   files. Do not delete the existing repo or create a new app.
+   If folder upload is difficult, use GitHub Desktop to clone the existing
+   repository, copy the extracted contents into the clone, commit and push.
+3. Confirm www/index.html, package.json, codemagic.yaml and ios/App/App.xcodeproj
+   are at their existing paths. Commit directly to main with message "Version
+   1.2 - Academy progression and career credits".
+4. In Codemagic > Applications > great-lakes-wreck-diver-ios, click Start new
+   build. Branch main; workflow Great Lakes Wreck Diver iOS - TestFlight.
+   Existing signing certificate, profile and App Store Connect integration
+   remain valid. No new App ID or API key required. Build version is 1.2 and uses
+   Codemagic's BUILD_NUMBER. Wait for Publishing to report successful upload.
+5. App Store Connect > Great Lakes Wreck Diver > TestFlight > iOS.
+   Wait for Version 1.2 to process. Review any compliance messages honestly,
+   including SDK changes. Add the new build to your existing Beta Testers group.
+   Install/update from TestFlight on your iPhone. Test before external release.
+6. For friends, add Version 1.2 to the external group, complete any review
+   prompts and notify testers. Apple may require another beta review. Your old
+   build and existing public invitation link can remain in place.
+7. For eventual public App Store release, complete privacy, rights, age rating,
+   app metadata and review. The included reward ads are TEST ads, not monetized
+   production ads. Do not publicly release sample IDs: see store/ADMOB-SETUP.md.
 
-WHAT IS INCLUDED
-www/index.html          Complete Build 9 game, offline edition
-package.json + lockfile Pinned Capacitor 8 dependencies
-ios/                    Generated native Xcode project (unsigned)
-capacitor.config.json   Proposed bundle ID com.keeneydiving.deepblue
-codemagic.yaml           Cloud Mac workflow for launching to App Store Connect
-scripts/                Build setup and mock DOM smoke checks
-assets/                 Original 1024px RGB icon and launch artwork
-store/                  Copy-ready App Store listing, QA and screenshot plan
-public-support/         Draft standalone support/privacy HTML to publish after
-                        replacing the contact placeholder and verifying policy
-                        statements.
+NEW IN 1.2
+- 60 through 100 ft: Advanced Adventure required. Over 60 ft: dry suit credential
+  also required. Other deeper game gates retained; 100–130 ft uses Deep Diver.
+- 10 simulated credentials with stand-alone training dive counts, prerequisites,
+  logged-dive gates and saved progress. Theory, simulated skills, buddy checks,
+  tank analysis, successful completion and return required. Nitrox requires
+  theory and a surface lab, not a training dive.
+- Training equipment incidents can happen even with normal survey mode.
+  Failed or cancelled dives are recorded but do not advance training.
+- Credits: 500 starting fund, tuition charged once, no-charge retries,
+  optional test reward ads, dock work, wreck payouts, rentals and equipment.
+- Existing earned credentials and wallet preserved on update; for old logs,
+  successful dives already stored on device are used to seed experience.
+- All content is fictional game simulation, not real certifications or dive advice.
+  Course timings and skills are simplified, not complete SDI/TDI curricula.
 
-What still requires your account/device:
-Apple membership, bundle ID availability, GitHub and Codemagic account,
-signing and API credentials, public privacy/support URLs, rights review,
-actual signed cloud build, real-device testing and screenshots, age-rating
-questionnaire, pricing, Apple review and release.
-
-IMPORTANT: this is a first native release candidate, not a certified dive
-planner. All dives, training, gas and emergency mechanics are fictional.
-Game credentials are unbranded; original external 3D models are not included
-until distribution rights are confirmed. Historical references are retained.
-No existing browser progress automatically transfers to the iPhone app.
+TESTING
+Local script syntax and mock DOM tests passed. No iPhone/Mac compilation or
+native ads were tested here; verify on TestFlight. No build has been uploaded
+by ChatGPT. Existing app bundle identifier: com.keeneydiving.deepblue.
