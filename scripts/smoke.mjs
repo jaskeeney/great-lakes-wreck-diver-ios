@@ -201,3 +201,41 @@ run('sites.forEach((s,i)=>completed[i]=true);surveyBonus18()');assert.equal(run(
 assert.equal(JSON.parse(storage.get('greatLakesCareerV1')).v18.bonuses.all,true);
 run('career.v18.weekly={week:Math.floor(career.v18.day/7),dives:0,jobs:1,paid:false};advanceCareer18("job")');assert.equal(run('career.balance'),40300);
 console.log('v1.8 tests passed: 50 histories, 840 certification question entries, 84 job question entries, archive/filter, coverage/expiry, persisted compact computer, failed-DPV workload, safe partial return and reward, wreck training and next-dive progression, gear color, one-time retroactive lake and all-wreck bonuses, weekly reward.');
+
+// v1.8.1 camera framing, contextual action availability, and route traversability.
+run('menu();earned=courses.map((_,i)=>i);career.gear=GEAR.map(g=>g.id);career.balance=100000;career.v18.minimized=true;selected=0;plan(false);penetrationMode="advanced";');enter();
+assert.equal(run('mode'),'playing');
+assert.equal(elements.get('photo').hidden,true);assert.equal(elements.get('lineControl').hidden,true);
+assert.equal(elements.get('smb').hidden,true);
+run('extraDive.dpvEquipped=false;controls181()');assert.equal(elements.get('boost').hidden,true);
+run('p.x=570;p.y=685;buddy.x=515;buddy.y=690;controls181()');assert.equal(elements.get('lineControl').hidden,false);assert.equal(elements.get('photo').hidden,true);
+assert.equal(run('routeMoveAllowed181(600,685,620,685,false)'),false);
+assert.equal(run('routeMoveAllowed181(600,685,620,685,true)'),true);
+assert.equal(run('routeMoveAllowed181(870,610,900,610,true)'),false);
+assert.equal(run('routeMoveAllowed181(870,700,900,700,true)'),true);
+assert.equal(run('routeMoveAllowed181(1170,780,1210,780,true)'),false);
+assert.equal(run('routeMoveAllowed181(1170,708,1210,708,true)'),true);
+run('extraDive.line=true;controls181()');assert.equal(elements.get('lineControl').hidden,true);assert.equal(elements.get('photo').hidden,false);
+// Passage boundary and door centers agree with the actual line geometry.
+assert(run('bulkheads181().every(w=>routeLine181().some(([x,y])=>x===w.x&&y>=w.lo&&y<=w.hi))'));
+run('photos=[true,false,false];p.x=1010;p.y=690;p.face=1;buddy.x=800;buddy.y=605;buddy.vx=buddy.vy=0;for(let i=0;i<120;i++)moveBuddy(.05);controls181()');
+assert(run('buddy.x>885&&buddyRange()<145'));
+assert.equal(elements.get('photo').hidden,true);
+run('p.x=1390;p.y=737;buddy.x=1080;buddy.y=765;buddy.vx=buddy.vy=0;photos=[true,true,false];for(let i=0;i<160;i++)moveBuddy(.05);controls181()');
+assert(run('buddy.x>1190&&buddyRange()<145'));assert.equal(elements.get('photo').hidden,false);
+run('photos=[true,true,true];teamSignal=true;controls181();underwater()');assert.equal(elements.get('photo').hidden,true);assert.equal(elements.get('lineControl').hidden,true);assert.equal(elements.get('smb').hidden,true);assert(elements.get('guidance').textContent.includes('FOLLOW LINE TO EXIT'));
+run('p.x=570;p.y=690;p.face=-1;for(let i=0;i<220;i++)moveBuddy(.05)');
+assert(run('buddy.x<610&&buddyRange()<145'));
+run('p.x=200;p.y=water+14;buddy.x=200;buddy.y=water+20;controls181()');assert.equal(elements.get('smb').hidden,false);
+run('extraDive.smb=true;controls181()');assert.equal(elements.get('smb').hidden,true);
+run('resetCamera181()');assert(Math.abs(run('p.y-camera.y-swimBand181(H,cameraBounds181.top,cameraBounds181.bottom)'))<.01);
+run('p.y=735;resetCamera181();underwater()');assert(run('p.y-camera.y>250&&p.y-camera.y<620'));
+assert.equal(run('swimBand181(852,244,685)'),451.27);
+run('p.y=water+14;resetCamera181();underwater()');assert(run('camera.y< -300'));
+run('finish(false);menu();');assert.equal(JSON.parse(storage.get('greatLakesCareerV1')).v18.minimized,true);
+console.log('v1.8.1 tests passed: fixed camera at surface/bottom, true compartment openings, line challenge/action visibility, two-way buddy traversal, optional SMB and DPV control hiding, retained compact setting.');
+run('menu();career.balance=100000;earned=courses.map((_,i)=>i);career.gear=GEAR.map(g=>g.id);selected=sites.findIndex(s=>s.depth>225);plan(false);penetrationMode="advanced";plannedBottom="tm15";plannedStage="ean50";plannedFinal="oxygen";renderPlan()');enter();
+assert.equal(run('mode'),'playing');assert(run('travelRequired()'));
+run('activeGas="travel21";p.y=gameGateY();p.x=200;updateHUD()');assert(elements.get('guidance').textContent.includes('SWITCH TO'));
+run('finish(false);menu()');
+console.log('v1.8.1 travel-gas prompt priority passed.');

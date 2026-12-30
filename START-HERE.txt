@@ -1,4 +1,4 @@
-GREAT LAKES WRECK DIVER — VERSION 1.8.0
+GREAT LAKES WRECK DIVER — VERSION 1.8.1
 Update for Jason's EXISTING GitHub / Codemagic / App Store Connect app.
 This is unsigned source, not an IPA. Your current TestFlight build is unchanged.
 
@@ -13,17 +13,17 @@ WINDOWS: PUBLISH THIS UPDATE
    repository, copy the extracted contents into the clone, commit and push.
 3. Confirm www/index.html, package.json, codemagic.yaml and ios/App/App.xcodeproj
    are at their existing paths. Commit directly to main with message "Version
-   1.8.0 - career, training and exploration update".
+   1.8.1 - detailed boat and cleaner wreck penetration".
 4. In Codemagic > Applications > great-lakes-wreck-diver-ios, click Start new
    build. Branch main; workflow Great Lakes Wreck Diver iOS - TestFlight.
    Existing signing certificate, profile and App Store Connect integration
-   remain valid. No new App ID or API key required. Build version is 1.8.0 and uses
+   remain valid. No new App ID or API key required. Build version is 1.8.1 and uses
    Codemagic's BUILD_NUMBER. Wait for Publishing to report successful upload.
 5. App Store Connect > Great Lakes Wreck Diver > TestFlight > iOS.
-   Wait for Version 1.8.0 to process. Review any compliance messages honestly,
+   Wait for Version 1.8.1 to process. Review any compliance messages honestly,
    including SDK changes. Add the new build to your existing Beta Testers group.
    Install/update from TestFlight on your iPhone. Test before external release.
-6. For friends, add Version 1.8.0 to the external group, complete any review
+6. For friends, add Version 1.8.1 to the external group, complete any review
    prompts and notify testers. Apple may require another beta review. Your old
    build and existing public invitation link can remain in place.
 7. For eventual public App Store release, complete privacy, rights, age rating,
@@ -37,7 +37,7 @@ NATIVE STARTUP COMPATIBILITY (retained from 1.7.2)
 - Keeps the same app identifier, web origin and game save keys.
 - The build preparation script now reads the marketing version from
   package.json instead of hardcoding 1.7.
-- Install the new TestFlight build as an update; do not delete the old app
+- Install the new TestFlight build as an update over 1.8.0; do not delete the old app
   first, as that can erase locally saved progress.
 - Test launch on the iPhone 13 (iOS 27.3.1) and iPhone 14 Pro (iOS 26.7.3),
   then background/resume, verify saved progress, and test optional ads.
