@@ -20,3 +20,22 @@ Sources (checked for numerical benchmarks):
 - TDI Diver Standards: https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/TDI/complete_sections/Part%202-TDI%20Diver%20Standards.pdf
 - Advanced Trimix prerequisites: https://www.tdisdi.com/tdi/get-certified/Advanced-Trimix-Diver/
 Existing certifications grandfathered. Historic experience is initialized from the retained success log, not fabricated for previously earned credentials. Future lifetime counts persist separately from the 150-entry visible dive log.
+
+## 1.3 additional benchmark notes
+SDI Wreck specialty: limited-penetration path three dives. TDI Cavern four
+dives, Introductory Cave four, Full Cave eight, Advanced Wreck six.
+SDI leadership standards include Divemaster entry with 40 logged dives and
+guiding experience; Assistant Instructor's 60-dive pathway, instructor's
+100-dive prerequisite. For the game, Divemaster has 10 practical missions,
+Assistant Instructor and Instructor each four, and Rescue two. These are
+game-designed counts, not a representation of an entire official curriculum.
+Emergency care and oxygen awareness are fictional surface assessments. Night
+and navigation use two game dives. The game uses extra prerequisite gates and
+does not implement age, instructor evaluation, elapsed training time, renewal,
+or real professional certification. All prices are fictional, with selected
+retail benchmarks.
+Sources: SDI standards and procedures Part 2, Part 3, Part 4:
+https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/SDI/complete_sections/Part%204-SDI%20Leadership%20Standards.pdf
+https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/SDI/complete_sections/Part%203-SDI%20Specialty%20Standards.pdf
+TDI Part 2:
+https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/TDI/complete_sections/Part%202-TDI%20Diver%20Standards.pdf
