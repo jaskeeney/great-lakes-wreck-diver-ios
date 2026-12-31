@@ -1,6 +1,8 @@
 import UIKit
 import Capacitor
 import WebKit
+import StoreKit
+import UniformTypeIdentifiers
 
 // UIKit creates the single application window from Main.storyboard, as
 // declared in UIApplicationSceneManifest. The storyboard's initial view
@@ -8,17 +10,33 @@ import WebKit
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     private let diveHaptics = DiveHapticHandler()
+    private let diveNative = DiveNativeHandler()
     private weak var hapticController: WKUserContentController?
 
     // Use the storyboard-owned web view; do not create or replace the Capacitor bridge.
     func sceneDidBecomeActive(_ scene: UIScene) {
+        installNativeBridge(attempt: 0)
+    }
+
+    private func installNativeBridge(attempt: Int) {
         guard let root = window?.rootViewController?.viewIfLoaded,
-              let webView = findWebView(in: root) else { return }
+              let webView = findWebView(in: root) else {
+            if attempt < 8 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
+                    self?.installNativeBridge(attempt: attempt + 1)
+                }
+            }
+            return
+        }
         let controller = webView.configuration.userContentController
         guard hapticController !== controller else { return }
         hapticController?.removeScriptMessageHandler(forName: "diveHaptic")
+        hapticController?.removeScriptMessageHandler(forName: "diveNative111")
         controller.add(diveHaptics, name: "diveHaptic")
+        controller.add(diveNative, name: "diveNative111")
+        diveNative.attach(webView: webView, presenter: window?.rootViewController)
         hapticController = controller
+        webView.evaluateJavaScript("window.__diveStoreUpdate111?.()") { _, _ in }
     }
 
     private func findWebView(in view: UIView) -> WKWebView? {
@@ -77,6 +95,236 @@ private final class DiveHapticHandler: NSObject, WKScriptMessageHandler {
         DispatchQueue.main.async {
             let feedback = UINotificationFeedbackGenerator()
             feedback.notificationOccurred(level == "critical" ? .error : .warning)
+        }
+    }
+}
+
+// Native Apple purchasing and user-authorized Files access. The app's local save is
+// still owned by the existing Capacitor web view. No remote service or secret is required.
+private final class DiveNativeHandler: NSObject, WKScriptMessageHandler, UIDocumentPickerDelegate {
+    private weak var webView: WKWebView?
+    private weak var presenter: UIViewController?
+    private var listener: Task<Void, Never>?
+    private var pending: [String: StoreKit.Transaction] = [:]
+    private var pickerID: String?
+    private var pickerMode: String?
+    private var tempExport: URL?
+    private let prefix = "com.keeneydiving.deepblue."
+    private let allowed = ["vacation.chuuk","vacation.florida","vacation.caribbean","vacation.scapa","vacation.cave","vacation.worldwide","technical.pass","cash.2500","cash.6000","cash.18000","cash.40000","cash.100000","supporter","cosmetic.drysuit","cosmetic.finbcd","cosmetic.vintage","cosmetic.boat","cosmetic.shop","cosmetic.diver","business.advanced"]
+    private let bookmarkKey = "GLWD.BackupFolder.111"
+    private let filePrefix = "GLWD-backup-"
+    private var productIDs: [String] { allowed.map { prefix + $0 } }
+    private var appFolder: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Great Lakes Wreck Diver Backups", isDirectory: true)
+    }
+
+    func attach(webView: WKWebView, presenter: UIViewController?) {
+        self.webView = webView
+        self.presenter = presenter
+        guard listener == nil else { return }
+        listener = Task { @MainActor [weak self] in
+            for await result in StoreKit.Transaction.updates {
+                guard !Task.isCancelled else { break }
+                if case .verified(let tx) = result, let self = self, self.productIDs.contains(tx.productID) {
+                    if tx.revocationDate == nil { self.pending[String(tx.id)] = tx }
+                    self.webView?.evaluateJavaScript("window.__diveStoreUpdate111?.()") { _, _ in }
+                }
+            }
+        }
+    }
+    deinit { listener?.cancel() }
+
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.name == "diveNative111", message.frameInfo.isMainFrame,
+              let data = message.body as? [String: Any], let id = data["id"] as? String,
+              let action = data["action"] as? String, id.count < 30 else { return }
+        // Handler is registered only on the local Capacitor bridge, never on arbitrary pages.
+        guard message.frameInfo.securityOrigin.protocol == "capacitor" || webView?.url?.scheme == "capacitor" else { return }
+        Task { @MainActor [weak self] in
+            guard let self = self else { return }
+            do {
+                switch action {
+                case "store":
+                    self.reply(id, result: try await self.storeState())
+                case "restore":
+                    try await AppStore.sync()
+                    self.reply(id, result: try await self.storeState())
+                case "purchase":
+                    guard let productID = data["product"] as? String, self.productIDs.contains(productID),
+                          let product = try await Product.products(for: [productID]).first else {
+                        self.reply(id, error: "This product is not configured or unavailable from Apple."); return
+                    }
+                    var status = "Purchase status updated."
+                    switch try await product.purchase() {
+                    case .success(let verification):
+                        switch verification {
+                        case .verified(let tx):
+                            self.pending[String(tx.id)] = tx
+                            status = "Verified by Apple."
+                        case .unverified:
+                            status = "Apple could not verify the transaction. Nothing was unlocked."
+                        }
+                    case .userCancelled: status = "Purchase cancelled."
+                    case .pending: status = "Purchase pending Apple approval."
+                    @unknown default: status = "Purchase status unavailable."
+                    }
+                    var response = try await self.storeState()
+                    response["message"] = status
+                    self.reply(id, result: response)
+                case "ack":
+                    for txID in (data["transactions"] as? [String] ?? []).prefix(100) {
+                        if let tx = self.pending.removeValue(forKey: txID) { await tx.finish() }
+                    }
+                    self.reply(id, result: ["message": "Acknowledged"])
+                case "folder":
+                    self.presentPicker(id: id, mode: "folder", picker: UIDocumentPickerViewController(forOpeningContentTypes: [.folder], asCopy: false))
+                case "import":
+                    self.presentPicker(id: id, mode: "import", picker: UIDocumentPickerViewController(forOpeningContentTypes: [.json], asCopy: true))
+                case "export":
+                    guard let text = data["text"] as? String, let name = data["name"] as? String,
+                          text.utf8.count <= 12_000_000,
+                          ["Great-Lakes-Wreck-Diver-Backup.json","Great-Lakes-Dive-Log.csv","Great-Lakes-Beta-Feedback.txt"].contains(name) else {
+                        self.reply(id, error: "Invalid export file."); return
+                    }
+                    let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+                    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+                    let url = dir.appendingPathComponent(name)
+                    try Data(text.utf8).write(to: url, options: .atomic)
+                    self.tempExport = url
+                    self.presentPicker(id: id, mode: "export", picker: UIDocumentPickerViewController(forExporting: [url], asCopy: true))
+                case "backup":
+                    guard let text = data["text"] as? String, text.utf8.count <= 12_000_000 else {
+                        self.reply(id, error: "Invalid backup."); return
+                    }
+                    self.reply(id, result: ["message": try self.saveBackup(text)])
+                case "backups":
+                    let files = self.backupFiles(self.appFolder).prefix(5)
+                    let backups = files.compactMap { try? String(contentsOf: $0, encoding: .utf8) }
+                    self.reply(id, result: ["backups": backups])
+                default: self.reply(id, error: "Unknown native operation.")
+                }
+            } catch {
+                self.reply(id, error: error.localizedDescription)
+            }
+        }
+    }
+
+    @MainActor private func storeState() async throws -> [String: Any] {
+        // A failing product metadata lookup must not prevent processing verified receipts.
+        let products = (try? await Product.products(for: productIDs)) ?? []
+        var entitlements: [String] = []
+        for await result in StoreKit.Transaction.currentEntitlements {
+            if case .verified(let tx) = result, productIDs.contains(tx.productID), tx.revocationDate == nil {
+                entitlements.append(tx.productID)
+            }
+        }
+        for await result in StoreKit.Transaction.unfinished {
+            if case .verified(let tx) = result, productIDs.contains(tx.productID), tx.revocationDate == nil {
+                pending[String(tx.id)] = tx
+            }
+        }
+        let transactions: [[String: String]] = pending.values.filter { $0.revocationDate == nil }.map { tx in
+            var environment = "Production"
+            if #available(iOS 16.0, *) {
+                if tx.environment == .sandbox { environment = "Sandbox" }
+                else if tx.environment == .xcode { environment = "Xcode" }
+            } else if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" {
+                environment = "Sandbox"
+            }
+            return ["id": String(tx.id), "product": tx.productID, "environment": environment]
+        }
+        return ["products": products.map { ["id": $0.id, "price": $0.displayPrice] },
+                "entitlements": entitlements, "transactions": transactions]
+    }
+
+    @MainActor private func reply(_ id: String, result: [String: Any] = [:], error: String? = nil) {
+        var data: [String: Any] = ["id": id, "result": result]
+        if let error = error { data["error"] = error }
+        guard let bytes = try? JSONSerialization.data(withJSONObject: data),
+              let json = String(data: bytes, encoding: .utf8) else { return }
+        webView?.evaluateJavaScript("window.__diveNative111?.(" + json + ")") { _, _ in }
+    }
+
+    @MainActor private func presentPicker(id: String, mode: String, picker: UIDocumentPickerViewController) {
+        guard pickerID == nil, let presenter = presenter else {
+            reply(id, error: "A file picker is already open or unavailable."); return
+        }
+        pickerID = id
+        pickerMode = mode
+        picker.delegate = self
+        picker.allowsMultipleSelection = false
+        var top = presenter
+        while let presented = top.presentedViewController { top = presented }
+        top.present(picker, animated: true)
+    }
+
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard let id = pickerID, let mode = pickerMode else { return }
+        pickerID = nil; pickerMode = nil
+        Task { @MainActor [weak self] in
+            guard let self = self else { return }
+            defer { self.cleanExport() }
+            guard let url = urls.first else { self.reply(id, error: "No file selected."); return }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            do {
+                if mode == "folder" {
+                    let bookmark = try url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil)
+                    UserDefaults.standard.set(bookmark, forKey: self.bookmarkKey)
+                    self.reply(id, result: ["message": "Backup folder selected."])
+                } else if mode == "import" {
+                    let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+                    guard size <= 12_000_000 else { self.reply(id, error: "Backup too large."); return }
+                    let data = try Data(contentsOf: url)
+                    guard data.count <= 12_000_000, let text = String(data: data, encoding: .utf8) else {
+                        self.reply(id, error: "Invalid backup file."); return
+                    }
+                    self.reply(id, result: ["text": text])
+                } else {
+                    self.reply(id, result: ["message": "File exported."])
+                }
+            } catch { self.reply(id, error: error.localizedDescription) }
+        }
+    }
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        guard let id = pickerID else { return }
+        pickerID = nil; pickerMode = nil
+        Task { @MainActor [weak self] in self?.cleanExport(); self?.reply(id, error: "File selection cancelled.") }
+    }
+    private func cleanExport() {
+        if let url = tempExport { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        tempExport = nil
+    }
+    private func backupFiles(_ directory: URL) -> [URL] {
+        let urls = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
+        return urls.filter { $0.lastPathComponent.hasPrefix(filePrefix) && $0.pathExtension == "json" }
+            .sorted { $0.lastPathComponent > $1.lastPathComponent }
+    }
+    private func writeBackup(_ contents: Data, directory: URL, name: String) throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try contents.write(to: directory.appendingPathComponent(name), options: .atomic)
+        for old in backupFiles(directory).dropFirst(5) { try? FileManager.default.removeItem(at: old) }
+    }
+    private func saveBackup(_ text: String) throws -> String {
+        let data = Data(text.utf8)
+        let name = filePrefix + String(Int(Date().timeIntervalSince1970 * 1000)) + "-" + String(UUID().uuidString.prefix(8)) + ".json"
+        try writeBackup(data, directory: appFolder, name: name)
+        guard let bookmark = UserDefaults.standard.data(forKey: bookmarkKey) else {
+            return "Backup saved on this device. Choose an external Files folder for extra protection."
+        }
+        do {
+            var stale = false
+            let url = try URL(resolvingBookmarkData: bookmark, options: [], relativeTo: nil, bookmarkDataIsStale: &stale)
+            guard url.startAccessingSecurityScopedResource() else { return "Backup saved locally; reselect your external Files folder." }
+            defer { url.stopAccessingSecurityScopedResource() }
+            if stale {
+                let newBookmark = try url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil)
+                UserDefaults.standard.set(newBookmark, forKey: bookmarkKey)
+            }
+            try writeBackup(data, directory: url.appendingPathComponent("Great Lakes Wreck Diver Backups", isDirectory: true), name: name)
+            return "Backup saved locally and to your selected Files folder."
+        } catch {
+            return "Backup saved locally. External Files folder unavailable; please reselect it."
         }
     }
 }

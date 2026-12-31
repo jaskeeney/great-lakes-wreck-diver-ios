@@ -1,0 +1,21 @@
+Product ID,Display Name,Apple Type,Target US Price USD
+com.keeneydiving.deepblue.vacation.chuuk,Chuuk Lagoon Wreck Expedition,Non-consumable,3.99
+com.keeneydiving.deepblue.vacation.florida,Florida Wreck Getaway,Non-consumable,3.99
+com.keeneydiving.deepblue.vacation.caribbean,Caribbean Dive Vacation,Non-consumable,3.99
+com.keeneydiving.deepblue.vacation.scapa,Scapa Flow Wreck Expedition,Non-consumable,3.99
+com.keeneydiving.deepblue.vacation.cave,Cave Diving Adventure,Non-consumable,3.99
+com.keeneydiving.deepblue.vacation.worldwide,Worldwide Vacation Bundle,Non-consumable,9.99
+com.keeneydiving.deepblue.technical.pass,Technical Wreck Pass,Non-consumable,3.99
+com.keeneydiving.deepblue.cash.2500,"2,500 Game Cash",Consumable,0.99
+com.keeneydiving.deepblue.cash.6000,"6,000 Game Cash",Consumable,1.99
+com.keeneydiving.deepblue.cash.18000,"18,000 Game Cash",Consumable,4.99
+com.keeneydiving.deepblue.cash.40000,"40,000 Game Cash",Consumable,9.99
+com.keeneydiving.deepblue.cash.100000,"100,000 Game Cash",Consumable,19.99
+com.keeneydiving.deepblue.supporter,Supporter Pack,Non-consumable,9.99
+com.keeneydiving.deepblue.cosmetic.drysuit,Drysuit Collection,Non-consumable,0.99
+com.keeneydiving.deepblue.cosmetic.finbcd,Fin and BCD Collection,Non-consumable,0.99
+com.keeneydiving.deepblue.cosmetic.vintage,Vintage Diver Collection,Non-consumable,1.99
+com.keeneydiving.deepblue.cosmetic.boat,Boat Paint Collection,Non-consumable,1.99
+com.keeneydiving.deepblue.cosmetic.shop,Dive Shop Decoration,Non-consumable,2.99
+com.keeneydiving.deepblue.cosmetic.diver,Diver Cosmetics Collection,Non-consumable,2.99
+com.keeneydiving.deepblue.business.advanced,Advanced Business Management,Non-consumable,4.99
