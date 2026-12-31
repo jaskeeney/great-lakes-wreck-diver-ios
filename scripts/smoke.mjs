@@ -34,7 +34,7 @@ assert.equal(run('mode'),'playing');
 assert(run('career.balance<1100'));assert(run('careerRun.cost>0'));
 const before=run('career.balance');run('elapsed=2;finish(false)');assert.equal(run('career.balance'),before);assert(run('diveLog[0].careerCost>0'));
 run('plan(false);while(training===null&&forecast().waves>=5)exp.day++;equipped().forEach(id=>fills[id]=cylinderFill(id,true));analyzed=new Set(equipped());buddyChecked=true;attemptEnterDive()');assert.equal(run('mode'),'playing');
-const reward=run('careerRun.payout');const preReward=run('career.balance');run('photos=[true,true,true];extraDive.smb=true;extraDive.line=true;teamSignal=true;p.x=200;elapsed=5;finish(true)');assert.equal(run('career.balance'),preReward+reward);assert.equal(run('diveLog[0].careerReward'),reward);run('finish(true)');assert.equal(run('career.balance'),preReward+reward);
+const reward=run('careerRun.payout');const preReward=run('career.balance');run('photos=[true,true,true];extraDive.checks182={pre:true,arrival:true,entry:true,return:true,station0:true,station1:true,station2:true};extraDive.smb=true;extraDive.line=true;teamSignal=true;p.x=200;elapsed=5;finish(true)');assert.equal(run('career.balance'),preReward+reward);assert.equal(run('diveLog[0].careerReward'),reward);run('finish(true)');assert.equal(run('career.balance'),preReward+reward);
 run('plan(false);while(training===null&&forecast().waves>=5)exp.day++;equipped().forEach(id=>fills[id]=cylinderFill(id,true));analyzed=new Set(equipped());buddyChecked=true;attemptEnterDive()');run('pause()');
 assert.equal(run('mode'),'paused');
 run('menu(); viewModel();');
@@ -51,10 +51,10 @@ run('academyProgress.logged=25');assert.equal(run('courseEligible(3)'),true);
 run('earned=[0,1,2,3,4,5,6,8,9];academyProgress.logged=100;academyProgress.deepLogged=24');assert.equal(run('courseEligible(7)'),false);
 run('academyProgress.deepLogged=25');assert.equal(run('courseEligible(7)'),true);
 run('earned=[];academyProgress={logged:0,deepLogged:0,done:{},theory:{}};career.balance=999;career.paid=[];startQuiz(0)');
-elements.get('payCourse').onclick();assert.equal(run('career.balance'),0);
+elements.get('payCourse').onclick();elements.get('lesson182_0').onclick();assert.equal(run('career.balance'),0);
 run('quizRight=quizzes[0].length;quizSummary()');elements.get('quizResultNext').onclick();
 const enter=()=>run('while(training===null&&forecast().waves>=5)exp.day++;equipped().forEach(id=>fills[id]=cylinderFill(id,true));analyzed=new Set(equipped());buddyChecked=true;attemptEnterDive()');
-const complete=()=>run('photos=[true,true,true];extraDive.smb=true;extraDive.line=true;teamSignal=true;p.x=200;elapsed=5;finish(true)');
+const complete=()=>run('photos=[true,true,true];extraDive.checks182={pre:true,arrival:true,entry:true,return:true,station0:true,station1:true,station2:true};extraDive.smb=true;extraDive.line=true;teamSignal=true;p.x=200;elapsed=5;finish(true)');
 enter();run('elapsed=4;finish(false)');assert.equal(run('courseDone(0)'),0);assert.equal(run('academyProgress.logged'),0);
 run('menu();startQuiz(0)');assert.equal(run('trainingPassed'),true);assert.equal(run('career.balance'),0);enter();complete();
 assert.equal(run('courseDone(0)'),1);assert.equal(run('earned.includes(0)'),false);assert.equal(run('career.balance'),0);
@@ -64,7 +64,7 @@ assert.equal(run('earned.includes(0)'),true);assert.equal(run('career.balance'),
 // Existing successful course and profile persisted after reload/migration.
 assert.equal(JSON.parse(storage.get('greatLakesAcademyV2')).done[0],4);
 assert.equal(JSON.parse(storage.get('greatLakesAcademyV2')).logged,4);
-run('menu();careerTx(0,"test funding");career.balance=199;startQuiz(2)');elements.get('payCourse').onclick();
+run('menu();careerTx(0,"test funding");career.balance=199;startQuiz(2)');elements.get('payCourse').onclick();elements.get('lesson182_0').onclick();
 run('quizRight=quizzes[2].length;quizSummary()');elements.get('quizResultNext').onclick();
 assert(elements.get('panel').innerHTML.includes('no required open-water dives'));
 elements.get('labAir').onclick();assert.equal(run('earned.includes(2)'),false);elements.get('labCorrect').onclick();elements.get('labCorrect').onclick();elements.get('labCorrect').onclick();
@@ -205,6 +205,7 @@ console.log('v1.8 tests passed: 50 histories, 840 certification question entries
 // v1.8.1 camera framing, contextual action availability, and route traversability.
 run('menu();earned=courses.map((_,i)=>i);career.gear=GEAR.map(g=>g.id);career.balance=100000;career.v18.minimized=true;selected=0;plan(false);penetrationMode="advanced";');enter();
 assert.equal(run('mode'),'playing');
+run('extraDive.checks182={pre:true,arrival:true,entry:true}');
 assert.equal(elements.get('photo').hidden,true);assert.equal(elements.get('lineControl').hidden,true);
 assert.equal(elements.get('smb').hidden,true);
 run('extraDive.dpvEquipped=false;controls181()');assert.equal(elements.get('boost').hidden,true);
@@ -236,6 +237,72 @@ run('finish(false);menu();');assert.equal(JSON.parse(storage.get('greatLakesCare
 console.log('v1.8.1 tests passed: fixed camera at surface/bottom, true compartment openings, line challenge/action visibility, two-way buddy traversal, optional SMB and DPV control hiding, retained compact setting.');
 run('menu();career.balance=100000;earned=courses.map((_,i)=>i);career.gear=GEAR.map(g=>g.id);selected=sites.findIndex(s=>s.depth>225);plan(false);penetrationMode="advanced";plannedBottom="tm15";plannedStage="ean50";plannedFinal="oxygen";renderPlan()');enter();
 assert.equal(run('mode'),'playing');assert(run('travelRequired()'));
-run('activeGas="travel21";p.y=gameGateY();p.x=200;updateHUD()');assert(elements.get('guidance').textContent.includes('SWITCH TO'));
+run('extraDive.checks182.pre=true;activeGas="travel21";p.y=gameGateY();p.x=200;updateHUD()');assert(elements.get('guidance').textContent.includes('SWITCH TO'));
 run('finish(false);menu()');
 console.log('v1.8.1 travel-gas prompt priority passed.');
+
+// v1.8.2: new lessons, mandatory checkpoints, persistence and shared supplies.
+run('menu();career.v182.lessons={};lesson182(2,()=>{})');
+assert(elements.get('panel').innerHTML.includes('no-decompression limit'));
+elements.get('lesson182_1').onclick();assert(!run('career.v182.lessons[2]'));
+elements.get('lesson182_0').onclick();assert(run('career.v182.lessons[2]'));
+run('lesson182(0,()=>{})');assert(elements.get('panel').innerHTML.includes('PSI is cylinder pressure'));
+elements.get('lesson182_0').onclick();assert(run('career.v182.lessons[0]'));
+// Open water: swim cannot pass precheck gate, no skill advancement until GAS confirmed.
+run('menu();earned=[];career.paid=[0];academyProgress.theory[0]=true;academyProgress.done[0]=0;career.balance=10000;resumeCourse(0)');enter();
+run('incidentEnabled=false;keys={ArrowDown:true};last=0;for(let i=1;i<=30;i++)tickUpgrade(i*50)');assert(run('p.y<=water+38'));
+run('keys={};buddy.x=p.x;buddy.y=p.y;openGas()');assert(elements.get('panel').innerHTML.includes('Pre-descent pressure check'));
+elements.get('gasBack182').onclick();assert(!run('extraDive.checks182.pre'));
+run('openGas()');elements.get('gasResume').onclick();assert(run('extraDive.checks182.pre'));
+run('p.x=targets[0].x;p.y=targets[0].y;buddy.x=p.x;buddy.y=p.y;doAction()');assert.equal(run('mode'),'playing');assert(!run('photos[0]'));
+run('openGas()');assert(elements.get('panel').innerHTML.includes('Skill station 1'));elements.get('gasResume').onclick();assert(run('extraDive.checks182.station0'));
+run('doAction()');assert.equal(run('mode'),'skill');run('mode="playing";closePanel();finish(false)');assert.equal(run('diveLog[0].pressureChecks.length'),2);
+run('menu();academyProgress.done[0]=1;resumeCourse(0)');enter();run('incidentEnabled=false;extraDive.checks182.pre=true;photos=[true,false,false];p.x=targets[1].x;p.y=targets[1].y;buddy.x=p.x-30;buddy.y=p.y;activeGas=buddy.activeGas=plannedBottom;openGas()');elements.get('gasResume').onclick();
+assert.equal(run('currentDrill().kind'),'share');
+run('shareAction182()');assert.equal(run('extraDive.share182.donor'),'buddy');assert(run('extraDive.share182.drill'));
+let drillRecipient=run('tank[activeGas]'),drillDonor=run('buddy.tanks[activeGas]');
+run('for(let i=0;i<65&&shareState182();i++){drainPlayer182(.05,.4);updateBuddyGas(.05)}');
+assert(run('photos[1]'));assert.equal(run('extraDive.share182'),null);assert.equal(run('tank[activeGas]'),drillRecipient);assert(run('buddy.tanks[activeGas]<'+drillDonor));assert(!run('missionAbort'));
+run('finish(false)');
+// Tech checks: mandatory at arrival, before line entry, before returning and at deco stop.
+run('menu();earned=courses.map((_,i)=>i);career.gear=GEAR.map(g=>g.id);career.balance=100000;selected=sites.findIndex(s=>s.depth>130&&s.depth<150);career.v182.lastDeco=null;plan(false);penetrationMode="advanced";renderPlan()');enter();
+assert.equal(run('mode'),'playing');run('incidentEnabled=false;buddy.x=p.x;buddy.y=p.y;openGas()');elements.get('gasResume').onclick();
+run('p.x=targets[0].x;p.y=targets[0].y;buddy.x=p.x-25;buddy.y=p.y;lineAction()');assert.equal(run('markerChallenge'),null);
+run('openGas()');assert(elements.get('panel').innerHTML.includes('Arrival pressure check'));elements.get('gasResume').onclick();
+run('lineAction()');assert.equal(run('markerChallenge'),null);run('openGas()');assert(elements.get('panel').innerHTML.includes('Pre-entry pressure check'));elements.get('gasResume').onclick();
+assert(run('extraDive.checks182.entry'));run('lineAction()');assert(run('markerChallenge==="line"||extraDive.markerFault'));
+run('extraDive.line=true;markerChallenge=null;photos=[true,true,true];p.x=200;p.y=water+14;buddy.x=195;buddy.y=p.y;teamSignal=true;extraDive.smb=true;openGas()');assert(elements.get('panel').innerHTML.includes('Return pressure check'));elements.get('gasResume').onclick();
+assert(run('returnChecks182()'));
+run('armed=true;ascentStarted=false;buildStops();stopIndex=stopQueue.findIndex(s=>gasBy(s.gas).stage);p.y=stageNow().y;buddy.y=p.y;buddy.x=p.x;activeGas=buddy.activeGas=plannedBottom;openGas()');assert(elements.get('panel').innerHTML.includes('Deco gas pressure check'));elements.get('gasResume').onclick();assert(run('extraDive.checks182["stop"+stopIndex]'));
+run('openGas()');let stage=run('stageNow().gas');elements.get('switch182_'+stage).onclick();assert.equal(run('activeGas'),stage);
+run('finish(false)');
+// Remember actual last dive's deco selection (including one-cylinder preference); never save a cancelled plan.
+run('menu();selected=sites.findIndex(s=>s.name.toLowerCase().includes("north star"));plan(false);plannedStage="oxygen";plannedFinal=null;renderPlan()');enter();assert.equal(run('mode'),'playing');
+assert.equal(run('career.v182.lastDeco.stage'),'oxygen');run('finish(false);menu();plan(false)');
+assert.equal(run('plannedStage'),'oxygen');assert.equal(run('plannedFinal'),null);
+run('plannedStage="ean50";menu();plan(false)');assert.equal(run('plannedStage'),'oxygen');
+assert.equal(run('loadCareer().v182.lastDeco.stage'),'oxygen');
+// Incompatible one-cylinder preference on a required-two-cylinder site gets a second cylinder.
+run('menu();selected=sites.findIndex(s=>s.depth>225);plan(false)');assert(run('plannedFinal&&plannedStage!==plannedFinal'));
+// Termination quota per course persists on occurrence (also if player abandons).
+run('menu();career.v182.termination={};earned=[0];career.paid.push(8);academyProgress.theory[8]=true;academyProgress.done[8]=0;resumeCourse(8)');enter();
+run('openIncident(incidentDeck.find(e=>e.id==="suit"))');assert.equal(run('mode'),'incident');assert(run('career.v182.termination[8]'));
+run('finish(false);menu();resumeCourse(8)');enter();assert(!run('availableIncidents().some(e=>e.abort)'));assert(run('availableIncidents().some(e=>!e.abort)'));assert(run('loadCareer().v182.termination[8]'));
+run('finish(false)');
+// Emergency donation in either direction: real two-stream drain, no recipient refill, no normal mission credit.
+run('menu();earned=courses.map((_,i)=>i);career.balance=100000;selected=sites.findIndex(s=>s.depth<50);plan(false)');enter();
+run('incidentEnabled=false;activeGas=buddy.activeGas=plannedBottom;tank[activeGas]=10;buddy.tanks[activeGas]=80;buddy.x=p.x-30;buddy.y=p.y;updateHUD()');assert.equal(elements.get('airShare182').hidden,false);run('shareAction182()');assert(run('missionAbort'));assert.equal(run('extraDive.share182.donor'),'buddy');
+run('drainPlayer182(1,.5);updateBuddyGas(1)');assert.equal(run('tank[activeGas]'),10);assert(run('buddy.tanks[activeGas]<79.5'));assert.equal(run('air'),run('buddy.gas'));
+run('p.x=200;p.y=water+12;buddy.x=195;buddy.y=water+15;teamSignal=true;elapsed=6;finish(true)');assert(run('diveLog[0].teamReturned'));assert(!run('diveLog[0].success'));assert.equal(run('diveLog[0].airShare[0].donor'),'buddy');
+run('menu();plan(false)');enter();run('incidentEnabled=false;activeGas=buddy.activeGas=plannedBottom;tank[activeGas]=80;buddy.tanks[activeGas]=0;air=80;buddy.gas=0;buddy.x=p.x-30;buddy.y=p.y;endGasEmergency()');assert.equal(run('extraDive.share182.donor'),'player');assert.equal(run('mode'),'playing');
+run('drainPlayer182(1,.5);updateBuddyGas(1)');assert.equal(run('buddy.tanks[activeGas]'),0);assert(run('tank[activeGas]<79.5'));
+run('tank[activeGas]=0;air=0;buddy.gas=0;endGasEmergency()');assert.equal(run('mode'),'ended');assert(!run('diveLog[0].success'));
+// No donor available still ends dive; depth-based game-over behavior remains.
+run('menu();selected=sites.findIndex(s=>s.depth>150);plan(false)');enter();run('activeGas=buddy.activeGas=plannedBottom;tank[activeGas]=0;buddy.tanks[activeGas]=0;air=buddy.gas=0;p.y=targets[2].y;endGasEmergency()');assert(run('criticalGameOver'));assert.equal(run('mode'),'ended');
+run('menu();selected=sites.findIndex(s=>s.depth<50);plan(false)');enter();elements.get('ndlInfo182').onclick();assert.equal(run('mode'),'ndlInfo');assert(elements.get('panel').innerHTML.includes('not gas remaining'));elements.get('closeNDL182').onclick();assert.equal(run('mode'),'playing');run('finish(false)');
+// Simulate a completely new JavaScript context reading the persisted save.
+const restarted={...sandbox,window:undefined,Math:Math,requestAnimationFrame(){}};restarted.window=restarted;vm.createContext(restarted);
+for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[1],restarted);
+assert(vm.runInContext('career.v182.lessons[0]&&career.v182.lessons[2]&&career.v182.termination[8]',restarted));
+assert(vm.runInContext('career.v182.lastDeco!==null',restarted));
+console.log('v1.8.2 tests passed: lessons, NDL help, pre-descent movement gate, station checks, tech arrival/entry/return/deco checks, persisted last deco gas and per-course incident limit, shared cylinders in both directions, practice without abort, emergency team return, no-donor game over, new-context save migration.');
