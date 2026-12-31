@@ -12,7 +12,7 @@ sandbox.window=sandbox;
 vm.createContext(sandbox);
 for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[1],sandbox);
 const run=s=>vm.runInContext(s,sandbox);
-assert.equal(run('sites.length'),50);
+assert.equal(run('sites.length'),51);
 assert.equal(run('courses.length'),35);
 assert.equal(run('siteEligible(0)'),false);
 assert.equal(run('career.balance'),1000);
@@ -39,7 +39,7 @@ run('plan(false);while(training===null&&forecast().waves>=5)exp.day++;equipped()
 assert.equal(run('mode'),'paused');
 run('menu(); viewModel();');
 assert(elements.get('panel').innerHTML.includes('OFFLINE WRECK ARCHIVE'));
-console.log('Mock DOM smoke checks passed: 50 wrecks, 35 courses, North Star entry, one-deco setup, course charge/retry, dock reward, charter charges, failed and successful payouts, no double payout, pause, offline archive.');
+console.log('Mock DOM smoke checks passed: 51 wrecks, 35 courses, North Star entry, one-deco setup, course charge/retry, dock reward, charter charges, failed and successful payouts, no double payout, pause, offline archive.');
 // Academy regression tests: depth boundary, stable IDs, tuition, training progression and failures.
 run('menu();earned=[];academyProgress={logged:0,deepLogged:0,done:{},theory:{}};career.paid=[];career.balance=500');
 assert.deepEqual(Array.from(run('COURSE_RULES.map(r=>r.dives)')),[4,2,0,4,4,4,4,4,2,5,0,0,2,2,2,10,4,4,3,4,4,8,6,2,2,3,2,2,3,2,0,0,0,0,0]);
@@ -114,8 +114,8 @@ run('p.x=620;p.y=685;restrictInterior(600,685)');assert.equal(run('p.x'),600);
 run('extraDive.line=true;p.x=620;p.y=685;restrictInterior(600,685)');assert.equal(run('p.x'),620);
 run('p.x=700;p.y=580;restrictInterior(700,600)');assert.equal(run('p.y'),600);
 run('finish(false);menu();earned=[0,8,9,10,11];career.paid.push(12);academyProgress.theory[12]=true;resumeCourse(12)');enter();
-run('p.x=targets[0].x;p.y=targets[0].y;buddy.x=p.x;buddy.y=p.y;doAction()');assert.equal(run('mode'),'skill');
-run('(()=>{let i=(training+courseDone(training))%3;return (3-i)%3})()');let proper=run('(3-(training+courseDone(training))%3)%3');elements.get('skillChoice'+((proper+1)%3)).onclick();assert.equal(run('photos[0]'),false);elements.get('skillChoice'+proper).onclick();assert.equal(run('photos[0]'),true);assert(run('extraDive.skillDone.includes("Distressed buddy recognition")'));run('finish(false)');
+run('extraDive.checks182={pre:true,station0:true};p.x=targets[0].x;p.y=targets[0].y;buddy.x=p.x;buddy.y=p.y;doAction()');assert.equal(run('mode'),'skill');
+run('(()=>{let i=(training+courseDone(training))%3;return (3-i)%3})()');let proper=run('extraDive.lastSkill19.correct');elements.get('skillChoice'+((proper+1)%3)).onclick();assert.equal(run('photos[0]'),false);elements.get('skillChoice'+proper).onclick();assert.equal(run('photos[0]'),true);assert(run('extraDive.skillDone.includes("Distressed buddy recognition")'));run('finish(false)');
 console.log('v1.4 tests passed: 35 stable credentials, wreck exterior credit, cave log gate, gas mix catalog, DPV lock and battery depletion, interior wall/line gates and rescue skill retry.');
 // v1.5 owned equipment requirements and bottle-count regression.
 run('menu();earned=courses.map((_,i)=>i);career.balance=10000;career.gear=[];selected=sites.findIndex(s=>s.name.toLowerCase().includes("north star"));plan(false)');
@@ -172,7 +172,7 @@ console.log('v1.7 discounts and technician jobs passed');
 
 // v1.8-specific regression checks. Restore actual challenge logic.
 run('weekly18=weeklyTestBase;career.v18.weekly={week:Math.floor(career.v18.day/7),dives:0,jobs:0,paid:true};career.v18.contract=null;career.v18.milestones={10:true,25:true,50:true,100:true}');
-assert.equal(run('HISTORY18.length'),50);
+assert.equal(run('HISTORY18.length'),51);
 assert.equal(run('courseBanks18.length'),35);
 assert(run('courseBanks18.every(b=>b.length===24&&b.every(q=>new Set(q.slice(1)).size===3))'));
 assert(run('Object.values(jobBank18).every(b=>b.length===12)'));
@@ -200,7 +200,7 @@ run('career.v18.bonuses={};completed={};sites.forEach((s,i)=>{if(s.lake.startsWi
 run('sites.forEach((s,i)=>completed[i]=true);surveyBonus18()');assert.equal(run('career.balance'),40000);run('surveyBonus18()');assert.equal(run('career.balance'),40000);
 assert.equal(JSON.parse(storage.get('greatLakesCareerV1')).v18.bonuses.all,true);
 run('career.v18.weekly={week:Math.floor(career.v18.day/7),dives:0,jobs:1,paid:false};advanceCareer18("job")');assert.equal(run('career.balance'),40300);
-console.log('v1.8 tests passed: 50 histories, 840 certification question entries, 84 job question entries, archive/filter, coverage/expiry, persisted compact computer, failed-DPV workload, safe partial return and reward, wreck training and next-dive progression, gear color, one-time retroactive lake and all-wreck bonuses, weekly reward.');
+console.log('v1.8 tests passed: 51 histories, 840 certification question entries, 84 job question entries, archive/filter, coverage/expiry, persisted compact computer, failed-DPV workload, safe partial return and reward, wreck training and next-dive progression, gear color, one-time retroactive lake and all-wreck bonuses, weekly reward.');
 
 // v1.8.1 camera framing, contextual action availability, and route traversability.
 run('menu();earned=courses.map((_,i)=>i);career.gear=GEAR.map(g=>g.id);career.balance=100000;career.v18.minimized=true;selected=0;plan(false);penetrationMode="advanced";');enter();
@@ -273,8 +273,7 @@ run('lineAction()');assert.equal(run('markerChallenge'),null);run('openGas()');a
 assert(run('extraDive.checks182.entry'));run('lineAction()');assert(run('markerChallenge==="line"||extraDive.markerFault'));
 run('extraDive.line=true;markerChallenge=null;photos=[true,true,true];p.x=200;p.y=water+14;buddy.x=195;buddy.y=p.y;teamSignal=true;extraDive.smb=true;openGas()');assert(elements.get('panel').innerHTML.includes('Return pressure check'));elements.get('gasResume').onclick();
 assert(run('returnChecks182()'));
-run('armed=true;ascentStarted=false;buildStops();stopIndex=stopQueue.findIndex(s=>gasBy(s.gas).stage);p.y=stageNow().y;buddy.y=p.y;buddy.x=p.x;activeGas=buddy.activeGas=plannedBottom;openGas()');assert(elements.get('panel').innerHTML.includes('Deco gas pressure check'));elements.get('gasResume').onclick();assert(run('extraDive.checks182["stop"+stopIndex]'));
-run('openGas()');let stage=run('stageNow().gas');elements.get('switch182_'+stage).onclick();assert.equal(run('activeGas'),stage);
+run('armed=true;ascentStarted=false;buildStops();stopIndex=stopQueue.findIndex(s=>gasBy(s.gas).stage);p.y=stageNow().y;buddy.y=p.y;buddy.x=p.x;activeGas=buddy.activeGas=plannedBottom;openGas()');assert(elements.get('panel').innerHTML.includes('Confirm &amp; switch gas'));let stage=run('stageNow().gas');elements.get('confirmSwitch19').onclick();assert(run('decoVerified19(stageNow(),stopIndex)'));assert.equal(run('activeGas'),stage);
 run('finish(false)');
 // Remember actual last dive's deco selection (including one-cylinder preference); never save a cancelled plan.
 run('menu();selected=sites.findIndex(s=>s.name.toLowerCase().includes("north star"));plan(false);plannedStage="oxygen";plannedFinal=null;renderPlan()');enter();assert.equal(run('mode'),'playing');
@@ -306,3 +305,18 @@ for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[
 assert(vm.runInContext('career.v182.lessons[0]&&career.v182.lessons[2]&&career.v182.termination[8]',restarted));
 assert(vm.runInContext('career.v182.lastDeco!==null',restarted));
 console.log('v1.8.2 tests passed: lessons, NDL help, pre-descent movement gate, station checks, tech arrival/entry/return/deco checks, persisted last deco gas and per-course incident limit, shared cylinders in both directions, practice without abort, emergency team return, no-donor game over, new-context save migration.');
+// 1.9 regression checks.
+run('menu();earned=courses.map((_,i)=>i);career.gear=GEAR.map(g=>g.id);career.balance=100000;openMap()');
+assert.equal(run('sites.length'),51);assert.equal(run('sites[50].name'),'SS Regina');assert.equal(run('lakeCount18("Lake Huron")[1]'),24);assert.equal(run('mapPins19.length'),51);
+elements.get('mapPlus19').onclick();assert(run('mapView19.zoom>1'));run('mapLakeSelect19("Lake Huron");chooseMapWreck19(50)');assert(elements.get('mapSelected19').innerHTML.includes('SS Regina'));
+assert(run('COURSE_RULES.every((r,i)=>Array.from({length:r.dives},(_,k)=>skillDrills(i,k)).flat().every(d=>d.kind!=="challenge"||stationRows19[d.title]?.length>=2))'));
+assert(run('skillQuestion19("Backup light awareness").prompt!==skillQuestion19("Backup light awareness").prompt'));
+run('menu();selected=sites.findIndex(s=>s.depth<50);plan(false);plannedBottom="ean32";renderPlan();while(forecast().waves>=5)exp.day++;equipped().forEach(id=>fills[id]=cylinderFill(id,true));fills.ean32={o:33,h:0,psi:3000}');
+assert(run('fillOK("ean32")'));run('fills.ean32.o=34');assert(!run('fillOK("ean32")'));run('fills.ean32.o=33;analyzed=new Set(equipped());buddyChecked=true;attemptEnterDive()');assert.equal(run('mode'),'playing');assert.equal(run('gasBy("ean32").o'),33);assert.equal(run('career.v19.lastBack'),'ean32');
+run('finish(false);menu();plan(false)');assert.equal(run('plannedBottom'),'ean32');assert.equal(run('loadCareer().v19.lastBack'),'ean32');
+run('menu();academyProgress.done[0]=4;academy();retakeMenu19(0)');assert(elements.get('panel').innerHTML.includes('Retake full course'));element('practiceRound19').value='1';elements.get('practice19').onclick();assert.equal(run('courseDone(0)'),1);assert.equal(run('missionCosts().payout'),0);
+enter();assert.equal(run('mode'),'playing');assert.equal(run('gasCheckKind182()'),'training');complete();assert(run('diveLog[0].practice'));assert(run('diveLog[0].success'));assert.equal(run('academyProgress.done[0]'),4);assert(elements.get('panel').innerHTML.includes('Original credential retained'));elements.get('next').onclick();
+run('retakeMenu19(0)');elements.get('fullRetake19').onclick();run('quizRight=quizzes[0].length;quizSummary()');elements.get('quizResultNext').onclick();assert.equal(run('courseDone(0)'),0);enter();complete();assert.equal(run('career.v19.retakes[0].round'),1);assert.equal(run('academyProgress.done[0]'),4);run('academy();retakeMenu19(0)');assert(elements.get('panel').innerHTML.includes('Resume full retake'));elements.get('resumeRetake19').onclick();assert.equal(run('courseDone(0)'),1);assert.equal(run('loadCareer().v19.retakes[0].round'),1);
+run('menu();selected=50;plan(false)');enter();run('extraDive.weather.night=false;extraDive.weather.visibility=55');assert(!run('darkness19()'));run('extraDive.weather.night=true');assert(run('darkness19()'));run('underwater();extraDive.weather.night=false;extraDive.weather.visibility=15');assert(run('darkness19()'));run('underwater();finish(false)');
+run('stopQueue=[{gas:"ean50"},{gas:"ean50"},{gas:"oxygen"}]');assert.equal(run('decoKey19(stopQueue[0],0)'),run('decoKey19(stopQueue[1],1)'));assert.notEqual(run('decoKey19(stopQueue[1],1)'),run('decoKey19(stopQueue[2],2)'));
+console.log('v1.9 tests passed: chart, SS Regina, all practical question variants, measured gas tolerance, back gas memory, free practice/retake progress and reload, darkness, same-gas stop checkpoint grouping.');

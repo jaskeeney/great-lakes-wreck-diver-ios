@@ -39,6 +39,8 @@ for file in ["AppDelegate.swift", "SceneDelegate.swift"]:
 assert project.count("PRODUCT_BUNDLE_IDENTIFIER = com.keeneydiving.deepblue;") == 2
 version = json.loads((root / "package.json").read_text())["version"]
 assert re.findall(r"MARKETING_VERSION\s*=\s*([^;]+);", project) == [version, version]
+assert re.findall(r'TARGETED_DEVICE_FAMILY\s*=\s*"([^"]+)";', project) == ["1,2", "1,2"]
+assert info["UISupportedInterfaceOrientations~ipad"] == ["UIInterfaceOrientationPortrait"]
 config = json.loads((root / "capacitor.config.json").read_text())
 assert config["appId"] == "com.keeneydiving.deepblue"
 assert config["server"] == {"hostname":"localhost","iosScheme":"capacitor"}

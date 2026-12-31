@@ -30,7 +30,7 @@ p['UIApplicationSceneManifest']={
 with plist.open('wb') as f: plistlib.dump(p,f)
 project=root/'ios/App/App.xcodeproj/project.pbxproj'
 s=project.read_text()
-s=re.sub(r'TARGETED_DEVICE_FAMILY\s*=\s*[^;]+;', 'TARGETED_DEVICE_FAMILY = 1;',s)
+s=re.sub(r'TARGETED_DEVICE_FAMILY\s*=\s*[^;]+;', 'TARGETED_DEVICE_FAMILY = "1,2";',s)
 version=json.loads((root/'package.json').read_text())['version']
 if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version): raise ValueError('Invalid marketing version')
 s=re.sub(r'MARKETING_VERSION\s*=\s*[^;]+;', f'MARKETING_VERSION = {version};',s)
@@ -50,4 +50,4 @@ if splashset.exists():
     files=json.loads((splashset/'Contents.json').read_text()).get('images',[])
     for e in files:
         if e.get('filename'): shutil.copy(root/'assets/Launch.png',splashset/e['filename'])
-print('Configured iPhone-only app, icon, launch artwork and display name.')
+print('Configured iPhone and iPad app, icon, launch artwork and display name.')

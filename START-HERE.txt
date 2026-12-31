@@ -1,4 +1,4 @@
-GREAT LAKES WRECK DIVER — VERSION 1.8.2
+GREAT LAKES WRECK DIVER — VERSION 1.9.0
 Update for Jason's EXISTING GitHub / Codemagic / App Store Connect app.
 This is unsigned source, not an IPA. Your current TestFlight build is unchanged.
 
@@ -13,17 +13,17 @@ WINDOWS: PUBLISH THIS UPDATE
    repository, copy the extracted contents into the clone, commit and push.
 3. Confirm www/index.html, package.json, codemagic.yaml and ios/App/App.xcodeproj
    are at their existing paths. Commit directly to main with message "Version
-   1.8.2 - academy gas lessons, pressure checks and air sharing".
+   1.9.0 - expedition map, practice retakes, gas management and iPad".
 4. In Codemagic > Applications > great-lakes-wreck-diver-ios, click Start new
    build. Branch main; workflow Great Lakes Wreck Diver iOS - TestFlight.
    Existing signing certificate, profile and App Store Connect integration
-   remain valid. No new App ID or API key required. Build version is 1.8.2 and uses
+   remain valid. No new App ID or API key required. Build version is 1.9.0 and uses
    Codemagic's BUILD_NUMBER. Wait for Publishing to report successful upload.
 5. App Store Connect > Great Lakes Wreck Diver > TestFlight > iOS.
-   Wait for Version 1.8.2 to process. Review any compliance messages honestly,
+   Wait for Version 1.9.0 to process. Review any compliance messages honestly,
    including SDK changes. Add the new build to your existing Beta Testers group.
-   Install/update from TestFlight on your iPhone. Test before external release.
-6. For friends, add Version 1.8.2 to the external group, complete any review
+   Install/update from TestFlight on iPhone and iPad. Test before external release.
+6. For friends, add Version 1.9.0 to the external group, complete any review
    prompts and notify testers. Apple may require another beta review. Your old
    build and existing public invitation link can remain in place.
 7. For eventual public App Store release, complete privacy, rights, age rating,
@@ -37,13 +37,36 @@ NATIVE STARTUP COMPATIBILITY (retained from 1.7.2)
 - Keeps the same app identifier, web origin and game save keys.
 - The build preparation script now reads the marketing version from
   package.json instead of hardcoding 1.7.
-- Install the new TestFlight build as an update over 1.8.1; do not delete the old app
+- Install the new TestFlight build as an update over 1.8.2; do not delete the old app
   first, as that can erase locally saved progress.
 - Test launch on the iPhone 13 (iOS 27.3.1) and iPhone 14 Pro (iOS 26.7.3),
   then background/resume, verify saved progress, and test optional ads.
   No iOS SDK/device build has been performed in this workspace.
 
-NEW IN 1.8.2
+NEW IN 1.9.0
+- Native iPhone and iPad portrait support, with larger tablet game controls.
+- Redesigned interactive Great Lakes chart: generalized shoreline shapes, zoom,
+  drag, lake filters, survey markers, history and direct dive selection.
+- SS Regina (Lake Huron) added as the 51st wreck, with history and inverted hull.
+- Retained compatible last-used back and deco gases; combined mix and pressure
+  verification for a stage-gas switch; no duplicate checks for same-gas stops.
+- Independent ±1 percentage-point simulated oxygen and helium analyzer tolerance
+  for mixed gases. The accepted analyzed team blend is used in the game computer.
+- Required back-gas pressure checks on all training and technical dives.
+- Rescue Diver recommended, not mandatory, before Intro to Tech.
+- Original scenario-specific practical questions with alternating variants;
+  randomized answers and a functional backup-light activation exercise.
+- Nearly black underwater scene in night, limited-visibility and overhead dives,
+  with directional light beams from the diver and buddy.
+- Free theory review, individual practice and full retakes of earned credentials;
+  the original credential remains earned, with no repeat graduation payout.
+- Map markers are approximate game regions. No real navigation or dive planning.
+- Source checks and game logic regression suite passed; the new iPad layout has
+  been configured and canvas-tested, but not installed on a real iPad.
+- TestFlight criteria: allow iPad as well as iPhone if you use device filters.
+  App Store Connect may require iPad screenshots for the public release.
+
+RETAINED FROM 1.8.2
 - Interactive Open Water pressure-monitoring and Computer Nitrox NDL lessons.
 - NDL explanation available underwater via the separate ? button.
 - Mandatory GAS confirmations before descent, at Open Water stations,
