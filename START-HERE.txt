@@ -1,4 +1,4 @@
-GREAT LAKES WRECK DIVER — VERSION 1.9.0
+GREAT LAKES WRECK DIVER — VERSION 1.10.0
 Update for Jason's EXISTING GitHub / Codemagic / App Store Connect app.
 This is unsigned source, not an IPA. Your current TestFlight build is unchanged.
 
@@ -13,17 +13,17 @@ WINDOWS: PUBLISH THIS UPDATE
    repository, copy the extracted contents into the clone, commit and push.
 3. Confirm www/index.html, package.json, codemagic.yaml and ios/App/App.xcodeproj
    are at their existing paths. Commit directly to main with message "Version
-   1.9.0 - expedition map, practice retakes, gas management and iPad".
+   1.10.0 - experience, diver art, presets and autosave".
 4. In Codemagic > Applications > great-lakes-wreck-diver-ios, click Start new
    build. Branch main; workflow Great Lakes Wreck Diver iOS - TestFlight.
    Existing signing certificate, profile and App Store Connect integration
-   remain valid. No new App ID or API key required. Build version is 1.9.0 and uses
+   remain valid. No new App ID or API key required. Build version is 1.10.0 and uses
    Codemagic's BUILD_NUMBER. Wait for Publishing to report successful upload.
 5. App Store Connect > Great Lakes Wreck Diver > TestFlight > iOS.
-   Wait for Version 1.9.0 to process. Review any compliance messages honestly,
+   Wait for Version 1.10.0 to process. Review any compliance messages honestly,
    including SDK changes. Add the new build to your existing Beta Testers group.
    Install/update from TestFlight on iPhone and iPad. Test before external release.
-6. For friends, add Version 1.9.0 to the external group, complete any review
+6. For friends, add Version 1.10.0 to the external group, complete any review
    prompts and notify testers. Apple may require another beta review. Your old
    build and existing public invitation link can remain in place.
 7. For eventual public App Store release, complete privacy, rights, age rating,
@@ -43,7 +43,27 @@ NATIVE STARTUP COMPATIBILITY (retained from 1.7.2)
   then background/resume, verify saved progress, and test optional ads.
   No iOS SDK/device build has been performed in this workspace.
 
-NEW IN 1.9.0
+NEW IN 1.10.0
+- Air, nitrox and oxygen always read 0% helium. No helium label field for
+  non-helium gases. Helium-containing mixes retain analyzer checks and tolerance.
+- Smooth directional lighting from the entrance into the wreck; dark night
+  and low-visibility dives retain near-black light-beam masks.
+- Original flat vector divers with horizontal cylinders, double/stage rig
+  details, suit differences, clipped-away octopus, smooth trim and kick animation.
+- Compact mission-complete navigation: sites, academy, wallet/locker and log.
+- Repeat or save named configuration presets, select saved buddies, generate
+  fresh fills, review gear checklist. Normal eligibility and checks still apply.
+- Procedural offline breathing and bubble audio; supported-device haptic alerts;
+  independently adjustable audio, haptics, handedness, text and swim sensitivity.
+- Expanded game computer, net earnings in logbook, simulated career achievements,
+  used equipment marketplace and individual buddy progression.
+- Seasons affect game temperatures; more mission assignments and winter fictional
+  ice overhead practice (not real ice-diving training).
+- Automatically saves in-progress dives approximately every two game seconds and on
+  backgrounding; resumes paused after reopening; does not charge mission costs twice.
+- Native iOS build still needs signing and real-device testing. See changelog.
+
+RETAINED FROM 1.9.0
 - Native iPhone and iPad portrait support, with larger tablet game controls.
 - Redesigned interactive Great Lakes chart: generalized shoreline shapes, zoom,
   drag, lake filters, survey markers, history and direct dive selection.

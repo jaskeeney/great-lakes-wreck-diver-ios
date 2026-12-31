@@ -320,3 +320,24 @@ run('retakeMenu19(0)');elements.get('fullRetake19').onclick();run('quizRight=qui
 run('menu();selected=50;plan(false)');enter();run('extraDive.weather.night=false;extraDive.weather.visibility=55');assert(!run('darkness19()'));run('extraDive.weather.night=true');assert(run('darkness19()'));run('underwater();extraDive.weather.night=false;extraDive.weather.visibility=15');assert(run('darkness19()'));run('underwater();finish(false)');
 run('stopQueue=[{gas:"ean50"},{gas:"ean50"},{gas:"oxygen"}]');assert.equal(run('decoKey19(stopQueue[0],0)'),run('decoKey19(stopQueue[1],1)'));assert.notEqual(run('decoKey19(stopQueue[1],1)'),run('decoKey19(stopQueue[2],2)'));
 console.log('v1.9 tests passed: chart, SS Regina, all practical question variants, measured gas tolerance, back gas memory, free practice/retake progress and reload, darkness, same-gas stop checkpoint grouping.');
+// 1.10 experience and continuity regression checks.
+run('menu();earned=courses.map((_,i)=>i);career.gear=GEAR.map(g=>g.id);career.balance=100000;selected=sites.findIndex(s=>s.depth<50);plan(false);plannedBottom="ean32";fills.ean32={o:32,h:0,psi:3000};analyzeCylinder("ean32")');
+assert(!elements.get('panel').innerHTML.includes('id="hValue"'));assert(elements.get('panel').innerHTML.includes('id="oValue"'));element('oValue').value='32';elements.get('verifyGas').onclick();assert(run('analyzed.has("ean32")'));
+assert(run('gases.filter(g=>g.h===0).every(g=>Array.from({length:100},()=>cylinderFill(g.id).h).every(h=>h===0))'));
+run('fills.ean32.h=1');assert(!run('fillOK("ean32")'));run('fills.ean32.h=0');
+run('analyzeCylinder(gases.find(g=>g.h>0).id)');assert(elements.get('panel').innerHTML.includes('id="hValue"'));
+run('plannedBottom="ean32";renderPlan();openPresets110()');elements.get('savePreset110_1').onclick();assert(run('ux110.presets.Recreational.bottom==="ean32"'));run('plannedBottom="air";openPresets110()');elements.get('loadPreset110_1').onclick();assert(run('plannedBottom==="ean32"&&analyzed.size===0&&!buddyChecked'));
+run('openBuddies110()');element('newBuddy110').value='Jordan';elements.get('addBuddy110').onclick();assert.equal(run('buddyName'),'Jordan');assert(run('ux110.buddies.Jordan.success===0'));
+run('ux110.season="Winter"');assert.equal(run('forecast().season'),'Winter');assert(run('missionKinds.includes("Winter ice overhead practice")'));
+run('ux110.season="Summer";chosenMission=0;plan(false)');enter();assert.equal(run('mode'),'playing');
+run('penetrationMode="limited";extraDive.weather.night=false;extraDive.weather.visibility=55;p.y=695;p.x=610');const a=run('penetrationShade110()');run('p.x=800');const b=run('penetrationShade110()');run('p.x=1000');const c=run('penetrationShade110()');assert.equal(a,0);assert(b>0&&c>b);run('underwater()');
+run('penetrationMode="exterior";p.x=540;elapsed=10;photos=[true,false,false];saveDive110(true);saveCareer()');const savedBalance=run('career.balance'),savedGas=run('tank[activeGas]');
+const restored110={...sandbox,window:undefined,Math:Math,requestAnimationFrame(){}};restored110.window=restored110;vm.createContext(restored110);
+for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[1],restored110);
+const r110=s=>vm.runInContext(s,restored110);
+assert(elements.get('panel').innerHTML.includes('Continue your dive?'));assert(r110('resumeDive110()'));assert.equal(r110('mode'),'paused');assert.equal(r110('career.balance'),savedBalance);assert.equal(r110('tank[activeGas]'),savedGas);assert(r110('photos[0]'));assert.equal(r110('elapsed'),10);
+elements.get('finishMenu').insertAdjacentHTML=(where,html)=>elements.get('panel').innerHTML+=html;
+r110('finish(false)');assert(!storage.has('greatLakesActiveDive110'));assert(elements.get('panel').innerHTML.includes('finishAcademy110'));assert(elements.get('panel').innerHTML.includes('finishWallet110'));elements.get('finishAcademy110').onclick();assert(elements.get('panel').innerHTML.includes('Dive academy'));
+r110('career.gear=career.gear.filter(id=>id!=="bc");openUsed110("menu")');elements.get('used110_bc').onclick();assert(r110('career.gear.includes("bc")'));assert.equal(r110('gearCondition("bc")'),75);
+r110('openSettings110()');elements.get('setting110_left').checked=true;elements.get('setting110_left').onchange();assert(r110('settings110.left'));
+console.log('v1.10 tests passed: helium-free analyzer, helium-containing analyzer, reusable presets and fresh verification, saved buddy, seasons/extra missions, gradual light, avatar drawing, cold restart checkpoint with identical gas and wallet, completion navigation, used equipment and settings.');

@@ -1,0 +1,15 @@
+.finishGrid110,.quick110{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.finishGrid110 .secondary,.quick110 .secondary{margin:0;min-height:48px;padding:10px 8px;text-align:center;line-height:1.25;font-size:13px}
+.quick110{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+.quick110 .secondary{font-size:12px}
+.setting110,.preset110{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #668c8344;padding:13px 0}
+.setting110 input[type=checkbox]{accent-color:#acd5a2;width:24px;height:24px}
+#sensitivity110{width:100%;accent-color:#acd5a2;margin:12px 0 18px}
+.preset110>div{min-width:0;flex:1}.preset110 small{display:block;font-size:11px;color:#a8c8c1;margin-top:4px}.preset110 button{width:auto;margin:0;padding:8px 10px}
+.season110{display:flex;align-items:center;gap:10px;margin:6px 0}.season110 select{flex:1;padding:6px;margin:0}
+#detail110,#tts110{font-size:10px;color:#beded5}#tts110:empty{display:none}.ascentTrack110{height:3px;background:#2d494c;border-radius:4px;margin:3px 0;overflow:hidden}.ascentTrack110 i{display:block;height:100%;width:0;background:#acd69e}
+body.left110 #controls #joy{left:auto;right:max(14px,env(safe-area-inset-right))}body.left110 #controls .actions{right:auto;left:max(14px,env(safe-area-inset-left));align-items:flex-start}body.left110 #controls .utility,body.left110 #controls .routeActions,body.left110 #controls .contextActions{justify-content:flex-start}
+body.large110 #panel{font-size:1.1rem}body.large110 #panel p,body.large110 #panel .choice small{font-size:1rem}body.large110 #hud .objective #task{font-size:13px}body.large110 .readout label{font-size:11px}
+@media(min-width:700px){#panel{max-width:650px}.v18wrap{max-width:680px}#controls #joy{width:155px;height:155px}#controls .actions{width:250px}#hud .objective,#computer{max-width:700px;margin-left:auto;margin-right:auto}.finishGrid110 .secondary{font-size:15px;min-height:55px}}
+
+.gallery110{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}.capture110{min-width:0;background:#183a3c;border:1px solid #63898077;border-radius:8px;overflow:hidden;padding-bottom:5px}.capture110 svg{width:100%;display:block}.capture110 small,.capture110 span{display:block;padding:3px 5px 0;font-size:10px;overflow-wrap:anywhere}.capture110 span{color:#c8e5b1}.capture110.missed110{opacity:.55}.capture110.missed110 span{color:#c8d5cf}
