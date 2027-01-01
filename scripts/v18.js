@@ -144,7 +144,7 @@ function openWreckCatalog18(status=siteStatus18){
  $('catalogClose').onclick=$('catalogBack').onclick=closePanel;for(let k of ['all','surveyed','remaining'])$('catalog_'+k).onclick=()=>openWreckCatalog18(k);$('catalogLake').onchange=()=>{lakeFilter=$('catalogLake').value;openWreckCatalog18()};document.querySelectorAll('[data-wreck18]').forEach(b=>b.onclick=()=>{selected=+b.dataset.wreck18;renderDashboard18();viewModel()});
 }
 function renderDashboard18(){
- if(mode==='menu')training=null;let s=sites[selected],h=HISTORY18[selected];career.v18.selected=selected;saveCareer();
+ let s=sites[selected],h=HISTORY18[selected];career.v18.selected=selected;saveCareer();
  $('record').innerHTML='<strong>'+sites.filter((s,i)=>completed[i]).length+' / '+sites.length+'</strong><small>Wrecks surveyed ›</small>';
  $('certCount').textContent=earned.length+' / '+courses.length+' credentials';$('certStatus').textContent=earned.length?courses[earned[earned.length-1]].name:'Student diver';
  $('selectedWreckName').textContent=s.name;$('selectedWreckMeta').textContent=s.lake+' · '+(s.depthLabel||s.depth+' ft')+' · '+(h[1]||s.year||'Loss date unknown');$('selectedWreckHistory').textContent=h[4];$('selectedWreckReq').textContent=(completed[selected]?'✓ Surveyed · ':'')+(siteEligible(selected)?'Ready to dive':'🔒 '+requiredCertLabel(selected));$('start').textContent=siteEligible(selected)?'Plan dive':'Earn required certification';

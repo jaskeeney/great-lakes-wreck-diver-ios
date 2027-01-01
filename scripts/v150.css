@@ -1,0 +1,18 @@
+/* Match the established deep-teal iOS game. New screens use the existing panel and button system. */
+.card150{display:flex;flex-direction:column;gap:9px}
+.card150 small,.equipment141 small{display:block;line-height:1.4;overflow-wrap:anywhere}
+.card150 .v18progress{margin:2px 0 7px}
+.v150links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v150links button,.card150 button{min-height:44px;white-space:normal}
+.credential150{display:grid;gap:10px;margin:12px 0;padding:18px;border:1px solid #78938a;border-radius:14px;background:linear-gradient(135deg,#25494c,#122f36);color:#e1ecdf}
+.credential150>b{font-size:1.16em}.credential150 small{color:#bfd0c5;letter-spacing:.02em}
+.route150{display:flex;align-items:center;gap:12px;margin:8px 0}.route150>div{flex:1;min-width:0}
+.routeDot150{width:30px;height:30px;border:1px solid #99b69e;border-radius:50%;display:grid;place-items:center;color:#d4e8a2;font-weight:bold;flex-shrink:0}
+@media (min-width:700px){
+ #panel{width:min(760px,91vw);max-width:min(760px,91vw)}
+ #panel .planMeta{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v150links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panel .card150{padding:18px}
+ #panel .credential150{max-width:100%}
+}
+@media (max-width:370px){.v150links{grid-template-columns:1fr}}

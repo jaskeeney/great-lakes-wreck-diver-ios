@@ -81,3 +81,25 @@ Windows preview: double-click www/index.html in a desktop browser. This is usefu
 - [ ] Verify CCR depth limits, required simulated status check, new fault/return paths, persistent stats and equipment color.
 - [ ] Verify separate CCR statistics, presets, auto equipment selection, search, extra business work orders and maintenance reminders.
 - [ ] Confirm 41 credentials required for newly unlocked Fitzgerald ROV; already completed memorial reward remains permanent.
+
+## v1.14.1 charter and owned-equipment regression
+- [ ] Select a 150-ft wreck as the last catalog site, then resume first Divemaster practical via Academy.
+- [ ] Use a rough-weather day; verify postponement identifies Divemaster, practical 1 / 10, 60 ft.
+- [ ] Background/resume the app while the postponement is open. Tap the next training charter.
+- [ ] Confirm 60-ft Divemaster briefing is retained, analyzed cylinders are retained, buddy check is renewed, and no extra fee is assessed.
+- [ ] Finish practical and verify exactly one Divemaster practical is credited in Academy and the log.
+- [ ] Fully owned, serviceable selected kit: Owned equipment, no rental preference or rental surcharge. Partial equipment: Mixed equipment. Blocked owned gear: Maintenance required; reserved replacement: Mixed equipment.
+- [ ] Repeat ordinary weather rebooking and CCR practical rebooking.
+
+## v1.15 Expedition & Business Expansion
+- [ ] Update normally over v1.14.1; verify wallet, certifications, equipment, receipts, surveys, logs, presets, favorite sites and current dive checkpoint survive.
+- [ ] Enter the Expedition & progression hub; all new routes and Back buttons work.
+- [ ] Accept a multi-day campaign; plan its assigned mission. Alter mission: entry is blocked without charge. Reload it; complete first leg, restart app, retry a failed leg, complete last leg. Verify reward, expedition ribbon and no duplicate claim.
+- [ ] Photogrammetry: hold steady at both capture stations, signal team at midpoint; severe silt blocks capture. Mastery increases only for distinct successful objective types.
+- [ ] Reserve two charters. Start earliest in adverse weather. Confirm same site/compatible setup, date advances, fresh gas/buddy checks, no fee until entry. Resume checkpoint, finish, and cancel a second reservation.
+- [ ] First Divemaster practical remains at 60 ft despite a previously selected 150-ft wreck, background/resume and weather rebooking.
+- [ ] Hire staff and build shop facilities; schedule jobs, confirm staffing limits, expenses, simulated due day, gross revenue and exactly-once collection. Existing passive profit and branches remain.
+- [ ] Complete monthly/lifetime goals; claim once. Level continues beyond 100. Review digital virtual credentials, refresher and upcoming course objectives.
+- [ ] Save a custom setup, load compatible version, reject incompatible setup, verify fresh checks. Confirm actual used-kit dives/time, maintenance and rental states.
+- [ ] Search logs, view reports, favorite and repeat a site. Inspect game oxygen/thermocline/current/CCR scrubber display.
+- [ ] Verify optional capture audio, haptic feedback on supported iPhone, and silent mode/preferences. Check iPad portrait panel for clipping, keyboard, scroll and control hit areas.

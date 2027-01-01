@@ -90,12 +90,12 @@ private final class DiveHapticHandler: NSObject, WKScriptMessageHandler {
                                didReceive message: WKScriptMessage) {
         guard message.name == "diveHaptic", message.frameInfo.isMainFrame,
               let level = message.body as? String,
-              ["critical", "warning"].contains(level),
+              ["critical", "warning", "success"].contains(level),
               Date().timeIntervalSince(last) > 0.5 else { return }
         last = Date()
         DispatchQueue.main.async {
             let feedback = UINotificationFeedbackGenerator()
-            feedback.notificationOccurred(level == "critical" ? .error : .warning)
+            feedback.notificationOccurred(level == "critical" ? .error : (level == "success" ? .success : .warning))
         }
     }
 }

@@ -1,0 +1,12 @@
+v1.15 — Expedition & Business Expansion
+
+• Multi-day research and mystery expeditions, photogrammetry, wreck mastery and expedition ribbons.
+• Charter calendar, compatible saved loadouts and automatic weather rebooking.
+• Dive shop staff, facilities, class/charter/service scheduling and income/expense tracking.
+• Unlimited levels, lifetime milestones and optional monthly challenges.
+• Virtual credential wallet, practical objectives, refresher access and instructor reports.
+• Variable current, thermocline, game-only CNS and CCR scrubber displays.
+• Named setups, owned gear usage, maintenance, favorite/quick repeat dives and searchable log.
+• Extra sound/haptic feedback and iPad portrait layout.
+
+Please test upgrading without deleting the app, the first Divemaster practical after weather cancellation, fully owned equipment at $0 rental cost, completing all three expedition legs, collecting a shop job only once, and app restart/resume. Test on both iPhone and iPad.
