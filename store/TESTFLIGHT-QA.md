@@ -64,3 +64,20 @@ Windows preview: double-click www/index.html in a desktop browser. This is usefu
 - Enable and disable weekly reminders. Check iOS authorization and scheduled notification; deny permission and ensure the game remains playable.
 - On two iOS devices using the same iCloud Drive folder: publish from one, review from the other, confirm the preview, restore and compare. Try offline and unavailable folder; never overwrite progress silently.
 - Test verified StoreKit purchases, restore and offline relaunch in TestFlight. Existing product IDs and reward ads are unchanged. Native store configuration must be completed in App Store Connect.
+
+## v1.13.0
+- [ ] Confirm the 12 fictional deep wrecks and the Fitzgerald ROV mission appear under Deep wreck expeditions, with credential and experience gates.
+- [ ] Verify 37/37 certifications permanently unlock Fitzgerald, and the ROV can scan three exterior stations and return to the recovery point. Confirm first-time cash/XP/achievement cannot be awarded twice.
+- [ ] Verify separate extreme-depth diver survey missions use abstract reserves and return checkpoints, record in the expedition journal, can resume, and honor equipment service/rental requirements.
+- [ ] Verify all six new standard-engine deep wrecks plan and load, and rewards are one-time.
+- [ ] Swim close to the game bottom; check visible sediment gradually builds into a siltout, HUD warning appears, and surveys wait for visibility recovery. Check visibility clears after moving away and sediment is recorded in dive log.
+- [ ] Check Open Water theory includes silt disturbance and third practical includes clear-water buoyancy hover.
+- [ ] Retest all three Explore buttons, existing save migration and daily shop income.
+
+## v1.14.0
+- [ ] On a 5 ft game wave forecast, tap Take next available charter; confirm no fee, retained wreck/setup/analyzed cylinders, changed forecast and fresh buddy confirmation. Confirm multi-dive charter preserves index and paid fee.
+- [ ] Verify all five CCR certificates and 41 total. Air Diluent can enter without owning a unit; advanced courses must own a qualified serviceable unit; financing is allowed, renting is not.
+- [ ] Buy three configurations independently; appearance, saved selection, component percentages, scheduled service and crossover persist. Confirm zero or low component state blocks entry until service, or permitted rental.
+- [ ] Verify CCR depth limits, required simulated status check, new fault/return paths, persistent stats and equipment color.
+- [ ] Verify separate CCR statistics, presets, auto equipment selection, search, extra business work orders and maintenance reminders.
+- [ ] Confirm 41 credentials required for newly unlocked Fitzgerald ROV; already completed memorial reward remains permanent.

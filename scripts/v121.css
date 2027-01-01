@@ -1,0 +1,19 @@
+
+/* v1.12.1: home shortcuts live outside .panel, so style explicitly for iOS. */
+.homeAction121{
+  -webkit-appearance:none;appearance:none;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;min-width:0;min-height:48px;margin:0;padding:12px 11px;
+  border:1px solid var(--action-border);border-left:4px solid var(--action-accent);
+  border-radius:11px;background:var(--action-bg);color:var(--action-text);
+  font:inherit;font-size:13px;font-weight:750;line-height:1.35;text-align:left;
+  white-space:normal;box-shadow:none;
+}
+.homeAction121 .homeLabel121{flex:1;min-width:0;overflow-wrap:anywhere}
+.homeAction121 .homeArrow121{flex:none;color:var(--action-accent);font-size:20px;line-height:1}
+#homeExpedition120{--action-bg:#173d37;--action-border:#548477;--action-accent:#a9d8ad;--action-text:#ecf7e8}
+#travelHome111{--action-bg:#183846;--action-border:#507987;--action-accent:#a6d5e7;--action-text:#e8f4f9}
+#storeHome111{--action-bg:#3b3528;--action-border:#847550;--action-accent:#e4c88a;--action-text:#ffefd3}
+.homeAction121:active{filter:brightness(1.17)}
+.homeAction121:focus-visible{outline:3px solid var(--action-accent);outline-offset:3px}
+body.large110 .homeAction121{font-size:1rem}

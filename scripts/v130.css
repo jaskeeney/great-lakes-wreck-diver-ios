@@ -1,0 +1,28 @@
+/* Deep expeditions: consistent game palette, large touch targets, two clearly distinct modes. */
+.deepHero130{background:linear-gradient(130deg,#183941,#10252d);border:1px solid #64887d88;border-radius:14px;padding:13px;margin:10px 0}
+.deepHero130 h3{margin:0 0 5px;color:#d6e7b4}
+.deepHero130 p{margin:6px 0}
+.deepTier130{margin-top:17px;color:#c1d9cc;font-size:1rem}
+.deepCard130{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#17373e;color:#e5f2ed;border:1px solid #668781;border-radius:11px;padding:12px;min-height:52px;margin:7px 0;font:inherit;-webkit-appearance:none;appearance:none}
+.deepCard130 strong{display:block}
+.deepCard130 small{display:block;font-size:12px;margin-top:4px;color:#b1cec9}
+.deepCard130.locked130{background:#10282e;color:#a9c4c4;border-color:#46666c}
+.deepCard130 .deepStatus130{margin-left:auto;text-align:right;flex:none;font-size:12px;color:#c3dfb1}
+.deepCard130.legend130{background:#373729;border-color:#a29056;border-left:4px solid #dbbd70;color:#f2e8c9}
+.deepCard130.legend130 small,.deepCard130.legend130 .deepStatus130{color:#e6d4a4}
+.deepMini130{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.deepMini130>div{padding:8px;background:#0c242b;border:1px solid #536f71;border-radius:8px;font-size:12px;color:#b9d3d0}
+.deepMini130 b{display:block;font-size:16px;color:#f0f6e6;margin-top:3px}
+#deepMap130{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:480/350;border-radius:10px;border:1px solid #769f9188;background:#0a2530;margin:0 auto;touch-action:none}
+.deepDirections130{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:340px;margin:9px auto}
+.deepDirections130 button,.deepAction130{-webkit-appearance:none;appearance:none;background:#1f4049;border:1px solid #799b8b;border-radius:10px;color:#eef8e9;min-height:48px;font:inherit;font-weight:750;padding:8px;touch-action:manipulation}
+.deepDirections130 button:active,.deepAction130:active{background:#375e5d}
+.deepAction130{width:100%;background:#cce2a9;color:#142c2c;border-color:#cce2a9;margin:5px 0}
+.deepAction130:disabled{opacity:.5}
+#deepFeedback130{color:#cce1c4;min-height:2.5em;line-height:1.3;margin:7px 0;font-size:13px}
+#deepReturn130{color:#a6c9ca;font-size:12px;margin:6px 0}
+.deepLegend130{font-size:11px;color:#a2c0bf;text-align:center;margin:5px 0}
+.deepRecord130{border:1px solid #64877d88;border-radius:9px;padding:10px;margin:9px 0;background:#112c33}
+.deepRecord130 small{display:block;color:#b5cfca}
+
+#siltHUD130{font-size:11px;font-weight:750;color:#f1d9a1;margin-top:4px}#siltHUD130:empty{display:none}#siltHUD130.danger{color:#ffc0a8;font-weight:850}

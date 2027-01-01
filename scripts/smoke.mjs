@@ -12,8 +12,8 @@ sandbox.window=sandbox;
 vm.createContext(sandbox);
 for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[1],sandbox);
 const run=s=>vm.runInContext(s,sandbox);
-assert.equal(run('sites.length'),206);
-assert.equal(run('courses.length'),37);
+assert.equal(run('sites.length'),212);
+assert.equal(run('courses.length'),41);
 assert.equal(run('siteEligible(0)'),false);
 assert.equal(run('career.balance'),1000);
 assert.equal(run('courseCost(0)'),999);
@@ -39,7 +39,7 @@ run('plan(false);while(training===null&&forecast().waves>=5)exp.day++;equipped()
 assert.equal(run('mode'),'paused');
 run('menu(); viewModel();');
 assert(elements.get('panel').innerHTML.includes('OFFLINE WRECK ARCHIVE'));
-console.log('Mock DOM smoke checks passed: 206 sites, 37 courses, North Star entry, one-deco setup, course charge/retry, dock reward, charter charges, failed and successful payouts, no double payout, pause, offline archive.');
+console.log('Mock DOM smoke checks passed: 212 standard dive sites, 41 courses, North Star entry, one-deco setup, course charge/retry, dock reward, charter charges, failed and successful payouts, no double payout, pause, offline archive.');
 // Academy regression tests: depth boundary, stable IDs, tuition, training progression and failures.
 run('menu();earned=[];academyProgress={logged:0,deepLogged:0,done:{},theory:{}};career.paid=[];career.balance=500');
 assert.deepEqual(Array.from(run('COURSE_RULES.slice(0,35).map(r=>r.dives)')),[4,2,0,4,4,4,4,4,2,5,0,0,2,2,2,10,4,4,3,4,4,8,6,2,2,3,2,2,3,2,0,0,0,0,0]);
@@ -147,7 +147,7 @@ run('career.v18.coverage={pro:{tier:17,dues:10000,insurance:10000},boat:{dues:10
 elements.get('bizOrder_localCharter').onclick();assert(elements.get('panel').innerHTML.includes('Complete simulated order'));
 let savedRandom=run('Math.random');run('Math.random=()=>.99');elements.get('businessConfirm').onclick();
 assert.equal(run('businessStats("boat").tips'),216);assert.equal(run('businessStats("boat").profit'),1036);
-assert.equal(run('career.balance'),76036);assert.equal(run('completeBusinessOrder("localCharter")'),false);
+assert.equal(run('career.balance'),76036+150); // first eligible daily shop payoutassert.equal(run('completeBusinessOrder("localCharter")'),false);
 run('Math.random=()=>0;businessStats("boat").last=0;completeBusinessOrder("localCharter")');assert.equal(run('businessStats("boat").tips'),216);assert.equal(run('businessStats("boat").runs'),2);sandbox.Math.random=savedRandom;
 run('businessPanel("shop")');assert(elements.get('panel').innerHTML.includes('Service customer equipment'));
 assert.equal(run('completeBusinessOrder("serviceBatch")'),true);assert.equal(run('businessStats("shop").profit'),410);
@@ -173,8 +173,8 @@ console.log('v1.7 discounts and technician jobs passed');
 
 // v1.8-specific regression checks. Restore actual challenge logic.
 run('weekly18=weeklyTestBase;career.v18.weekly={week:Math.floor(career.v18.day/7),dives:0,jobs:0,paid:true};career.v18.contract=null;career.v18.milestones={10:true,25:true,50:true,100:true}');
-assert.equal(run('HISTORY18.length'),206);
-assert.equal(run('courseBanks18.length'),37);
+assert.equal(run('HISTORY18.length'),212);
+assert.equal(run('courseBanks18.length'),41);
 assert(run('courseBanks18.slice(0,35).every(b=>b.length===24&&b.every(q=>new Set(q.slice(1)).size===3))'));
 assert(run('Object.values(jobBank18).every(b=>b.length===12)'));
 run('menu();openMore18()');elements.get('moreInfo').onclick();assert(elements.get('panel').innerHTML.includes('About & privacy'));
@@ -308,7 +308,7 @@ assert(vm.runInContext('career.v182.lastDeco!==null',restarted));
 console.log('v1.8.2 tests passed: lessons, NDL help, pre-descent movement gate, station checks, tech arrival/entry/return/deco checks, persisted last deco gas and per-course incident limit, shared cylinders in both directions, practice without abort, emergency team return, no-donor game over, new-context save migration.');
 // 1.9 regression checks.
 run('menu();earned=courses.map((_,i)=>i);career.gear=GEAR.map(g=>g.id);career.balance=100000;openMap()');
-assert.equal(run('sites.length'),206);assert.equal(run('sites[50].name'),'SS Regina');assert.equal(run('lakeCount18("Lake Huron")[1]'),48);assert.equal(run('mapPins19.length'),51);
+assert.equal(run('sites.length'),212);assert.equal(run('sites[50].name'),'SS Regina');assert.equal(run('lakeCount18("Lake Huron")[1]'),48);assert.equal(run('mapPins19.length'),51);
 elements.get('mapPlus19').onclick();assert(run('mapView19.zoom>1'));run('mapLakeSelect19("Lake Huron");chooseMapWreck19(50)');assert(elements.get('mapSelected19').innerHTML.includes('SS Regina'));
 assert(run('COURSE_RULES.every((r,i)=>Array.from({length:r.dives},(_,k)=>skillDrills(i,k)).flat().every(d=>d.kind!=="challenge"||stationRows19[d.title]?.length>=2))'));
 assert(run('skillQuestion19("Backup light awareness").prompt!==skillQuestion19("Backup light awareness").prompt'));
@@ -349,7 +349,7 @@ assert.equal(run('ORIGINAL_SITES111'),51);assert.equal(run('BASE_SITES111'),100)
 assert.equal(run('sites.filter(s=>s.adWreck).length'),50);
 assert.equal(run('sites.slice(0,BASE_SITES111).filter(s=>!s.adWreck).length'),50);
 assert.equal(run('sites.filter(s=>s.destination).length'),100);
-assert(run('destinations111.every(d=>d.sites.length===20)&&new Set(sites.map(s=>s.name+"|"+s.lake)).size===206'));
+assert(run('destinations111.every(d=>d.sites.length===20)&&new Set(sites.map(s=>s.name+"|"+s.lake)).size===212'));
 assert.equal(run('sites[legacyAdSite111].name'),'Nelson');assert(run('sites.filter(s=>s.adWreck).every(s=>s.depth>130)'));
 assert(run('destinations111.find(d=>d.id==="cave").sites.every(i=>requirements[i]===21)'));
 assert.equal(run('products111.find(p=>p.id==="vacation.worldwide").price'),'$9.99');
@@ -441,12 +441,117 @@ run('menu();v120.contract=contracts120()[0];selected=v120.contract.site;plan(fal
 run('menu();career.gear=career.gear.filter(i=>i!=="liftbag");v120.loans={};career.balance=10000');assert(run('financeGear120("liftbag")'));let due120=run('loanBalance120()');assert(due120>0);assert(!run('tradeGear120("liftbag")'));run('careerTx(100,"Test award")');assert.equal(run('loanBalance120()'),due120-15);assert(run('repayGear120("liftbag",loanBalance120())'));assert(run('tradeGear120("liftbag")'));assert(!run('tradeGear120("liftbag")'));
 run('v120.insuranceUntil=0');assert(run('buyInsurance120()'));assert.equal(run('treatmentCost120()'),500);assert(!run('buyInsurance120()'));run('v120.insuranceUntil=0');assert.equal(run('treatmentCost120()'),2500);
 run('menu();v120.rig="sidemount";selected=0;plan(false);chosenMission=0;career.gear=GEAR.map(g=>g.id);');assert(run('equipped().includes("side120")'));enter();assert.equal(run('mode'),'playing');assert.equal(run('currentRig120()'),'sidemount');assert(run('tank.side120>0'));run('p.y=water+10;switchShared182("side120")');assert.equal(run('activeGas'),'side120');let left120=run('tank[plannedBottom]'),right120=run('tank.side120');run('drainPlayer182(1,1)');assert.equal(run('tank[plannedBottom]'),left120);assert(run('tank.side120')<right120);run('elapsed=5;finish(false);menu()');
-run('v120.rig="ccr";selected=0;plan(false);chosenMission=0');assert(run('equipped().includes("bail120")'));enter();assert.equal(run('mode'),'playing');assert.equal(run('currentRig120()'),'ccr');assert(run('extraDive.ccr120.loop===100'));run('tickExpansion(1)');assert(run('extraDive.ccr120.loop<100'));run('switchShared182("bail120")');assert(run('extraDive.loopOff120&&missionAbort'));assert(!run('canSwitch(plannedBottom)'));run('elapsed=5;finish(false);menu()');
+run('v120.rig="ccr";state140.unit="ccr";qualify140("ccr",36);selected=0;plan(false);chosenMission=0');assert(run('equipped().includes("bail120")'));run('confirmCCR140()');enter();assert.equal(run('mode'),'playing');assert.equal(run('currentRig120()'),'ccr');assert(run('extraDive.ccr120.loop===100'));run('tickExpansion(1)');assert(run('extraDive.ccr120.loop<100'));run('switchShared182("bail120")');assert(run('extraDive.loopOff120&&missionAbort'));assert(!run('canSwitch(plannedBottom)'));run('elapsed=5;finish(false);menu()');
 run('v120.rig="standard";selected=0;plan(false);chosenMission=10');enter();assert(run('extraDive.nav120'));assert.equal(run('extraDive.located120'),-1);run('p.x=targets[0].x;p.y=targets[0].y;tickExpansion(.1)');assert.equal(run('extraDive.located120'),0);run('elapsed=5;finish(false);menu()');
-run('v120.settings.units="metric";v120.settings.speed=1.25;saveCareer();openSettings120()');assert.equal(run('depth120(100)'),'30.5 m');assert.equal(run('pressure120(2900)'),'200 bar');assert.equal(run('speed120()'),1.25);run('openRecords120()');assert(elements.get('panel').innerHTML.includes('Personal bests'));assert.equal(run('JSON.parse(localStorage.getItem(CAREER_KEY)).v111.v120.settings.units'),'metric');assert.equal(run('snapshot111().version'),'1.12.0');
+run('v120.settings.units="metric";v120.settings.speed=1.25;saveCareer();openSettings120()');assert.equal(run('depth120(100)'),'30.5 m');assert.equal(run('pressure120(2900)'),'200 bar');assert.equal(run('speed120()'),1.25);run('openRecords120()');assert(elements.get('panel').innerHTML.includes('Personal bests'));assert.equal(run('JSON.parse(localStorage.getItem(CAREER_KEY)).v111.v120.settings.units'),'metric');assert.equal(run('snapshot111().version'),'1.14.0');
 console.log('v1.12 tests passed: XP and repeat-award protection, discovery records and unlock, challenge claims, two-dive charter and interval, contracts, equipment finance and trade-ins, simulated insurance, sidemount supply isolation, CCR bailout, navigation, units, records and persistent save.');
 run('menu();career.balance=200000;exp.business.boat=true;exp.business.shop=true;career.v18.coverage={pro:{tier:highestPro18(),dues:career.v18.day+100,insurance:career.v18.day+100},boat:{dues:career.v18.day+100,insurance:career.v18.day+100},shop:{dues:career.v18.day+100,insurance:career.v18.day+100}};v120.operations={};');
 assert(run('investBusiness120("boat","Captain")'));assert(run('investBusiness120("boat","Divemaster")'));assert(run('investBusiness120("boat","boats")'));let operating120=run('operation120("boat").net');let opBal120=run('career.balance');assert(run('runBusiness120("boat")'));assert.equal(run('career.balance'),opBal120+operating120);assert(!run('runBusiness120("boat")'));assert(run('investBusiness120("shop","Instructor")'));assert(run('investBusiness120("shop","Service Technician")'));assert(run('investBusiness120("shop","stock")'));assert(run('runBusiness120("shop")'));assert.equal(run('ops120("shop").stock'),4);
 run('menu();v120.charter.done=true;v120.rig="sidemount";selected=0;plan(false);chosenMission=0');enter();run('p.y=water+40;switchShared182("side120");elapsed=4;saveDive110(true)');assert(run('pendingDive110().extraDive.rig120==="sidemount"'));const sideGas120=run('tank.side120');run('resumeDive110()');assert.equal(run('currentRig120()'),'sidemount');assert.equal(run('tank.side120'),sideGas120);run('mode="playing";finish(false);menu()');
 assert.equal(run('exam18(36,8).length'),8);assert(run('skillDrills(36,0).length===3'));assert(run('Object.keys(v120.claimedContracts).length>=1'));assert(run('contracts120().every(c=>!v120.claimedContracts[c.id])'));
 console.log('v1.12 additional checks passed: fleet/staff/inventory operations, duplicate cooldown, independent supply resume, CCR quiz and skill availability, one claim per contract.');
+
+// v1.12.1: all three shortcuts keep their original navigation.
+run('menu();renderMenu()');
+assert(elements.get('progressHome120').innerHTML.includes('class="homeAction121" id="homeExpedition120"'));
+for(const id of ['travelHome111','storeHome111'])assert(html.includes('class="homeAction121" id="'+id+'"'));
+for(const [id,heading] of [['homeExpedition120','Expeditions &amp; progression'],['travelHome111','Travel Agency'],['storeHome111','Game store']]){
+  elements.get(id).onclick();
+  assert(elements.get('panel').innerHTML.toLowerCase().includes(heading.toLowerCase()),id+' opens '+heading);
+  run('closePanel()');
+}
+console.log('v1.12.1 checks passed: all three styled Explore shortcuts route correctly.');
+
+// v1.12.2: daily shop net profit is additive, capped, persisted and idempotent.
+run('menu();u112.debt=0;v120.loans={};career.balance=10000;exp.business.shop=false;v120.operations.shop={branches:0};Object.assign(shopDaily122,{seen:-1,paid:-1,active:false,rate:150,total:0,days:0,last:0,lastDays:0});');
+const shopDate122=d=>`new Date(2030,0,${d},12)`;
+const settle122=d=>run(`settleShopDaily122(${shopDate122(d)})`);
+assert.equal(settle122(1),0);assert.equal(run('career.balance'),10000);
+run('exp.business.shop=true;earned=Array.from({length:courses.length},(_,i)=>i);career.v18.coverage={pro:{tier:highestPro18(),dues:career.v18.day+100,insurance:career.v18.day+100},shop:{dues:career.v18.day+100,insurance:career.v18.day+100}}');
+assert.equal(settle122(4),150);assert.equal(run('career.balance'),10150);assert.equal(settle122(4),0);
+assert.equal(settle122(6),300);assert.equal(run('career.balance'),10450);
+assert.equal(settle122(30),1050);assert.equal(run('career.balance'),11500);
+assert.equal(settle122(28),0);assert.equal(settle122(30),0);
+run('v120.operations.shop.branches=3');assert.equal(settle122(30),0);assert.equal(run('shopRate122()'),300);
+assert.equal(settle122(31),300);assert.equal(run('career.balance'),11800);
+run('career.v18.coverage.shop.dues=0');assert.equal(settle122(32),0);assert(!run('shopDaily122.active'));
+run('career.v18.coverage.shop.dues=career.v18.day+100');assert.equal(settle122(35),300);assert.equal(run('career.balance'),12100);
+assert.equal(run('shopDaily122.total'),2100);assert.equal(run('shopDaily122.days'),12);assert.equal(run('JSON.parse(localStorage.getItem(CAREER_KEY)).v111.v120.shopDaily122.total'),2100);
+assert(run('career.ledger[0].label.includes("Dive shop daily profit")'));
+run('openCareerHub18()');assert(elements.get('panel').innerHTML.includes('Daily shop profit'));
+run('businessPanel("shop")');assert(elements.get('panel').innerHTML.includes('Daily shop profit'));
+run('businessDevelopment120("shop")');assert(elements.get('panel').innerHTML.includes('Daily shop profit'));
+run('businessDashboard112()');assert(elements.get('panel').innerHTML.includes('Daily shop profit'));
+assert.equal(run('career.balance'),12100);
+console.log('v1.12.2 tests passed: inactive and nonowner gates, first credit, duplicate-day prevention, missed-day catch-up and cap, branch scaling, clock rollback, coverage renewal, wallet ledger, persisted payout cursor and business UI.');
+
+// v1.13: appended historical IDs remain stable, deep tiers and permanent legendary unlock.
+run('menu();clearDive110();u112.recovery=0;u112.debt=0;v120.loans={};v120.rig="standard";v120.settings.units="imperial";career.balance=100000;deep130.fitzUnlocked=false;deep130.records={};deep130.scubaAwards={};deep130.log=[];deep130.run=null;earned=Array.from({length:40},(_,i)=>i);academyProgress.logged=99;career.gear=GEAR.map(g=>g.id)');
+assert.equal(run('DEEP_SCUBA_START130'),206);
+assert.equal(run('deepScuba130.length+remote130.length'),13);
+assert.equal(run('sites.length+remote130.length'),219);
+assert.equal(run('getRemote130("fitzgerald").depth'),530);
+assert(!run('sites.some(s=>s.name==="SS Edmund Fitzgerald")'));
+assert(run('siteEligible(DEEP_SCUBA_START130)'));assert(!run('siteEligible(DEEP_SCUBA_START130+4)'));assert(!run('remoteEligible130("ashen-keel")'));assert(!run('remoteEligible130("fitzgerald")'));
+run('academyProgress.logged=100');assert(run('siteEligible(DEEP_SCUBA_START130+5)'));assert(run('remoteEligible130("ashen-keel")'));assert(!run('remoteEligible130("last-horizon")'));
+run('academyProgress.logged=200');assert(run('remoteEligible130("last-horizon")'));
+assert(!run('fitzUnlock130()'));run('grantCourse(40)');assert(run('fitzUnlock130()'));assert.equal(run('certCount130()'),41);run('earned=earned.filter(i=>i!==40)');assert(run('fitzUnlock130()'));run('earned.push(40)');
+run('hub120()');assert(elements.get('panel').innerHTML.includes('Deep wreck expeditions'));elements.get('hubDeep130').onclick();assert(elements.get('panel').innerHTML.includes('SS Edmund Fitzgerald'));assert(elements.get('panel').innerHTML.includes('250 ft'));
+run('openCatalog111()');elements.get('catalogDeep130').onclick();assert(elements.get('panel').innerHTML.includes('Deep wreck expeditions'));
+// Standard game entry and first-time reward for the deepest normal scuba site.
+run('menu();selected=DEEP_SCUBA_START130+5;plan(false);chosenMission=0');assert(run('technical()&&siteEligible(selected)'));assert(run('modFeet(gasBy(plannedBottom))>active().depth'));
+enter();assert.equal(run('mode'),'playing');assert.equal(run('active().depth'),340);run('armed=true;buildStops()');assert(run('hadDeco112()'));run('stopIndex=stopQueue.length;cleared=stopQueue.length;photos=[true,true,true];extraDive.checks182={pre:true,arrival:true,entry:true,return:true};stopQueue.forEach((s,i)=>extraDive.checks182[decoKey19(s,i)]=true);extraDive.smb=true;extraDive.line=true;teamSignal=true;p.x=200;elapsed=5;finish(true)');assert(run('diveLog[0].success&&diveLog[0].deepBonus130===750'));assert(run('deep130.scubaAwards[DEEP_SCUBA_START130+5]'));
+run('menu();u112.recovery=0;u112.debt=0;v120.loans={};deep130.run=null;career.balance=100000');
+const rovb130=run('career.balance'),rovxp130=run('v120.xp'),rovlogs130=run('academyProgress.logged');
+assert(run('startRemote130("fitzgerald")'));assert(elements.get('panel').innerHTML.includes('Memorial ROV'));assert(!run('finishRemote130(true)'));assert(!run('actionDeep130()'));
+run('function testNavigate130(q){const r=deep130.run;for(let i=0;i<30&&r.x!==q.x;i++)moveDeep130(Math.sign(q.x-r.x),0);for(let i=0;i<30&&r.y!==q.y;i++)moveDeep130(0,Math.sign(q.y-r.y));if(r.x!==q.x||r.y!==q.y)throw Error("test checkpoint unreachable");}');
+run('testNavigate130(activeCheckpoint130(getRemote130(deep130.run.id),deep130.run).point);actionDeep130()');assert.equal(run('deep130.run.scans'),1);assert.equal(run('JSON.parse(localStorage.getItem(CAREER_KEY)).v111.v130.run.scans'),1);
+run('playDeep130()');assert.equal(run('deep130.run.scans'),1);
+run('for(let i=0;i<2;i++){testNavigate130(activeCheckpoint130(getRemote130(deep130.run.id),deep130.run).point);actionDeep130()}');assert.equal(run('deep130.run.scans'),3);assert.equal(run('activeCheckpoint130(getRemote130(deep130.run.id),deep130.run).type'),'return');
+run('testNavigate130(activeCheckpoint130(getRemote130(deep130.run.id),deep130.run).point);actionDeep130()');
+assert.equal(run('deep130.run'),null);assert(run('deep130.records.fitzgerald.done'));assert.equal(run('career.balance'),rovb130+50000);assert.equal(run('v120.xp'),rovxp130+2500);assert.equal(run('academyProgress.logged'),rovlogs130);
+assert(run('achievements110().some(([n,ok])=>n==="Legendary Explorer"&&ok)'));run('openLog()');assert(elements.get('panel').innerHTML.includes('Deep expedition journal'));elements.get('logDeep130').onclick();assert(elements.get('panel').innerHTML.includes('SS Edmund Fitzgerald'));
+run('startRemote130("fitzgerald");for(let i=0;i<4;i++){testNavigate130(activeCheckpoint130(getRemote130(deep130.run.id),deep130.run).point);actionDeep130()}');assert.equal(run('career.balance'),rovb130+50000);assert.equal(run('v120.xp'),rovxp130+2500);
+// Extreme diver uses game reserves and mandatory abstract return checkpoints, unlike ROV.
+run('for(const k of career.gear){exp.condition[k]=100;exp.service[k]=exp.missionCount}exp.condition.lights=0;academyProgress.logged=200');
+assert(!run('startRemote130("last-horizon")'));assert(run('startRemote130("last-horizon",true)'));assert(run('deep130.run.rented.includes("lights")'));
+run('for(let i=0;i<3;i++){testNavigate130(activeCheckpoint130(getRemote130(deep130.run.id),deep130.run).point);actionDeep130()}');assert.equal(run('activeCheckpoint130(getRemote130(deep130.run.id),deep130.run).type'),'gate');assert(!run('finishRemote130(true)'));
+run('for(let i=0;i<3;i++){testNavigate130(activeCheckpoint130(getRemote130(deep130.run.id),deep130.run).point);actionDeep130()}');assert(run('deep130.records["last-horizon"].done'));assert.equal(run('exp.condition.lights'),0);
+console.log('v1.13 deep checks passed: exact site counts, credential and logged-dive tiers, permanent Fitzgerald unlock, standard 340-ft game entry and deco, actual ROV controls/checkpoints, first-only reward, journal, extreme diver equipment rentals and mandatory abstract return checkpoints.');
+
+// Siltout starts with bottom proximity, clears away from the floor, blocks capture and is taught in OW.
+run('menu();selected=0;v120.rig="standard";plan(false);chosenMission=0');enter();run('p.y=FLOOR-220;p.vx=180;p.vy=0;extraDive.visBase120=65;extraDive.weather.visibility=65;for(let i=0;i<50;i++)tickExpansion(.05)');
+assert.equal(run('extraDive.bottomSilt130'),0);run('p.y=FLOOR-30;for(let i=0;i<100;i++)tickExpansion(.05)');assert(run('extraDive.bottomSilt130>=.95'));assert(run('extraDive.weather.visibility<=5'));assert(run('extraDive.siltouts130>=1'));run('updateHUD()');assert(elements.get('siltHUD130').textContent.includes('SILTOUT'));assert(!run('photos[0]'));run('setDrillComplete(0)');assert(!run('photos[0]'));
+run('p.y=FLOOR-200;p.vx=p.vy=0;for(let i=0;i<120;i++)tickExpansion(.05)');assert.equal(run('extraDive.bottomSilt130'),0);run('elapsed=5;finish(false);menu()');assert.equal(run('diveLog[0].siltPeak130'),100);assert(run('diveLog[0].siltouts130>=1'));
+run('lesson182(0,()=>{})');assert(elements.get('panel').innerHTML.includes('Bottom sediment and siltouts'));assert(run('exam18(0,8)[1][0].includes("siltout")'));assert(run('skillDrills(0,2)[1].title.includes("Silt prevention")'));
+run('menu();academyProgress.done[0]=2;earned=earned.filter(i=>i!==0);academyProgress.theory[0]=true;training=0;trainingPassed=true;plan(true)');enter();assert(run('training===0&&courseDone(0)===2'));assert(run('extraDive.siltPractice130'));assert.equal(run('targets[1].y'),run('FLOOR-135'));
+run('elapsed=5;finish(false);menu()');
+console.log('v1.13 silt checks passed: bottom proximity, severe visibility reduction and photo gate, settling, persisted log, Open Water lesson/question and practical clearance station.');
+
+// v1.14 weather: no charge, no rig/mission or cylinder loss, new forecast, no duplicate day.
+run('menu();clearDive110();deep130.run=null;u112.recovery=0;u112.debt=0;v120.rig="standard";v120.charter=null;selected=0;career.balance=100000;plan(false);chosenMission=2;while(forecast().waves<5)exp.day++;equipped().forEach(id=>fills[id]=cylinderFill(id,true));analyzed=new Set(equipped());buddyChecked=true;renderPlan()');
+assert(elements.get('panel').innerHTML.includes('View next available charter'));
+const weatherBefore=run('JSON.stringify({selected,chosenMission,plannedBottom,plannedStage,plannedFinal,fills,analyzed:[...analyzed],balance:career.balance,day:exp.day})');
+run('attemptEnterDive()');assert(elements.get('panel').innerHTML.includes('Take next available charter'));assert.equal(run('mode'),'menu');
+elements.get('weatherNext140').onclick();const weatherAfter=JSON.parse(run('JSON.stringify({selected,chosenMission,plannedBottom,plannedStage,plannedFinal,fills,analyzed:[...analyzed],balance:career.balance,day:exp.day})')),wb=JSON.parse(weatherBefore);
+assert(weatherAfter.day>wb.day);assert(run('forecast().waves<5'));assert(!run('buddyChecked'));assert(!run('rebookWeather140()'));assert.deepEqual({...weatherAfter,day:wb.day},wb);
+run('v120.charter={id:140,sites:[1,0],index:1,results:[true],waited:false,done:false,minutes:0};while(forecast().waves<5)exp.day++');
+assert.equal(run('missionCosts().charter'),0);const multib=run('career.balance');run('weatherPanel140()');elements.get('weatherNext140').onclick();assert.equal(run('career.balance'),multib);assert.equal(run('v120.charter.index'),1);assert(run('v120.charter.waited'));assert.equal(run('v120.charter.minutes'),30);assert.equal(run('missionCosts().charter'),0);run('v120.charter=null;menu()');
+console.log('v1.14 weather rebooking checks passed: no fee, preserved site/config/fills, fresh buddy check, next playable forecast, unchanged multi-dive index and no duplicate charter fee.');
+
+// CCR progression: 41 courses, entry school equipment, advance ownership, exact per-unit qualification and experience.
+run('menu();clearDive110();earned=[0,2,8,9];academyProgress.logged=30;state140.qual={};state140.courseUnit={};state140.units={};state140.stats={};v120.rig="standard";career.gear=GEAR.map(g=>g.id).filter(k=>!CCR_IDS140.includes(k)&&k!=="bailout");career.balance=100000;u112.recovery=0;u112.debt=0;v120.loans={};academyProgress.done[36]=0;academyProgress.theory[36]=true;state140.unit="ccr";training=36;trainingPassed=true;plan(true)');
+assert(run('courseEligible(36)&&isSchool140()&&canCCR140()'));assert(!run('gearMissing().length'));assert(run('equipped().includes("bail120")'));assert.equal(run('missionCosts().rental'),0);
+run('attemptEnterDive()');assert.equal(run('mode'),'menu');assert(elements.get('panel').innerHTML.includes('Confirm simulated unit status'));
+elements.get('checkCCR140').onclick();enter();assert.equal(run('mode'),'playing');assert(run('extraDive.ccr120.rental'));assert.equal(run('extraDive.ccr120.unit'),'ccr');run('elapsed=5;finish(false);menu()');
+run('earned.push(36);qualify140("ccr",36)');assert(!run('courseEligible(37)'));assert(!run('courseEligible(38)'));assert(run('financeGear120("ccr")'));assert(run('courseEligible(37)&&courseEligible(38)'));assert(!run('courseEligible(39)'));assert(!run('courseEligible(40)'));
+run('career.gear.push("bailout");state140.unit="ccr";unitState140("ccr").battery=11;training=37;trainingPassed=true;academyProgress.done[37]=0;plan(true)');
+assert(!run('canCCR140()'));assert(run('replenish140("ccr","battery")'));assert(run('canCCR140()'));run('confirmCCR140()');enter();assert.equal(run('mode'),'playing');assert(!run('extraDive.ccr120.rental'));assert(run('extraDive.ccr120.battery===100'));run('tickExpansion(10);elapsed=10;finish(false);menu()');assert(run('unitState140("ccr").battery<100&&unitState140("ccr").scrubber<100&&unitState140("ccr").since===1'));
+run('unitState140("ccr").since=30');assert(run('ccrServiceDue140("ccr")'));assert(run('serviceCCR140("ccr")'));assert.equal(run('unitState140("ccr").since'),0);assert.equal(run('unitState140("ccr").services'),1);
+run('earned.push(37);qualify140("ccr",37);stat140().dives=50;stat140().hours=50;unitState140("ccr").dives=50;unitState140("ccr").hours=50');assert(run('courseEligible(39)'));assert(!run('courseEligible(40)'));
+run('earned.push(39);qualify140("ccr",39);stat140().dives=100;stat140().hours=100');assert(run('courseEligible(40)'));
+run('career.gear.push("ccrSide")'); // additional unit needs actual crossover.
+assert.equal(run('maxCCR140("ccrSide")'),0);run('crossover140("ccrSide","menu")');elements.get('crossAnswer_1').onclick();elements.get('crossAnswer_1').onclick();elements.get('crossAnswer_1').onclick();assert.equal(run('maxCCR140("ccrSide")'),200);
+run('saveCareer()');assert(run('JSON.parse(localStorage.getItem(CAREER_KEY)).v111.v140.qual.ccrSide.includes(39)'));assert(run('courseBanks18.slice(36,41).every(b=>b.length>=12)'));assert.equal(run('skillDrills(40,6).length'),3);
+run('menu();v120.rig="ccr";state140.unit="ccrSide";selected=0;plan(false);while(forecast().waves>=5)exp.day++;confirmCCR140()');enter();assert.equal(run('mode'),'playing');assert.equal(run('extraDive.ccr120.unit'),'ccrSide');run('openIncident(faultDeck140[1])');assert.equal(run('extraDive.ccr120.ppo2'),'HIGH');assert.equal(run('mode'),'incident');run('chooseIncident(incidentCurrent.choices.findIndex(c=>c.ok))');assert(run('missionAbort'));assert(run('extraDive.loopOff120'));run('elapsed=5;finish(false);menu()');
+console.log('v1.14 CCR checks passed: introductory school unit, advanced ownership and qualification gates, financing, mandatory status check, persistent unit meter wear, service, experience gates, crossover, oxygen alert bailout, and persistence.');

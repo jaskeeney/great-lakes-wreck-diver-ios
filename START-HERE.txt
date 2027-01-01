@@ -1,4 +1,4 @@
-GREAT LAKES WRECK DIVER — VERSION 1.12.0
+GREAT LAKES WRECK DIVER — VERSION 1.14.0
 Update for Jason's EXISTING GitHub / Codemagic / App Store Connect app.
 This is unsigned source, not an IPA. Your current TestFlight build is unchanged.
 
@@ -13,17 +13,17 @@ WINDOWS: PUBLISH THIS UPDATE
    repository, copy the extracted contents into the clone, commit and push.
 3. Confirm www/index.html, package.json, codemagic.yaml and ios/App/App.xcodeproj
    are at their existing paths. Commit directly to main with message "Version
-   1.12.0 - progression and expedition expansion".
+   1.14.0 - CCR expansion and weather rebooking".
 4. In Codemagic > Applications > great-lakes-wreck-diver-ios, click Start new
    build. Branch main; workflow Great Lakes Wreck Diver iOS - TestFlight.
    Existing signing certificate, profile and App Store Connect integration
-   remain valid. No new App ID or API key required. Build version is 1.12.0 and uses
+   remain valid. No new App ID or API key required. Build version is 1.14.0 and uses
    Codemagic's BUILD_NUMBER. Wait for Publishing to report successful upload.
 5. App Store Connect > Great Lakes Wreck Diver > TestFlight > iOS.
-   Wait for Version 1.12.0 to process. Review any compliance messages honestly,
+   Wait for Version 1.14.0 to process. Review any compliance messages honestly,
    including SDK changes. Add the new build to your existing Beta Testers group.
    Install/update from TestFlight on iPhone and iPad. Test before external release.
-6. For friends, add Version 1.12.0 to the external group, complete any review
+6. For friends, add Version 1.14.0 to the external group, complete any review
    prompts and notify testers. Apple may require another beta review. Your old
    build and existing public invitation link can remain in place.
 7. For eventual public App Store release, complete privacy, rights, age rating,
@@ -43,7 +43,28 @@ NATIVE STARTUP COMPATIBILITY (retained from 1.7.2)
   then background/resume, verify saved progress, and test optional ads.
   No iOS SDK/device build has been performed in this workspace.
 
-NEW IN 1.12.0
+NEW IN 1.14.0
+- Five virtual CCR certifications; 41 total. Air Diluent includes access to a school unit. Subsequent CCR courses require an owned, qualified, serviceable unit.
+- Original chest-mount, sidemount and back-mount configurations; unit crossover, purchase, finance, rental, servicing and component tracking.
+- New charter cancellation panel finds the next playable simulated forecast, retains plan and cylinder analyses, and requires a fresh buddy check. No duplicate charter fee.
+- New technical diving center, CCR shop work orders, maintenance reminders, CCR statistics, achievements, presets and equipment selection.
+- ROV memorial unlock now requires all 41 certificates (completed memorials retained).
+- Existing game depth and wreck eligibility gates still apply to CCR mode.
+
+RETAINED FROM 1.13.0
+- 12 fictional deep wrecks (250–500 ft): six standard scuba and six abstract extreme-depth diver expeditions.
+- Legendary SS Edmund Fitzgerald ROV-only exterior memorial survey (530 ft), unlock originally after all 37 virtual credentials; now 41.
+- 219 playable sites/activities: 212 standard scuba sites, six abstract diver expeditions, one ROV memorial.
+- Deep expedition hub, survey grid, journal, distinct records and rewards.
+
+RETAINED FROM 1.12.2
+- Operating dive shops earn $150 in daily game cash plus $50 per additional location, up to $300/day before the v1.14 technical-center profit bonus.
+- Up to seven days are settled on return; no retroactive income before ownership or active coverage.
+
+RETAINED FROM 1.12.1
+- Fixed three home shortcuts: dark teal, blue and warm amber, readable labels and consistent full-width rows.
+
+RETAINED FROM 1.12.0
 - Career levels, challenges, missions, charters, discoveries, business development, equipment modes and preferences.
 - Six fictional mysteries beyond the existing 200 sites. All existing purchase IDs are retained.
 - Shared iCloud Drive folder handoff and optional weekly reminders require on-device testing.

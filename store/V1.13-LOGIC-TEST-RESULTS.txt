@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> great-lakes-wreck-diver@1.13.0 check
+> node scripts/check.mjs && node scripts/smoke.mjs
+
+Game script syntax and offline bundle checks passed: 16 scripts
+Mock DOM smoke checks passed: 212 standard dive sites, 37 courses, North Star entry, one-deco setup, course charge/retry, dock reward, charter charges, failed and successful payouts, no double payout, pause, offline archive.
+Academy tests passed: 60–100 ft lock, logged-dive gates, tuition once, four successful open-water dives, no credit for failure, no duplicate awards, zero-dive nitrox lab, training incident.
+v1.3 tests passed: optional air check, underfill replacement, SMB deployment and log, professional gates and payout, map, service panel, emergency care lab.
+v1.4 tests passed: 35 stable credentials, wreck exterior credit, cave log gate, gas mix catalog, DPV lock and battery depletion, interior wall/line gates and rescue skill retry.
+v1.5 equipment tests passed: recreational rental, owned BPW required, no tech rental charges, entry blocked before charge, one/two/three stage bottles, technical training gate and cylinder service eligibility.
+v1.6 business tests passed: ownership, swapped pricing, operating capital, discounts, charter tips, service, sales, classes, cooldowns and duplicate-payment prevention.
+v1.7 discounts and technician jobs passed
+v1.8 tests passed: 51 histories, 840 certification question entries, 84 job question entries, archive/filter, coverage/expiry, persisted compact computer, failed-DPV workload, safe partial return and reward, wreck training and next-dive progression, gear color, one-time retroactive lake and all-wreck bonuses, weekly reward.
+v1.8.1 tests passed: fixed camera at surface/bottom, true compartment openings, line challenge/action visibility, two-way buddy traversal, optional SMB and DPV control hiding, retained compact setting.
+v1.8.1 travel-gas prompt priority passed.
+v1.8.2 tests passed: lessons, NDL help, pre-descent movement gate, station checks, tech arrival/entry/return/deco checks, persisted last deco gas and per-course incident limit, shared cylinders in both directions, practice without abort, emergency team return, no-donor game over, new-context save migration.
+v1.9 tests passed: chart, SS Regina, all practical question variants, measured gas tolerance, back gas memory, free practice/retake progress and reload, darkness, same-gas stop checkpoint grouping.
+v1.10 tests passed: helium-free analyzer, helium-containing analyzer, reusable presets and fresh verification, saved buddy, seasons/extra missions, gradual light, avatar drawing, cold restart checkpoint with identical gas and wallet, completion navigation, used equipment and settings.
+v1.11 tests passed: exact site/package totals, permanent individual ad unlock, canceled ad, pass and bundle entitlement gates, receipt idempotence, cancel-next recovery, safety timer, workload/SAC/RMV, Ice Diver gates, opt-in rolling backups, migration and log goal.
+v1.11.1 checks passed: persistent sort, broken and expired equipment gates, paid rental and used-only wear, five-second optional stop, no safety stop on deco, no final back-gas confirmation, ceiling warning and recovery, single DCS charge, permanent incidents, blocked diving and free-flow abort.
+v1.11.1 full frame checks passed: 5-second hold advances simulated clock and both gas supplies; above-ceiling movement stays unlocked; surfacing triggers DCS through the actual frame loop; wallet cash shop opens.
+v1.12 tests passed: XP and repeat-award protection, discovery records and unlock, challenge claims, two-dive charter and interval, contracts, equipment finance and trade-ins, simulated insurance, sidemount supply isolation, CCR bailout, navigation, units, records and persistent save.
+v1.12 additional checks passed: fleet/staff/inventory operations, duplicate cooldown, independent supply resume, CCR quiz and skill availability, one claim per contract.
+v1.12.1 checks passed: all three styled Explore shortcuts route correctly.
+v1.12.2 tests passed: inactive and nonowner gates, first credit, duplicate-day prevention, missed-day catch-up and cap, branch scaling, clock rollback, coverage renewal, wallet ledger, persisted payout cursor and business UI.
+v1.13 deep checks passed: exact site counts, credential and logged-dive tiers, permanent Fitzgerald unlock, standard 340-ft game entry and deco, actual ROV controls/checkpoints, first-only reward, journal, extreme diver equipment rentals and mandatory abstract return checkpoints.
+v1.13 silt checks passed: bottom proximity, severe visibility reduction and photo gate, settling, persisted log, Open Water lesson/question and practical clearance station.

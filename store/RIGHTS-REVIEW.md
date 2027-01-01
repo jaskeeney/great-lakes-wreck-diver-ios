@@ -6,3 +6,4 @@
 - Confirm name and logo availability; check relevant trademark databases with qualified advice if needed. The original icon is newly created and not a third-party logo.
 - Review the game as entertainment, not educational/professional dive software; do not market it as validated training, decompression planning or emergency instruction.
 - Keep a record of all licenses, written permissions and sources for App Review. Do not submit until resolved.
+- v1.14 uses generic descriptive names for three original fictional CCR equipment configurations; no manufacturer names/logos, unit photographs, proprietary course materials or verified training claims. Virtual course titles describe general diving disciplines and should not be marketed as endorsed agency qualifications.

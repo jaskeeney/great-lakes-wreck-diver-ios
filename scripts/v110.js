@@ -57,8 +57,7 @@ function avatar110(c,d,isBuddy){
  // torso, exposure suit and boots
  ellipse(c,-9,-1,25,dry?12:10,suit);line(c,[[-16,5],[-35,9+kick],[-48,5+kick]],suit,11);line(c,[[-45,5+kick],[-52,5+kick]],'#18292d',8);poly(c,[[-49,1+kick],[-70,-2+kick],[-75,13+kick],[-50,11+kick]],fin,'#233a40',1.2);line(c,[[-53,6+kick],[-69,5+kick]],'#263e435e',1);
  // doubles, or single back cylinder
- if(tech)cylinderArt110(c,-28,-26,37,9,'#849995');
- cylinderArt110(c,-31,-20,39,11,cyl);
+ if(!isBuddy&&typeof renderCCRUnit140==='function'&&extraDive?.ccr120){renderCCRUnit140(c,extraDive.ccr120.unit||'ccr')}else{if(tech)cylinderArt110(c,-28,-26,37,9,'#849995');cylinderArt110(c,-31,-20,39,11,cyl)}
  ellipse(c,-4,-6,22,rig110()==='bpw'?7:10,bc);line(c,[[-16,-11],[-12,8]],'#70827b',3);line(c,[[1,-11],[6,6]],'#71867b',3);
  if(tech)for(let i=0;i<Math.min(3,equipped().filter(id=>id!==plannedBottom).length);i++)cylinderArt110(c,-24+i*3,6+i*5,25,6,i===0?'#a8bcad':'#a5ae91');
  // hood, mask, regulator and neatly routed primary hose
@@ -66,7 +65,7 @@ function avatar110(c,d,isBuddy){
  c.save();c.strokeStyle='#081d23';c.lineWidth=2.8;c.beginPath();c.moveTo(6,-16);c.bezierCurveTo(30,-22,38,-13,31,3);c.stroke();c.restore();ellipse(c,31,3,4.5,3.7,'#24393c');
  // bent arm and held primary light
  line(c,[[3,2],[17,12],[32,7]],suit,8);ellipse(c,31,7,4.5,3.5,'#607b77');line(c,[[30,5],[39,3]],'#243c41',5);ellipse(c,39,3,2.1,3.1,'#dfebbd');c.restore();
- for(let i=0;i<5;i++){const phase=(t*.52+i*.09+(isBuddy?.4:0))%1;if(phase>.72)continue;let br=1.2+phase*3;c.strokeStyle='rgba(198,233,222,'+(.66*(1-phase))+')';c.lineWidth=1;c.beginPath();c.arc(d.x+31*face+Math.sin(phase*7+i)*6,d.y-7-phase*115,br,0,Math.PI*2);c.stroke()}
+ for(let i=0;i<5;i++){if(!isBuddy&&extraDive?.ccr120&&!extraDive.loopOff120)break;const phase=(t*.52+i*.09+(isBuddy?.4:0))%1;if(phase>.72)continue;let br=1.2+phase*3;c.strokeStyle='rgba(198,233,222,'+(.66*(1-phase))+')';c.lineWidth=1;c.beginPath();c.arc(d.x+31*face+Math.sin(phase*7+i)*6,d.y-7-phase*115,br,0,Math.PI*2);c.stroke()}
 }
 drawDiver=function(c){avatar110(c,p,false)};
 
@@ -88,7 +87,7 @@ function applyConfig110(cfg){
  fills={};analyzed=new Set();measured19=null;buddyChecked=false;entryNotice='Configuration loaded. Analyze fresh cylinders and buddy-check before entry.';return true
 }
 function openPresets110(msg=''){
- const all=[['last','Repeat last configuration',ux110.last],...['Recreational','Cold water','Technical','Wreck penetration','Doubles','Single-stage technical','Two-stage technical'].map(n=>[n,n,ux110.presets[n]])];
+ const all=[['last','Repeat last configuration',ux110.last],...['Recreational','Cold water','Technical','Wreck penetration','Doubles','Single-stage technical','Two-stage technical','Sidemount','CCR chest mount','CCR sidemount','CCR back mount'].map(n=>[n,n,ux110.presets[n]])];
  openPanel('<button class="close" id="presetsClose110">×</button><h2>Dive presets</h2><p>Save or reuse a gas, route, propulsion, mission and buddy setup. Equipment requirements, certification, analysis and buddy checks still apply.</p><label class="season110">Exposure suit <select id="presetSuit110" class="v18form">'+[['auto','Automatic'],['wet','Wetsuit (warm/shallow only)'],['dry','Drysuit']].map(([k,n])=>'<option value="'+k+'" '+(ux110.loadout.suit===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="season110">Recreational BCD <select id="presetRig110" class="v18form">'+[['auto','Automatic'],['bc','Owned BC'],['bpw','Owned BPW']].map(([k,n])=>'<option value="'+k+'" '+(ux110.loadout.rig===k?'selected':'')+' '+(k!=='auto'&&!career.gear.includes(k)?'disabled':'')+'>'+n+'</option>').join('')+'</select></label>'+(msg?'<div class="callout">'+escCareer(msg)+'</div>':'')+all.map(([id,n,c],i)=>'<div class="preset110"><div><b>'+n+'</b><small>'+(c?escCareer((nominalGas19(c.bottom)?.name||'')+' · '+c.route+' · '+c.buddy):'No saved configuration')+'</small></div><button class="secondary" id="loadPreset110_'+i+'" '+(!c?'disabled':'')+'>Load</button>'+(i?'<button class="secondary" id="savePreset110_'+i+'">Save</button>':'')+'</div>').join('')+'<button class="primary" id="presetsBack110">Back to briefing</button>');
  $('presetsClose110').onclick=$('presetsBack110').onclick=renderPlan;
  $('presetSuit110').onchange=()=>{ux110.loadout.suit=$('presetSuit110').value;saveCareer();buddyChecked=false};$('presetRig110').onchange=()=>{ux110.loadout.rig=$('presetRig110').value;saveCareer();buddyChecked=false};
