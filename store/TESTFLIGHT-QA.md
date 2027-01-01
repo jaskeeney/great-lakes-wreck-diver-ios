@@ -53,3 +53,14 @@ Windows preview: double-click www/index.html in a desktop browser. This is usefu
 - Test training incident responses, failed training attempt and safe team return; check incident log and no duplicate reward.
 - Verify Computer Nitrox surface lab, dry suit 2 dives, Advanced Adventure 5 dives. Review logged-dive gates, technical progression and course costs.
 - Test rewarded test ad opt-in; completed test ad awards 250 credits, skipped/failed ad does not. Dock work and wreck payouts available without ads.
+
+## v1.12.0 additional device QA
+- Export a backup on 1.11.1 before updating. Install over existing app; confirm saved cash, earned certifications, ads, purchased content and log.
+- Check new expedition hub and all pages on iPhone and iPad in portrait. Start and finish a survey, verify one XP award, one collectible and progress on daily/weekly goals. Reopen after force-quit.
+- Start a 2–3 dive charter; confirm subsequent charter fee removal, simulated surface interval and fresh gas/buddy checks. Test cancel and return after an incomplete dive.
+- Test eligible sidemount and CCR configuration: independent game supply labels, analyzer checks, mission abort and return, background/resume. Confirm zero-condition equipment requires service/permitted rental; existing deco mechanics remain.
+- Check fictional insurance, finance repayments, eligible trade-ins, staff/fleet/stock investments and operation cooldown.
+- Try metric and minimal computer; check required alert visibility. Test speed settings without shortening mandatory stops.
+- Enable and disable weekly reminders. Check iOS authorization and scheduled notification; deny permission and ensure the game remains playable.
+- On two iOS devices using the same iCloud Drive folder: publish from one, review from the other, confirm the preview, restore and compare. Try offline and unavailable folder; never overwrite progress silently.
+- Test verified StoreKit purchases, restore and offline relaunch in TestFlight. Existing product IDs and reward ads are unchanged. Native store configuration must be completed in App Store Connect.

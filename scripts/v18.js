@@ -126,7 +126,7 @@ const recordV18=recordDive;recordDive=function(win){
   let c=career.v18.contract;if(c&&c.site===selected&&c.mission===chosenMission){let a=c.reward;career.v18.contract=null;if(careerTx(a,'Research contract · '+active().name))careerResult.reward+=a}
   if(rareCaptured18){let a=175+50*gearUpgrade18('survey');if(careerTx(a,'Rare wreck photograph · '+active().name)){careerResult.reward+=a;if(d)d.rarePhoto=true}}
  }
- milestone18();advanceCareer18(win&&training===null&&penetrationMode!=='cave'?'survey':'dive');
+ if(!extraDive.dcs112){milestone18();advanceCareer18(win&&training===null&&penetrationMode!=='cave'?'survey':'dive')}else{career.v18.day++;saveCareer()}
  if(d&&careerResult){d.careerReward=careerResult.reward;saveLog18()}saveCareer();
 };
 const extraRecord18=extraRecord;extraRecord=function(win){let previous=Object.fromEntries(career.gear.map(id=>[id,gearCondition(id)]));extraRecord18(win);for(let id of career.gear){let lev=gearUpgrade18(id);if(lev)exp.condition[id]=Math.min(previous[id],gearCondition(id)+lev)}saveExp()};

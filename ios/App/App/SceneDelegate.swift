@@ -3,6 +3,7 @@ import Capacitor
 import WebKit
 import StoreKit
 import UniformTypeIdentifiers
+import UserNotifications
 
 // UIKit creates the single application window from Main.storyboard, as
 // declared in UIApplicationSceneManifest. The storyboard's initial view
@@ -197,6 +198,34 @@ private final class DiveNativeHandler: NSObject, WKScriptMessageHandler, UIDocum
                         self.reply(id, error: "Invalid backup."); return
                     }
                     self.reply(id, result: ["message": try self.saveBackup(text)])
+                case "entitlements120":
+                    self.reply(id, result: ["entitlements": await self.verifiedEntitlements120()])
+                case "notify120":
+                    let enabled = data["enabled"] as? Bool ?? false
+                    let center = UNUserNotificationCenter.current()
+                    let reminderID = "glwd.weekly.expedition"
+                    if !enabled {
+                        center.removePendingNotificationRequests(withIdentifiers: [reminderID])
+                        self.reply(id, result: ["enabled": false, "message": "Weekly reminder disabled."])
+                        return
+                    }
+                    let granted = try await center.requestAuthorization(options: [.alert, .sound])
+                    guard granted else {
+                        self.reply(id, result: ["enabled": false, "message": "Notifications are not permitted. You can change this in iOS Settings."])
+                        return
+                    }
+                    let content = UNMutableNotificationContent()
+                    content.title = "Great Lakes Wreck Diver"
+                    content.body = "A new week of optional expeditions and challenges is ready."
+                    content.sound = .default
+                    var date = DateComponents()
+                    date.weekday = 2
+                    date.hour = 9
+                    let trigger = UNCalendarNotificationTrigger(dateMatching: date, repeats: true)
+                    try await center.add(UNNotificationRequest(identifier: reminderID, content: content, trigger: trigger))
+                    self.reply(id, result: ["enabled": true, "message": "Weekly reminders enabled for Mondays at 9 AM."])
+                case "sharedBackups120":
+                    self.reply(id, result: ["backups": try self.sharedBackups120()])
                 case "backups":
                     let files = self.backupFiles(self.appFolder).prefix(5)
                     let backups = files.compactMap { try? String(contentsOf: $0, encoding: .utf8) }
@@ -209,15 +238,20 @@ private final class DiveNativeHandler: NSObject, WKScriptMessageHandler, UIDocum
         }
     }
 
-    @MainActor private func storeState() async throws -> [String: Any] {
-        // A failing product metadata lookup must not prevent processing verified receipts.
-        let products = (try? await Product.products(for: productIDs)) ?? []
+    @MainActor private func verifiedEntitlements120() async -> [String] {
         var entitlements: [String] = []
         for await result in StoreKit.Transaction.currentEntitlements {
             if case .verified(let tx) = result, productIDs.contains(tx.productID), tx.revocationDate == nil {
                 entitlements.append(tx.productID)
             }
         }
+        return entitlements
+    }
+
+    @MainActor private func storeState() async throws -> [String: Any] {
+        let entitlements = await verifiedEntitlements120()
+        // Product lookup can fail offline without preventing receipt verification.
+        let products = (try? await Product.products(for: productIDs)) ?? []
         for await result in StoreKit.Transaction.unfinished {
             if case .verified(let tx) = result, productIDs.contains(tx.productID), tx.revocationDate == nil {
                 pending[String(tx.id)] = tx
@@ -304,6 +338,44 @@ private final class DiveNativeHandler: NSObject, WKScriptMessageHandler, UIDocum
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try contents.write(to: directory.appendingPathComponent(name), options: .atomic)
         for old in backupFiles(directory).dropFirst(5) { try? FileManager.default.removeItem(at: old) }
+    }
+    private func sharedBackups120() throws -> [String] {
+        guard let bookmark = UserDefaults.standard.data(forKey: bookmarkKey) else {
+            throw NSError(domain: "GLWD", code: 1, userInfo: [NSLocalizedDescriptionKey: "Select the shared Files folder first."])
+        }
+        var stale = false
+        let url = try URL(resolvingBookmarkData: bookmark, options: [], relativeTo: nil, bookmarkDataIsStale: &stale)
+        guard url.startAccessingSecurityScopedResource() else {
+            throw NSError(domain: "GLWD", code: 2, userInfo: [NSLocalizedDescriptionKey: "Reselect the shared Files folder."])
+        }
+        defer { url.stopAccessingSecurityScopedResource() }
+        if stale {
+            let data = try url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil)
+            UserDefaults.standard.set(data, forKey: bookmarkKey)
+        }
+        let folder = url.appendingPathComponent("Great Lakes Wreck Diver Backups", isDirectory: true)
+        var result: [String] = []
+        var waiting = false
+        var total = 0
+        for file in backupFiles(folder).prefix(5) {
+            if let values = try? file.resourceValues(forKeys: [.isUbiquitousItemKey, .ubiquitousItemDownloadingStatusKey, .fileSizeKey]) {
+                if values.isUbiquitousItem == true && values.ubiquitousItemDownloadingStatus == .notDownloaded {
+                    try? FileManager.default.startDownloadingUbiquitousItem(at: file)
+                    waiting = true
+                    continue
+                }
+                if (values.fileSize ?? 0) > 12_000_000 { continue }
+            }
+            if let data = try? Data(contentsOf: file), data.count <= 12_000_000,
+               total + data.count <= 24_000_000, let text = String(data: data, encoding: .utf8) {
+                result.append(text)
+                total += data.count
+            }
+        }
+        if result.isEmpty && waiting {
+            throw NSError(domain: "GLWD", code: 3, userInfo: [NSLocalizedDescriptionKey: "iCloud files are downloading. Try Review shared saves again shortly."])
+        }
+        return result
     }
     private func saveBackup(_ text: String) throws -> String {
         let data = Data(text.utf8)
