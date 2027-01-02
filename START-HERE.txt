@@ -1,4 +1,4 @@
-GREAT LAKES WRECK DIVER — VERSION 1.15.0
+GREAT LAKES WRECK DIVER — VERSION 1.15.1
 Update for Jason's EXISTING GitHub / Codemagic / App Store Connect app.
 This is unsigned source, not an IPA. Your current TestFlight build is unchanged.
 
@@ -13,17 +13,17 @@ WINDOWS: PUBLISH THIS UPDATE
    repository, copy the extracted contents into the clone, commit and push.
 3. Confirm www/index.html, package.json, codemagic.yaml and ios/App/App.xcodeproj
    are at their existing paths. Commit directly to main with message "Version
-   1.15.0 - Expedition and business expansion".
+   1.15.1 - Certification goal shortcuts".
 4. In Codemagic > Applications > great-lakes-wreck-diver-ios, click Start new
    build. Branch main; workflow Great Lakes Wreck Diver iOS - TestFlight.
    Existing signing certificate, profile and App Store Connect integration
-   remain valid. No new App ID or API key required. Build version is 1.15.0 and uses
+   remain valid. No new App ID or API key required. Build version is 1.15.1 and uses
    Codemagic's BUILD_NUMBER. Wait for Publishing to report successful upload.
 5. App Store Connect > Great Lakes Wreck Diver > TestFlight > iOS.
-   Wait for Version 1.15.0 to process. Review any compliance messages honestly,
+   Wait for Version 1.15.1 to process. Review any compliance messages honestly,
    including SDK changes. Add the new build to your existing Beta Testers group.
    Install/update from TestFlight on iPhone and iPad. Test before external release.
-6. For friends, add Version 1.15.0 to the external group, complete any review
+6. For friends, add Version 1.15.1 to the external group, complete any review
    prompts and notify testers. Apple may require another beta review. Your old
    build and existing public invitation link can remain in place.
 7. For eventual public App Store release, complete privacy, rights, age rating,
@@ -37,13 +37,22 @@ NATIVE STARTUP COMPATIBILITY (retained from 1.7.2)
 - Keeps the same app identifier, web origin and game save keys.
 - The build preparation script now reads the marketing version from
   package.json instead of hardcoding 1.7.
-- Install the new TestFlight build as an update over 1.14.1 or earlier; do not delete the old app
+- Install the new TestFlight build as an update over 1.15.0 or earlier; do not delete the old app
   first, as that can erase locally saved progress.
 - Test launch on the iPhone 13 (iOS 27.3.1) and iPhone 14 Pro (iOS 26.7.3),
   then background/resume, verify saved progress, and test optional ads.
   No iOS SDK/device build has been performed in this workspace.
 
-NEW IN 1.15.0 — EXPEDITION & BUSINESS EXPANSION
+NEW IN 1.15.1 — CERTIFICATION GOAL SHORTCUTS
+- Start, resume or review your pinned virtual certification directly from its
+  progress card when eligible, including Explore, Academy, log and dive result.
+- Change goal lists earned, ready and locked requirements. Locking still permits
+  progress tracking but not training entry.
+- Start follows the normal enrollment confirmation; resume retains prior paid
+  tuition, theory and practical progress. No automatic charge or certification.
+- Saved CCR goals 37–40 now survive a cold restart.
+
+RETAINED FROM 1.15.0 — EXPEDITION & BUSINESS EXPANSION
 - Three-leg multi-day maritime research and mystery investigation campaigns with
   assigned game missions, one-time cash/XP awards and collectible ribbons.
 - Charter calendar: up to 12 reservations over the next 30 simulation days,

@@ -103,3 +103,9 @@ Windows preview: double-click www/index.html in a desktop browser. This is usefu
 - [ ] Save a custom setup, load compatible version, reject incompatible setup, verify fresh checks. Confirm actual used-kit dives/time, maintenance and rental states.
 - [ ] Search logs, view reports, favorite and repeat a site. Inspect game oxygen/thermocline/current/CCR scrubber display.
 - [ ] Verify optional capture audio, haptic feedback on supported iPhone, and silent mode/preferences. Check iPad portrait panel for clipping, keyboard, scroll and control hit areas.
+
+## v1.15.1 certification goal shortcuts
+- [ ] At 68 qualifying dives with Divemaster prerequisites met, pin Divemaster and tap Start/Resume on the card in Explore and Academy.
+- [ ] Unpaid course opens tuition confirmation without charging automatically. Already paid course with theory credits resumes the exact next practical, at 60 ft for Divemaster practical 1.
+- [ ] Change goal lists ready/earned/requirements remaining; a locked goal remains trackable but has no course shortcut. Earned button opens free review.
+- [ ] Select a higher CCR goal, restart the game and confirm the goal remains pinned even when ownership and experience gates are not yet met.
